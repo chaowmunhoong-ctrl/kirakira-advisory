@@ -37,18 +37,17 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <div>
-      <header className="hero">
-        <div className="wrap">
-          <span className="tag anim">privacy</span>
-          <h1 className="hand h1">Privacy <span className="hl anim">Policy</span></h1>
-          <p className="lead">Last updated: 5 November 2026</p>
+      <header style={{ padding: '48px 0 24px' }}>
+        <div style={{ maxWidth: 1080, margin: '0 auto', padding: '0 20px' }}>
+          <h1 style={{ fontSize: 44, fontWeight: 800, lineHeight: 1.1 }}>Privacy Policy</h1>
+          <p style={{ marginTop: 12, opacity: 0.7 }}>Last updated: 5 November 2026</p>
         </div>
       </header>
-      <section className="blk" style={{ paddingTop: 0 }}>
-        <div className="wrap">
+      <section style={{ paddingBottom: 64 }}>
+        <div style={{ maxWidth: 1080, margin: '0 auto', padding: '0 20px' }}>
           {sections.map(s => (
             <div key={s.title} style={{ marginBottom: 32, maxWidth: 760 }}>
-              <h2 className="hand" style={{ fontSize: 30, marginBottom: 8 }}>{s.title}</h2>
+              <h2 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8 }}>{s.title}</h2>
               {s.body.map(p => (
                 <p key={p} style={{ marginTop: 8, lineHeight: 1.7 }}>{p}</p>
               ))}
