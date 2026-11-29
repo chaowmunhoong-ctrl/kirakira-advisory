@@ -10,7 +10,7 @@ const pains = [
 export default function PainRows() {
   return (
     <div className="pain1">
-      <img src="/laozhou/pain-laozhou.webp" alt="老周 stressed at month end" />
+      <img src="/laozhou/pain-laozhou.webp" alt="老周 buried in paper at midnight, pulling his hair" />
       <div>
         <h2><L zh="月底的你，是不是这样？" en="Is this your month end?" /></h2>
         <ul>
