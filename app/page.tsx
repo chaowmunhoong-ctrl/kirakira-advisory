@@ -65,7 +65,7 @@ export default async function Home() {
               <div className="hero-note">Free first chat · We show it on your own kind of documents</div>
             </div>
             <div className="hero-art rv">
-              <div className="frame"><img src="/laozhou/hero-scene.png" alt="老周 tired at a desk of paper, then smiling with a laptop full of green ticks" /></div>
+              <div className="frame"><img src="/laozhou/hero.webp" alt="An accounts clerk buried in paper while 老周 holds a laptop with every entry ticked" /></div>
               <div className="bubble b1">Month end, done before lunch.</div>
               <div className="bubble b2">Approve ✓</div>
             </div>
