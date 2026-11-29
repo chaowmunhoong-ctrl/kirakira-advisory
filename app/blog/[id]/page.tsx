@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPosts, savedPosts, title, body, excerpt, niceDate } from '../posts'
 import { L } from '../../components/Lang'
-import { Kind } from '../../components/PostCard'
 
 export const revalidate = 300
 
@@ -32,7 +31,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
     <section style={{ paddingTop: 50 }}>
       <div className="wrap article">
         <Link className="back" href="/blog"><L zh="← 全部文章" en="← All posts" /></Link>
-        <div className="kicker" style={{ marginTop: 22 }}><span>老周讲AI · <Kind p={p} /></span><span>{niceDate(p.date)}</span></div>
+        <p style={{ marginTop: 22, color: '#7a7468', fontWeight: 600 }}>老周讲AI · {niceDate(p.date)}</p>
         <h1>{title(p)}</h1>
         {p.kind === 'video' && p.videoId ? (
           <div className="reel">

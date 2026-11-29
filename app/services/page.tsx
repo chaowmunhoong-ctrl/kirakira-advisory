@@ -35,7 +35,6 @@ export default function Services() {
   return (
     <>
       <div className="wrap page-head">
-        <div className="kicker"><span><L zh="我们帮你做什么" en="What we build" /></span><span><L zh="按你的工作定制" en="Custom for each team" /></span></div>
         <h1><L zh={<>让 Claude 连接<span className="hl">你的账</span>。</>} en={<>Claude, connected to <span className="hl">your books</span>.</>} /></h1>
         <p className="lede"><L zh="我们不是卖软件。我们按你的工作，在你现在用的软件上，帮你做好自动化。每一笔，还是由你把关。"
           en="We do not sell an app. We build the automation around your work, on the software you already use, and you stay in control of every entry." /></p>
@@ -43,15 +42,12 @@ export default function Services() {
 
       <section style={{ paddingTop: 40 }}>
         <div className="wrap">
-          <div className="build" style={{ marginTop: 0 }}>
-            {main.map((m, i) => (
-              <div className="bcard rv" key={m.en.h}>
-                <div className="ic" style={{ fontWeight: 900, fontSize: 24, color: '#d7262b', background: '#fff' }}>{i + 1}</div>
-                <div>
-                  <h3><L zh={m.zh.h} en={m.en.h} /></h3>
-                  <p><L zh={m.zh.p} en={m.en.p} /></p>
-                  <p style={{ marginTop: 10, fontWeight: 800, fontSize: 14, color: '#7a7468' }}>{typeof m.tools === 'string' ? m.tools : <L zh={m.tools.zh} en={m.tools.en} />}</p>
-                </div>
+          <div className="list2" style={{ marginTop: 0 }}>
+            {main.map(m => (
+              <div key={m.en.h}>
+                <h3><L zh={m.zh.h} en={m.en.h} /></h3>
+                <p><L zh={m.zh.p} en={m.en.p} /></p>
+                <p style={{ marginTop: 8, fontWeight: 700, fontSize: 14, color: '#7a7468' }}>{typeof m.tools === 'string' ? m.tools : <L zh={m.tools.zh} en={m.tools.en} />}</p>
               </div>
             ))}
           </div>
@@ -60,10 +56,10 @@ export default function Services() {
 
       <section className="pain">
         <div className="wrap">
-          <div className="kicker"><span><L zh="另外" en="Also" /></span><span><L zh="需要的时候" en="When you need it" /></span></div>
-          <div className="panels" style={{ marginTop: 0 }}>
+          <h2><L zh="另外也做" en="Also" /></h2>
+          <div className="list2">
             {extra.map(x => (
-              <div className="panel rv" key={x.en.h}><div className="t"><h3><L zh={x.zh.h} en={x.en.h} /></h3><p><L zh={x.zh.p} en={x.en.p} /></p></div></div>
+              <div key={x.en.h}><h3><L zh={x.zh.h} en={x.en.h} /></h3><p><L zh={x.zh.p} en={x.en.p} /></p></div>
             ))}
           </div>
         </div>

@@ -11,7 +11,6 @@ export default function PostCard({ p }: { p: Post }) {
     <Link href={`/blog/${p.id}`} className="post">
       <div className="img">
         {p.image && <img src={p.image} alt="" loading="lazy" />}
-        <span className="tag"><Kind p={p} /></span>
       </div>
       <div className="body">
         <div className="meta">老周讲AI · {niceDate(p.date)}</div>
