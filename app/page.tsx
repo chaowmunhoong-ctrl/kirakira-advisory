@@ -34,15 +34,37 @@ export default async function Home() {
   const posts = await getPosts()
   return (
     <>
-      {/* 1. What we do + the live demo */}
-      <section className="hero3">
-        <div className="wrap hero3-grid">
-          <div>
-            <h1><L zh={<>让 AI 帮你把单据<br />key 进会计软件</>} en="AI that keys your documents into your accounting software" /></h1>
-            <p className="sub"><L zh="Claude 帮你 key，你检查、按 Approve。" en="Claude does the keying. You check and press Approve." /></p>
-            <WaLink className="btn wa"><L zh="WhatsApp 老周，看 demo" en="WhatsApp Lao Zhou for a demo" /></WaLink>
+      {/* 1. Hero = a chat app window (Jeffrey 2026-11-30, idea from excel.style: the hero IS the tool).
+          The accountant asks, Claude prepares the entries, the visitor presses Approve. */}
+      <section className="hero-chat">
+        <div className="wrap">
+          <div className="chatwin">
+            <aside className="chat-side" aria-hidden="true">
+              <div className="chat-new">＋ <L zh="新对话" en="New chat" /></div>
+              <div className="chat-lbl"><L zh="连接的软件" en="Connected" /></div>
+              {[['autocount','AutoCount'],['sql','SQL Account'],['bukku','Bukku'],['xero','Xero'],['excel','Excel']].map(([k,n]) => (
+                <div key={k} className={'chat-item' + (k === 'autocount' ? ' on' : '')}><img src={`/laozhou/logo-${k}.png`} alt="" />{n}</div>
+              ))}
+              <div className="chat-item more">＋ Gmail, Drive…</div>
+              <div className="chat-me"><img src="/laozhou/profile.png" alt="" /><L zh="老周" en="Lao Zhou" /></div>
+            </aside>
+            <div className="chat-main">
+              <h1 className="chat-h1"><svg className="spark" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#D97757" strokeWidth="4.5" strokeLinecap="round"><line x1="20" y1="4" x2="20" y2="36"/><line x1="4" y1="20" x2="36" y2="20"/><line x1="8.7" y1="8.7" x2="31.3" y2="31.3"/><line x1="31.3" y1="8.7" x2="8.7" y2="31.3"/></g></svg>
+                <L zh={<>让 AI 帮你把单据 key 进会计软件</>} en="AI that keys your documents into your accounting software" /></h1>
+              <div className="msg-user">
+                <L zh="帮我把这个月的单据 key 进 AutoCount" en="Key this month's bills into AutoCount for me" />
+                <span className="att">📎 <L zh="4 张单据.pdf" en="4 bills.pdf" /></span>
+              </div>
+              <div className="msg-ai">
+                <p><L zh="好了，4 笔已经准备好。你检查一下，按 Approve 就进账。" en="Done. 4 entries are ready. Check them and press Approve to post." /></p>
+                <HeroDemo bare />
+              </div>
+              <div className="chat-input">
+                <span className="ph"><L zh="想知道你的会计行可以怎样开始？" en="Want to see it on your own month end?" /></span>
+                <WaLink className="btn wa"><L zh="WhatsApp 老周" en="WhatsApp Lao Zhou" /></WaLink>
+              </div>
+            </div>
           </div>
-          <HeroDemo />
         </div>
       </section>
 

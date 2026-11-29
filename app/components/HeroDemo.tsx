@@ -12,7 +12,7 @@ const rows = [
   { d: '04/12', zh: '办公用品', en: 'Office supplies', acc: '6210', amt: '156.90' },
 ]
 
-export default function HeroDemo() {
+export default function HeroDemo({ bare = false }: { bare?: boolean }) {
   // stage: 0 docs arriving, 1..4 rows filled, 5 ready to approve, 6 approved
   const [stage, setStage] = useState(5)
   const [played, setPlayed] = useState(false)
@@ -33,10 +33,10 @@ export default function HeroDemo() {
 
   const approved = stage === 6
   return (
-    <div className={'demo' + (approved ? ' done' : '')} aria-label="Demo: documents keyed in by Claude, waiting for your approval">
-      <div className={'demo-docs' + (stage === 0 ? ' flying' : '')} aria-hidden="true">
+    <div className={'demo' + (bare ? ' bare' : '') + (approved ? ' done' : '')} aria-label="Demo: documents keyed in by Claude, waiting for your approval">
+      {!bare && <div className={'demo-docs' + (stage === 0 ? ' flying' : '')} aria-hidden="true">
         <span className="doc d1">INV</span><span className="doc d2">RCPT</span><span className="doc d3">BILL</span>
-      </div>
+      </div>}
       <div className="demo-screen">
         <div className="demo-bar">
           <span className="dots"><i /><i /><i /></span>
@@ -67,7 +67,7 @@ export default function HeroDemo() {
           )}
         </div>
       </div>
-      <img className="demo-laozhou" src="/laozhou/profile.png" alt="" />
+      {!bare && <img className="demo-laozhou" src="/laozhou/profile.png" alt="" />}
     </div>
   )
 }
