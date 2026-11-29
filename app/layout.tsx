@@ -5,8 +5,8 @@ import Footer from './components/Footer'
 import Reveal from './components/Reveal'
 
 export const metadata: Metadata = {
-  title: 'Kirakira Advisory | AI automation for accounting firms',
-  description: 'Kirakira builds AI automation for Malaysian accounting firms: Claude keys your documents into AutoCount, SQL Account, Bukku or Xero, and your staff check and press Approve.',
+  title: 'Kirakira Advisory | AI automation for accountants',
+  description: 'Kirakira builds AI automation for accounting firms, accountants and company accounts departments in Malaysia: Claude keys your documents into AutoCount, SQL Account, Bukku or Xero, and your staff check and press Approve.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

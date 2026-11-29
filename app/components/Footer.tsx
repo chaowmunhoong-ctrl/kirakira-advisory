@@ -5,7 +5,7 @@ export default function Footer() {
         <div className="foot-grid">
           <div>
             <b>Kira<span>kira</span> Advisory</b>
-            <p style={{ margin: '8px 0 0', maxWidth: 380 }}>We build AI automation for Malaysian accounting firms. Claude keys the data in, your staff check and press Approve.</p>
+            <p style={{ margin: '8px 0 0', maxWidth: 380 }}>We build AI automation for accounting firms, accountants and company accounts teams in Malaysia. Claude keys the data in, your staff check and press Approve.</p>
           </div>
           <div className="links">
             <a href="/">Home</a>

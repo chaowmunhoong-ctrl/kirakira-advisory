@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: 'Who we are',
-    body: ['Kirakira Advisory (202603228882) is a Malaysian business that builds automation, manages social media and designs websites for accounting firms. This policy explains how we handle personal data on this website and in the tools we use to publish our own social media content.'],
+    body: ['Kirakira Advisory (202603228882) is a Malaysian business that builds automation, manages social media and designs websites for accounting firms, accountants and companies. This policy explains how we handle personal data on this website and in the tools we use to publish our own social media content.'],
   },
   {
     title: 'What we collect',

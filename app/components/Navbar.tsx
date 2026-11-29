@@ -18,7 +18,7 @@ export default function Navbar() {
       <div className="wrap mast-in">
         <Link href="/" className="logo" onClick={() => setOpen(false)}>
           <img src="/laozhou/profile.png" alt="" />
-          <span><b>Kira<span>kira</span></b><small>AI for accounting firms</small></span>
+          <span><b>Kira<span>kira</span></b><small>AI for accountants</small></span>
         </Link>
         <button className="burger" onClick={() => setOpen(!open)} aria-label="Menu">{open ? 'Close' : 'Menu'}</button>
         <nav className={'nav' + (open ? ' open' : '')}>

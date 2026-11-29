@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'What we build | Kirakira Advisory',
-  description: 'AI automation for accounting firms: Claude connected to AutoCount, SQL Account, Bukku or Xero, plus Google Sheets tools, social media and websites.',
+  description: 'AI automation for accounting firms, accountants and company accounts departments: Claude connected to AutoCount, SQL Account, Bukku or Xero, plus Google Sheets tools, social media and websites.',
 }
 
 const WA = 'https://wa.me/60173384916'
@@ -16,7 +16,7 @@ const main = [
 
 const extra = [
   { h: 'Google Sheets tools', p: 'Checklists, trackers and Apps Script automations where a sheet is the simplest answer. An extra tool alongside Claude.' },
-  { h: 'Social media', p: 'Posts, carousels and short videos for accounting firms, written from your clients’ point of view.' },
+  { h: 'Social media', p: 'Posts, carousels and short videos for accounting firms and businesses, written from your clients’ point of view.' },
   { h: 'Website design', p: 'Fast, mobile friendly websites like this one, with a blog that fills itself from your Facebook page.' },
 ]
 
@@ -24,9 +24,9 @@ export default function Services() {
   return (
     <>
       <div className="wrap page-head">
-        <div className="kicker"><span>What we build</span><span>Custom for each firm</span></div>
+        <div className="kicker"><span>What we build</span><span>Custom for each team</span></div>
         <h1>Claude, connected to <span className="hl">your books</span>.</h1>
-        <p className="lede">We do not sell an app. We build the automation for your firm, on the software you already use, and your staff stay in control.</p>
+        <p className="lede">We do not sell an app. We build the automation for your firm or company, on the software you already use, and your staff stay in control.</p>
       </div>
 
       <section style={{ paddingTop: 40 }}>

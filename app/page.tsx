@@ -2,7 +2,13 @@ import Link from 'next/link'
 import PostCard from './components/PostCard'
 import { posts } from './blog/posts'
 
-const WA = 'https://wa.me/60173384916?text=' + encodeURIComponent('Hi, I saw the Kirakira website. I would like to know how AI can help my accounting firm.')
+const WA = 'https://wa.me/60173384916?text=' + encodeURIComponent('Hi, I saw the Kirakira website. I would like to know how AI can help our accounts work.')
+
+const who = [
+  { e: '🏢', h: 'Accounting firms', p: 'Keep up with every client’s books at month end, without hiring more staff.' },
+  { e: '🧮', h: 'Accountants', p: 'Freelance or in practice: spend your time checking and advising, not typing.' },
+  { e: '🏭', h: 'Company accounts teams', p: 'The accounts department of a normal company: bills, claims, bank and reports done faster.' },
+]
 
 const pains = [
   { img: '/laozhou/comic-1.png', n: 'Month end', h: 'Still keying invoices one by one?', p: 'Piles of bills, receipts and bank statements, typed in line by line while the deadline gets closer.' },
@@ -34,7 +40,7 @@ const faqs = [
   { q: 'Do my staff need to learn a new app?', a: 'No. We connect Claude to the accounting software you already use. Your staff see a simple review page and press Approve.' },
   { q: 'Which accounting software do you work with?', a: 'AutoCount, SQL Account, Bukku and Xero today. Google Sheets is also used where it helps, as an extra tool.' },
   { q: 'Does AI post entries without anyone checking?', a: 'No. Nothing goes into your books until a person has checked it and pressed Approve.' },
-  { q: 'How do we start?', a: 'WhatsApp us. We look at one piece of your month end work, show you a demo on it, then build it for your firm.' },
+  { q: 'How do we start?', a: 'WhatsApp us. We look at one piece of your month end work, show you a demo on it, then build it for your firm or company.' },
 ]
 
 export default function Home() {
@@ -47,7 +53,7 @@ export default function Home() {
             <div className="rv">
               <div className="q">Still keying invoices one by one?</div>
               <h1>Let <span className="claude">Claude</span> key them in. <span className="hl">You just approve.</span></h1>
-              <p className="lede">Kirakira builds AI automation for Malaysian accounting firms. Claude connects to your accounting software, keys in your documents, makes your reports and answers your questions. Your staff stay in control.</p>
+              <p className="lede">Kirakira builds AI automation for accounting firms, accountants and company accounts departments. Claude connects to your accounting software, keys in your documents, makes your reports and answers your questions. Your staff stay in control.</p>
               <div className="hero-cta">
                 <a className="btn wa" href={WA} target="_blank" rel="noopener noreferrer">WhatsApp us for a demo</a>
                 <a className="btn ghost" href="#how">See how it works</a>
@@ -67,6 +73,11 @@ export default function Home() {
             <span className="chip" style={{ color: '#0e7c86' }}>Bukku</span>
             <span className="chip" style={{ color: '#13b5ea' }}>Xero</span>
             <span className="chip" style={{ color: '#d97757' }}>Claude AI</span>
+          </div>
+          <div className="who rv">
+            {who.map(w => (
+              <div key={w.h}><span>{w.e}</span><div><b>{w.h}</b><p>{w.p}</p></div></div>
+            ))}
           </div>
         </div>
       </section>
@@ -110,9 +121,9 @@ export default function Home() {
         <div className="wrap say-grid">
           <img src="/laozhou/profile.png" alt="老周" className="rv" />
           <div className="rv">
-            <blockquote>“Most firms only use AI to chat. The real saving comes when it is <em>connected to your books</em> and does the keying for you.”</blockquote>
+            <blockquote>“Most accountants only use AI to chat. The real saving comes when it is <em>connected to your books</em> and does the keying for you.”</blockquote>
             <div className="by">老周, 老周讲AI</div>
-            <div className="points"><span>Built for your firm</span><span>Staff approve every entry</span><span>Works with your current software</span></div>
+            <div className="points"><span>Built for your team</span><span>Staff approve every entry</span><span>Works with your current software</span></div>
           </div>
         </div>
       </section>
@@ -120,7 +131,7 @@ export default function Home() {
       {/* WHAT WE BUILD */}
       <section>
         <div className="wrap">
-          <div className="kicker"><span>What we build</span><span>Custom for each firm</span></div>
+          <div className="kicker"><span>What we build</span><span>Custom for each team</span></div>
           <h2 className="rv">Claude at the centre of your <span className="hl">office</span>.</h2>
           <div className="build">
             {builds.map(b => (
@@ -130,7 +141,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p className="also rv">Also: Google Sheets automations, social media and websites for accounting firms. <Link href="/services">See everything we build →</Link></p>
+          <p className="also rv">Also: Google Sheets automations, social media and websites for accountants. <Link href="/services">See everything we build →</Link></p>
         </div>
       </section>
 
@@ -169,7 +180,7 @@ export default function Home() {
           <div className="box rv">
             <img src="/laozhou/profile.png" alt="" />
             <h2>Want to see it on your own documents?</h2>
-            <p>Send us a WhatsApp. We will show you a short demo on the kind of work your firm does every month.</p>
+            <p>Send us a WhatsApp. We will show you a short demo on the kind of work your team does every month.</p>
             <a className="btn wa" href={WA} target="_blank" rel="noopener noreferrer">WhatsApp +60 17-338 4916</a>
           </div>
         </div>

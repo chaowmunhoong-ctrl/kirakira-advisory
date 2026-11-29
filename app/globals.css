@@ -98,6 +98,14 @@ h2 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 900; }
 .works small { font-weight: 800; color: var(--grey); margin-right: 6px; font-size: 14px; }
 .chip { background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-weight: 900; font-size: 15px; }
 
+/* Who we help */
+.who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+.who > div { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 16px 18px; }
+.who span { font-size: 26px; line-height: 1; }
+.who b { font-size: 17px; font-weight: 900; }
+.who p { margin: 4px 0 0; font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 900px) { .who { grid-template-columns: 1fr; } }
+
 /* Pain strip (comic panels) */
 .pain { background: var(--paper-2); border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); }
 .panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
