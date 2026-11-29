@@ -89,7 +89,7 @@ export default async function Home() {
       {/* PAIN: comic panels */}
       <section className="pain">
         <div className="wrap">
-          <div className="kicker"><span>老周讲AI</span><span>Sound familiar?</span></div>
+          <div className="kicker"><span>The problem</span><span>Sound familiar?</span></div>
           <h2 className="rv">Month end should not mean <span className="hl">late nights</span>.</h2>
           <div className="panels">
             {pains.map(x => (
