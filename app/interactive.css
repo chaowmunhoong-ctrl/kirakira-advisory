@@ -145,3 +145,7 @@ html[lang="zh-Hans"] .hero3 h1 { font-size: clamp(32px, 4vw, 54px); line-height:
 
 .fc-caption { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 18px 0 0; font-size: 20px; font-weight: 900; }
 .fc-caption b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 16px; }
+
+.logo-app { display: inline-grid; place-items: center; }
+.logo-app svg { width: 40px; height: 40px; }
+.logo-more { font-weight: 900; font-size: 16px; padding: 8px 16px; border: 2px dashed var(--ink); border-radius: 999px; background: var(--yellow); }

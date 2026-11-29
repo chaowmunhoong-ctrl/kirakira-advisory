@@ -1,3 +1,5 @@
+import { Gmail, Drive, Sheets, WhatsApp } from './AppIcons'
+import { L } from './Lang'
 // Ink-style icons to match the 老周 cartoons: thick black line, yellow / red / green fills.
 const ink = '#161616', yellow = '#ffd23f', red = '#d7262b', green = '#1fa855', paper = '#ffffff'
 const base = { fill: 'none', stroke: ink, strokeWidth: 3, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
@@ -115,8 +117,9 @@ export function Arrow() {
   )
 }
 
-// Software logos (pictures, not names)
-export function Logos({ height = 34 }: { height?: number }) {
+// Software logos (pictures, not names). `all` adds the everyday apps and "and more",
+// because we connect to much more than the 4 accounting programs (Jeffrey, 2026-11-29).
+export function Logos({ height = 34, all = false }: { height?: number; all?: boolean }) {
   const list = [
     ['/laozhou/logo-autocount.png', 'AutoCount'],
     ['/laozhou/logo-sql.png', 'SQL Account'],
@@ -126,6 +129,16 @@ export function Logos({ height = 34 }: { height?: number }) {
   return (
     <div className="logos">
       {list.map(([src, name]) => <img key={name} src={src} alt={name} style={{ height }} />)}
+      {all && (
+        <>
+          <span className="logo-app" title="Gmail"><Gmail /></span>
+          <span className="logo-app" title="Google Drive"><Drive /></span>
+          <span className="logo-app" title="Google Sheets"><Sheets /></span>
+          <img src="/laozhou/logo-excel.png" alt="Excel" style={{ height: height * 0.95 }} />
+          <span className="logo-app" title="WhatsApp"><WhatsApp /></span>
+          <span className="logo-more"><L zh="+ 还有更多" en="+ and more" /></span>
+        </>
+      )}
     </div>
   )
 }
