@@ -4,7 +4,7 @@
 // Lines move in the direction of the current step. Each loop shows the next example task.
 import { useEffect, useState, type ReactElement } from 'react'
 import { L, useLang } from './Lang'
-import { Gmail, Drive, Sheets, WhatsApp, More } from './AppIcons'
+import { Gmail, Drive, Sheets, More } from './AppIcons'
 
 type App = { key: string; name: { zh: string; en: string }; img?: string; Svg?: () => ReactElement }
 const apps: App[] = [
@@ -16,7 +16,6 @@ const apps: App[] = [
   { key: 'drive', name: { zh: 'Google Drive', en: 'Google Drive' }, Svg: Drive },
   { key: 'sheets', name: { zh: 'Google Sheets', en: 'Google Sheets' }, Svg: Sheets },
   { key: 'excel', name: { zh: 'Excel', en: 'Excel' }, img: '/laozhou/logo-excel.png' },
-  { key: 'whatsapp', name: { zh: 'WhatsApp', en: 'WhatsApp' }, Svg: WhatsApp },
   { key: 'more', name: { zh: '还有更多', en: 'and more' }, Svg: More },
 ]
 
@@ -41,7 +40,7 @@ const tasks = [
 const W = 1000, H = 640
 const YOU = { x: 130, y: 320 }, CLAUDE = { x: 470, y: 320 }
 // one tidy column on the right; the lines fan out from Claude, so none cross
-const appPos = apps.map((_, i) => ({ x: 820, y: 52 + i * 59.5 }))
+const appPos = apps.map((_, i) => ({ x: 820, y: 64 + i * 64 }))
 const pct = (p: { x: number; y: number }) => ({ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%` })
 const curve = (a: { x: number; y: number }, b: { x: number; y: number }) =>
   `M${a.x} ${a.y} C${a.x + 120} ${a.y}, ${b.x - 140} ${b.y}, ${b.x} ${b.y}`

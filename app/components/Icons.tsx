@@ -1,4 +1,4 @@
-import { Gmail, Drive, Sheets, WhatsApp } from './AppIcons'
+import { Gmail, Drive, Sheets } from './AppIcons'
 import { L } from './Lang'
 // Ink-style icons to match the 老周 cartoons: thick black line, yellow / red / green fills.
 const ink = '#161616', yellow = '#ffd23f', red = '#d7262b', green = '#1fa855', paper = '#ffffff'
@@ -135,7 +135,6 @@ export function Logos({ height = 34, all = false }: { height?: number; all?: boo
           <span className="logo-app" title="Google Drive"><Drive /></span>
           <span className="logo-app" title="Google Sheets"><Sheets /></span>
           <img src="/laozhou/logo-excel.png" alt="Excel" style={{ height: height * 0.95 }} />
-          <span className="logo-app" title="WhatsApp"><WhatsApp /></span>
           <span className="logo-more"><L zh="+ 还有更多" en="+ and more" /></span>
         </>
       )}

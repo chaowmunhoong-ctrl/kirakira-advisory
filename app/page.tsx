@@ -57,7 +57,7 @@ export default async function Home() {
       <section id="how">
         <div className="wrap">
           <h2><L zh="怎么做？你跟 Claude 说，Claude 帮你跟所有 apps 沟通" en="How it works: you talk to Claude, Claude talks to all your apps" /></h2>
-          <p className="sub" style={{ margin: '10px 0 0', fontWeight: 600 }}><L zh="会计软件、Gmail、Google Drive、Excel、WhatsApp……不止这些。" en="Accounting software, Gmail, Google Drive, Excel, WhatsApp, and more." /></p>
+          <p className="sub" style={{ margin: '10px 0 0', fontWeight: 600 }}><L zh="会计软件、Gmail、Google Drive、Excel……不止这些。" en="Accounting software, Gmail, Google Drive, Excel, and more." /></p>
           <FlowChart />
         </div>
       </section>

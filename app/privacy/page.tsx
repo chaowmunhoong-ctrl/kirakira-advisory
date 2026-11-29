@@ -15,8 +15,8 @@ const sections = [
     zh: { t: '我们的 Facebook 和 LinkedIn app', b: ['我们只用自己在 Meta（Facebook）和 LinkedIn 上的 app，把帖子和图片发布到我们管理的专页。这个 app 不会让其他用户登入，也不会收集、保存或分享浏览、点赞或留言的人的个人资料。'] } },
   { en: { t: 'How we use and share data', b: ['We use personal data only for the purpose it was given, such as replying to an enquiry or carrying out work you asked us to do. We do not sell personal data. We share it only with service providers we need to run our business (for example hosting and messaging), or where the law requires it.'] },
     zh: { t: '我们怎样使用和分享资料', b: ['我们只把个人资料用在原本的用途，例如回复询问，或完成你要我们做的工作。我们不会出售个人资料，只会分享给经营业务需要的服务商（例如主机和通讯服务），或在法律要求时提供。'] } },
-  { en: { t: 'Keeping and deleting data', b: ['We keep personal data only as long as we need it for the purpose above or as required by law. You may ask us to access, correct or delete your personal data at any time by email at jeffrey@kirakira.com.my, and we will respond within a reasonable time. We handle personal data in line with the Personal Data Protection Act 2010 (Malaysia).'] },
-    zh: { t: '保存和删除资料', b: ['我们只在上述用途需要或法律要求的期间保存个人资料。你可以随时通过 email jeffrey@kirakira.com.my 要求查看、更正或删除你的个人资料，我们会在合理时间内回复。我们按照马来西亚《2010 年个人资料保护法令》（PDPA）处理个人资料。'] } },
+  { en: { t: 'Keeping and deleting data', b: ['We keep personal data only as long as we need it for the purpose above or as required by law. You may ask us to access, correct or delete your personal data at any time by WhatsApp at +60 17-338 4916 or email at jeffrey@kirakira.com.my, and we will respond within a reasonable time. We handle personal data in line with the Personal Data Protection Act 2010 (Malaysia).'] },
+    zh: { t: '保存和删除资料', b: ['我们只在上述用途需要或法律要求的期间保存个人资料。你可以随时通过 WhatsApp +60 17-338 4916 或 email jeffrey@kirakira.com.my，要求查看、更正或删除你的个人资料，我们会在合理时间内回复。我们按照马来西亚《2010 年个人资料保护法令》（PDPA）处理个人资料。'] } },
   { en: { t: 'Changes', b: ['We may update this policy from time to time. The latest version is always on this page.'] },
     zh: { t: '更新', b: ['我们可能会不时更新本政策，最新版本一直放在这一页。'] } },
 ]

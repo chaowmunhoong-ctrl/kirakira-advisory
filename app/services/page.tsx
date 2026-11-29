@@ -37,7 +37,7 @@ export default function Services() {
     <>
       <div className="wrap page-head">
         <h1><L zh="让 Claude 连接你所有的软件" en="Claude, connected to all your tools" /></h1>
-        <p className="lede"><L zh="会计软件、Gmail、Google Drive、Excel、WhatsApp……你每天在用的，Claude 都可以连接。每一笔还是由你把关。" en="Accounting software, Gmail, Google Drive, Excel, WhatsApp: Claude connects to the tools you use every day. You still approve every entry." /></p>
+        <p className="lede"><L zh="会计软件、Gmail、Google Drive、Excel……你每天在用的，Claude 都可以连接。每一笔还是由你把关。" en="Accounting software, Gmail, Google Drive, Excel: Claude connects to the tools you use every day. You still approve every entry." /></p>
         <div style={{ marginTop: 26 }}><Logos height={40} all /></div>
       </div>
 
