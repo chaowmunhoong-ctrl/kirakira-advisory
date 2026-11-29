@@ -149,3 +149,5 @@ html[lang="zh-Hans"] .hero3 h1 { font-size: clamp(32px, 4vw, 54px); line-height:
 .logo-app { display: inline-grid; place-items: center; }
 .logo-app svg { width: 40px; height: 40px; }
 .logo-more { font-weight: 900; font-size: 16px; padding: 8px 16px; border: 2px dashed var(--ink); border-radius: 999px; background: var(--yellow); }
+
+.prose h2, html[lang="zh-Hans"] .prose h2 { font-size: 24px; margin: 30px 0 8px; }
