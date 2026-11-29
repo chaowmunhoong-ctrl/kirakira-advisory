@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import PostCard from '../components/PostCard'
+import Follow from '../components/Follow'
 import { posts } from './posts'
 
 export const metadata: Metadata = {
@@ -13,7 +14,8 @@ export default function Blog() {
       <div className="wrap page-head">
         <div className="kicker"><span>老周讲AI</span><span>{posts.length} posts</span></div>
         <h1>老周讲AI <span className="hl">Blog</span></h1>
-        <p className="lede">Practical AI tips for accountants, the same posts as our Facebook page. In Mandarin.</p>
+        <p className="lede">Practical AI tips for accountants from 老周, the Reels and posts from our 老周讲AI page. In Mandarin.</p>
+        <div style={{ marginTop: 22 }}><Follow small /></div>
       </div>
       <section style={{ paddingTop: 30 }}>
         <div className="wrap">

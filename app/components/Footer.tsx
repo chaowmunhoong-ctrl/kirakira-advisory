@@ -12,7 +12,10 @@ export default function Footer() {
             <a href="/services">What we build</a>
             <a href="/blog">Blog</a>
             <a href="/privacy">Privacy</a>
+            <a href="https://www.facebook.com/1175892268950348" target="_blank" rel="noopener noreferrer">老周讲AI Facebook</a>
+            <a href="https://www.instagram.com/jeffrey_chaow/" target="_blank" rel="noopener noreferrer">老周讲AI Instagram</a>
             <a href="https://wa.me/60173384916" target="_blank" rel="noopener noreferrer">WhatsApp +60 17-338 4916</a>
+            <a href="mailto:jeffrey@kirakira.com.my">jeffrey@kirakira.com.my</a>
           </div>
         </div>
         <div className="fine">

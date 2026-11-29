@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import PostCard from './components/PostCard'
+import Follow, { LAOZHOU_FB } from './components/Follow'
 import { posts } from './blog/posts'
 
 const WA = 'https://wa.me/60173384916?text=' + encodeURIComponent('Hi, I saw the Kirakira website. I would like to know how AI can help our accounts work.')
@@ -122,7 +123,7 @@ export default function Home() {
           <img src="/laozhou/profile.png" alt="老周" className="rv" />
           <div className="rv">
             <blockquote>“Most accountants only use AI to chat. The real saving comes when it is <em>connected to your books</em> and does the keying for you.”</blockquote>
-            <div className="by">老周, 老周讲AI</div>
+            <div className="by">老周, <a href={LAOZHOU_FB} target="_blank" rel="noopener noreferrer" style={{ color: '#ffd23f', fontWeight: 800 }}>老周讲AI on Facebook →</a></div>
             <div className="points"><span>Built for your team</span><span>Staff approve every entry</span><span>Works with your current software</span></div>
           </div>
         </div>
@@ -157,6 +158,10 @@ export default function Home() {
             <div className="posts">
               {posts.slice(0, 3).map(p => <div className="rv" key={p.id} style={{ display: 'flex' }}><PostCard p={p} /></div>)}
             </div>
+            <div className="rv" style={{ marginTop: 30, display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+              <b>Follow 老周 for a new AI tip every week:</b>
+              <Follow small />
+            </div>
           </div>
         </section>
       )}
@@ -182,6 +187,7 @@ export default function Home() {
             <h2>Want to see it on your own documents?</h2>
             <p>Send us a WhatsApp. We will show you a short demo on the kind of work your team does every month.</p>
             <a className="btn wa" href={WA} target="_blank" rel="noopener noreferrer">WhatsApp +60 17-338 4916</a>
+            <p style={{ margin: "18px 0 0", fontSize: 16 }}>or email <a href="mailto:jeffrey@kirakira.com.my" style={{ fontWeight: 800 }}>jeffrey@kirakira.com.my</a></p>
           </div>
         </div>
       </section>

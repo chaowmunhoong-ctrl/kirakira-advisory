@@ -60,6 +60,7 @@ export default function Services() {
             <h2>Tell us your slowest month end job.</h2>
             <p>We will show you how Claude can take it over, on your own kind of documents.</p>
             <a className="btn wa" href={WA} target="_blank" rel="noopener noreferrer">WhatsApp +60 17-338 4916</a>
+            <p style={{ margin: "18px 0 0", fontSize: 16 }}>or email <a href="mailto:jeffrey@kirakira.com.my" style={{ fontWeight: 800 }}>jeffrey@kirakira.com.my</a></p>
           </div>
         </div>
       </section>

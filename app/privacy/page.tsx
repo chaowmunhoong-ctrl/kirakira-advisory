@@ -26,7 +26,7 @@ const sections = [
   },
   {
     title: 'Keeping and deleting data',
-    body: ['We keep personal data only as long as we need it for the purpose above or as required by law. You may ask us to access, correct or delete your personal data at any time by WhatsApp at +60 17-338 4916, and we will respond within a reasonable time. We handle personal data in line with the Personal Data Protection Act 2010 (Malaysia).'],
+    body: ['We keep personal data only as long as we need it for the purpose above or as required by law. You may ask us to access, correct or delete your personal data at any time by WhatsApp at +60 17-338 4916 or email at jeffrey@kirakira.com.my, and we will respond within a reasonable time. We handle personal data in line with the Personal Data Protection Act 2010 (Malaysia).'],
   },
   {
     title: 'Changes',
