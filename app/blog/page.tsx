@@ -1,14 +1,17 @@
 import type { Metadata } from 'next'
 import PostCard from '../components/PostCard'
 import Follow from '../components/Follow'
-import { posts } from './posts'
+import { getPosts } from './posts'
+
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Blog | 老周讲AI | Kirakira Advisory',
   description: '老周讲AI: practical AI and automation tips for accountants, in Mandarin.',
 }
 
-export default function Blog() {
+export default async function Blog() {
+  const posts = await getPosts()
   return (
     <>
       <div className="wrap page-head">

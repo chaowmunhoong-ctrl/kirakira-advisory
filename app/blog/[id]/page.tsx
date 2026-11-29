@@ -1,15 +1,17 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { posts, title, body, excerpt, kindLabel, niceDate } from '../posts'
+import { getPosts, savedPosts, title, body, excerpt, kindLabel, niceDate } from '../posts'
+
+export const revalidate = 300
 
 export function generateStaticParams() {
-  return posts.map(p => ({ id: p.id }))
+  return savedPosts.map(p => ({ id: p.id }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
-  const p = posts.find(x => x.id === id)
+  const p = (await getPosts()).find(x => x.id === id)
   if (!p) return {}
   return {
     title: `${title(p)} | 老周讲AI`,
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function PostPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const p = posts.find(x => x.id === id)
+  const p = (await getPosts()).find(x => x.id === id)
   if (!p) notFound()
   return (
     <section style={{ paddingTop: 50 }}>

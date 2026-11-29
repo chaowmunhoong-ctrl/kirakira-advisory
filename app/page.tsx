@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import PostCard from './components/PostCard'
 import Follow, { LAOZHOU_FB } from './components/Follow'
-import { posts } from './blog/posts'
+import { getPosts } from './blog/posts'
+
+export const revalidate = 300
 
 const WA = 'https://wa.me/60173384916?text=' + encodeURIComponent('Hi, I saw the Kirakira website. I would like to know how AI can help our accounts work.')
 
@@ -44,7 +46,8 @@ const faqs = [
   { q: 'How do we start?', a: 'WhatsApp us. We look at one piece of your month end work, show you a demo on it, then build it for your firm or company.' },
 ]
 
-export default function Home() {
+export default async function Home() {
+  const posts = await getPosts()
   return (
     <>
       {/* HERO: what we do and who it is for, in five seconds */}
