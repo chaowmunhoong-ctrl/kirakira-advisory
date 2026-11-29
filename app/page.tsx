@@ -14,7 +14,7 @@ const who = [
 ]
 
 const pains = [
-  { img: '/laozhou/comic-1.png', n: 'Month end', h: 'Still keying invoices one by one?', p: 'Piles of bills, receipts and bank statements, typed in line by line while the deadline gets closer.' },
+  { img: '/laozhou/pain-1.webp', n: 'Month end', h: 'Still keying invoices one by one?', p: 'Piles of bills, receipts and bank statements, typed in line by line while the deadline gets closer.' },
   { img: '/laozhou/comic-chains.webp', n: 'Two systems', h: 'Stuck between AI and your accounting software?', p: 'Your staff copy from one screen and paste into the other. AI can do the keying, if it is connected.' },
   { img: '/laozhou/comic-3.png', n: 'No time', h: 'Short of staff in peak season?', p: 'Good accounts staff are hard to find. Let them check and decide, not type.' },
 ]
