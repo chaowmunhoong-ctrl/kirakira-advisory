@@ -7,13 +7,13 @@ import { LangProvider } from './components/Lang'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.kirakira.com.my'),
-  title: 'Kirakira | 会计人的 AI 帮手 · AI for accountants',
-  description: '月底单据一大叠？Claude 连接你的 AutoCount、SQL Account、Bukku 或 Xero，帮你把单据 key 进去，你检查、按 Approve 就好。Kirakira builds AI automation for accountants in Malaysia.',
+  title: 'Kirakira | AI for accountants · 会计人的 AI 帮手',
+  description: 'Month end piling up? Claude connects to your AutoCount, SQL Account, Bukku or Xero and keys your documents in; you check and press Approve. 月底单据一大叠？Claude 帮你 key，你按 Approve 就好。',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-Hans">
+    <html lang="en">
       <body>
         <LangProvider>
           <Navbar />

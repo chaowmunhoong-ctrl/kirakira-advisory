@@ -1,13 +1,13 @@
 'use client'
-// 中文 / English switch (Jeffrey, 2026-11-29). 中文 is the default (老周's voice).
+// English / 中文 switch (Jeffrey, 2026-11-29). English is the default; 中文 is 老周's voice.
 // The choice is remembered in the browser; ?lang=en or ?lang=zh in a link also sets it.
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 
 type Lang = 'zh' | 'en'
-const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: 'zh', setLang: () => {} })
+const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: 'en', setLang: () => {} })
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('zh')
+  const [lang, setLangState] = useState<Lang>('en')
   useEffect(() => {
     const q = new URLSearchParams(location.search).get('lang')
     const saved = (q === 'en' || q === 'zh') ? q : localStorage.getItem('lang')
