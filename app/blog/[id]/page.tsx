@@ -5,6 +5,8 @@ import { getPosts, savedPosts, title, body, excerpt, kindLabel, niceDate } from 
 
 export const revalidate = 300
 
+const PAGE_ID = '1175892268950348' // 老周讲AI Facebook page
+
 export function generateStaticParams() {
   return savedPosts.map(p => ({ id: p.id }))
 }
@@ -30,10 +32,19 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         <Link className="back" href="/blog">← All posts</Link>
         <div className="kicker" style={{ marginTop: 22 }}><span>老周讲AI · {kindLabel(p)}</span><span>{niceDate(p.date)}</span></div>
         <h1>{title(p)}</h1>
-        {p.image && <div className="pic"><img src={p.image} alt="" /></div>}
+        {p.kind === 'video' && p.videoId ? (
+          <div className="reel">
+            <iframe
+              src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(`https://www.facebook.com/${PAGE_ID}/videos/${p.videoId}/`)}&show_text=false&width=360&height=640`}
+              width="360" height="640" title={title(p)}
+              style={{ border: 'none', overflow: 'hidden' }} scrolling="no" allowFullScreen
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            />
+          </div>
+        ) : p.image && <div className="pic"><img src={p.image} alt="" /></div>}
         <div className="text">{body(p)}</div>
         <div className="fb">
-          <span>{p.kind === 'video' ? 'Watch the Reel on Facebook' : p.kind === 'album' ? 'See all the slides on Facebook' : 'See the post on Facebook'}</span>
+          <span>{p.kind === 'video' ? 'Like or comment on the Reel on Facebook' : p.kind === 'album' ? 'See all the slides on Facebook' : 'See the post on Facebook'}</span>
           <a className="btn small" href={p.link} target="_blank" rel="noopener noreferrer">Open on Facebook →</a>
         </div>
       </div>
