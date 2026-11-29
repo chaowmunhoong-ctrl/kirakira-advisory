@@ -6,7 +6,7 @@ import { useEffect } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 
 export const GA_ID = 'G-3KXDV8W67J'          // GA4 account "Kirakira Advisory", property "Kirakira website"
-export const META_PIXEL_ID = ''               // Meta Pixel for kirakira.com.my (empty = pixel off)
+export const META_PIXEL_ID = '2163168657619722' // Meta Pixel "Kirakira website" (ad account 608015177093805)
 
 type W = Window & { gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void }
 
