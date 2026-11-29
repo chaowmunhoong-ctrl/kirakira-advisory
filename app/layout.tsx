@@ -9,7 +9,7 @@ import Tracking from './components/Tracking'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.kirakira.com.my'),
-  title: 'Kirakira | AI for accountants · 会计人的 AI 帮手',
+  title: 'Kirakira | AI for accountants · 会计师的 AI 帮手',
   description: 'Month end piling up? Claude connects to your AutoCount, SQL Account, Bukku or Xero and keys your documents in; you check and press Approve. 月底单据一大叠？Claude 帮你 key，你按 Approve 就好。',
 }
 

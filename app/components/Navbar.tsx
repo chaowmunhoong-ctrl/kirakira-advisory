@@ -19,7 +19,7 @@ export default function Navbar() {
       <div className="wrap mast-in">
         <Link href="/" className="logo" onClick={() => setOpen(false)}>
           <img src="/laozhou/profile.png" alt="" />
-          <span><b>Kira<span>kira</span></b><small><L zh="会计人的 AI 帮手" en="AI for accountants" /></small></span>
+          <span><b>Kira<span>kira</span></b><small><L zh="会计师的 AI 帮手" en="AI for accountants" /></small></span>
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <nav className={'nav' + (open ? ' open' : '')}>

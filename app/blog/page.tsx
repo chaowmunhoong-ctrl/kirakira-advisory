@@ -17,7 +17,7 @@ export default async function Blog() {
     <>
       <div className="wrap page-head">
         <h1>老周讲AI <span className="hl"><L zh="文章" en="Blog" /></span></h1>
-        <p className="lede"><L zh="写给会计人的 AI 实用分享：老周讲AI Facebook 上的 Reel 和帖子，都在这里。" en="Practical AI tips for accountants from Lao Zhou: the Reels and posts from our 老周讲AI Facebook page. The posts are in Mandarin." /></p>
+        <p className="lede"><L zh="写给会计师的 AI 实用分享：老周讲AI Facebook 上的 Reel 和帖子，都在这里。" en="Practical AI tips for accountants from Lao Zhou: the Reels and posts from our 老周讲AI Facebook page. The posts are in Mandarin." /></p>
         <div style={{ marginTop: 22 }}><Follow small /></div>
       </div>
       <section style={{ paddingTop: 30 }}>
