@@ -16,7 +16,7 @@ const who = [
 const pains = [
   { img: '/laozhou/pain-1.webp', n: 'Month end', h: 'Still keying invoices one by one?', p: 'Piles of bills, receipts and bank statements, typed in line by line while the deadline gets closer.' },
   { img: '/laozhou/pain-2.webp', n: 'Two systems', h: 'Stuck between AI and your accounting software?', p: 'Your staff copy from one screen and paste into the other. AI can do the keying, if it is connected.' },
-  { img: '/laozhou/comic-3.png', n: 'No time', h: 'Short of staff in peak season?', p: 'Good accounts staff are hard to find. Let them check and decide, not type.' },
+  { img: '/laozhou/pain-3.webp', n: 'No time', h: 'Short of staff in peak season?', p: 'Good accounts staff are hard to find. Let them check and decide, not type.' },
 ]
 
 const steps = [
@@ -186,7 +186,7 @@ export default async function Home() {
       <section className="final" style={{ paddingTop: 20 }}>
         <div className="wrap">
           <div className="box rv">
-            <img src="/laozhou/profile.png" alt="" />
+            <img src="/laozhou/wave.webp" alt="老周 waving with a WhatsApp chat on his phone" />
             <h2>Want to see it on your own documents?</h2>
             <p>Send us a WhatsApp. We will show you a short demo on the kind of work your team does every month.</p>
             <a className="btn wa" href={WA} target="_blank" rel="noopener noreferrer">WhatsApp +60 17-338 4916</a>

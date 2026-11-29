@@ -171,7 +171,7 @@ h2 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 900; }
 .final .box { border: 2px solid var(--ink); border-radius: 26px; background: var(--yellow); padding: 52px 28px; box-shadow: 8px 8px 0 var(--ink); }
 .final h2 { margin-bottom: 14px; }
 .final p { margin: 0 auto 28px; max-width: 560px; font-size: 18px; }
-.final img { width: 110px; height: 110px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; margin: 0 auto 18px; object-fit: cover; }
+.final img { width: 150px; height: 150px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; margin: 0 auto 18px; object-fit: cover; }
 
 /* Footer */
 .foot { background: var(--ink); color: #cfcfcf; padding: 44px 0 28px; }

@@ -56,7 +56,7 @@ export default function Services() {
       <section className="final">
         <div className="wrap">
           <div className="box rv">
-            <img src="/laozhou/profile.png" alt="" />
+            <img src="/laozhou/wave.webp" alt="老周 waving with a WhatsApp chat on his phone" />
             <h2>Tell us your slowest month end job.</h2>
             <p>We will show you how Claude can take it over, on your own kind of documents.</p>
             <a className="btn wa" href={WA} target="_blank" rel="noopener noreferrer">WhatsApp +60 17-338 4916</a>
