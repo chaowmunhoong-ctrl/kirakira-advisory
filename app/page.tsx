@@ -2,19 +2,18 @@ import Link from 'next/link'
 import PostCard from './components/PostCard'
 import { LAOZHOU_FB } from './components/Follow'
 import { L, WaLink } from './components/Lang'
-import { IconDrive, IconApprove, IconDocs, IconBank, IconReport, IconAsk, Arrow, Logos } from './components/Icons'
+import { IconDrive, IconApprove, IconDocs, IconBank, IconReport, IconAsk, Arrow } from './components/Icons'
+import HeroDemo from './components/HeroDemo'
+import Hub from './components/Hub'
+import BeforeAfter from './components/BeforeAfter'
+import PainSlides from './components/PainSlides'
 import { getPosts } from './blog/posts'
 
 export const revalidate = 300
 
-// Pictures first, few words (Jeffrey, 2026-11-29). Follows Anthropic's frontend-design skill:
-// no eyebrow labels, no highlighted phrase, labels only where they mean something.
-
-const pains = [
-  { img: '/laozhou/pain-1.webp', zh: '晚上 11 点，还在一张张 key？', en: '11pm, still keying one by one?' },
-  { img: '/laozhou/pain-2.webp', zh: 'AI 和会计软件，中间靠你 copy paste？', en: 'Copy and paste between AI and your software?' },
-  { img: '/laozhou/pain-3.webp', zh: '旺季到了，请不到人？', en: 'Peak season, and nobody to hire?' },
-]
+// Pictures first, few words, and four interactive moments Jeffrey picked (2026-11-29):
+// live demo, pain slides, before/after slider, "connects to everything" hub.
+// Guided by Anthropic's frontend-design skill and Impeccable (animate, delight).
 
 const builds = [
   { Icon: IconDocs, zh: '单据 key 进会计软件', en: 'Documents into your accounting software' },
@@ -24,7 +23,7 @@ const builds = [
 ]
 
 const faqs = [
-  { zh: { q: '同事需要学新软件吗？', a: '不用。Claude 连接你现在用的会计软件，同事只要检查、按 Approve。' },
+  { zh: { q: '同事需要学新软件吗？', a: '不用。Claude 连接你现在用的软件，同事只要检查、按 Approve。' },
     en: { q: 'Does my team need to learn new software?', a: 'No. Claude connects to the software you already use. Your team checks and presses Approve.' } },
   { zh: { q: 'AI 会不会自己把账做进去？', a: '不会。每一笔都要有人按 Approve，才会进账。' },
     en: { q: 'Will AI post entries on its own?', a: 'No. Nothing goes into your books until a person presses Approve.' } },
@@ -36,36 +35,36 @@ export default async function Home() {
   const posts = await getPosts()
   return (
     <>
-      {/* 1. What we do, in one look */}
-      <section className="hero2">
-        <div className="hero2-bg" role="img" aria-label="老周 holds a laptop with every entry ticked" />
-        <div className="wrap hero2-in">
-          <div className="hero2-text">
+      {/* 1. What we do + the live demo */}
+      <section className="hero3">
+        <div className="wrap hero3-grid">
+          <div>
             <h1><L zh={<>让 AI 帮你把单据<br />key 进会计软件</>} en="AI that keys your documents into your accounting software" /></h1>
             <p className="sub"><L zh="Claude 帮你 key，你检查、按 Approve。" en="Claude does the keying. You check and press Approve." /></p>
             <WaLink className="btn wa"><L zh="WhatsApp 老周，看 demo" en="WhatsApp Lao Zhou for a demo" /></WaLink>
-            <div className="hero-logos"><Logos height={40} /></div>
           </div>
+          <HeroDemo />
         </div>
       </section>
 
-      {/* 2. Their pain: the pictures tell it */}
+      {/* 2. Their pain, one at a time */}
       <section className="pain">
         <div className="wrap">
-          <h2><L zh="月底，不应该加班到半夜" en="Month end should not mean late nights" /></h2>
-          <div className="panels">
-            {pains.map(x => (
-              <figure className="panel" key={x.img}>
-                <img src={x.img} alt="" loading="lazy" />
-                <figcaption><L zh={x.zh} en={x.en} /></figcaption>
-              </figure>
-            ))}
-          </div>
+          <h2><L zh="月底的你，是不是这样？" en="Is this your month end?" /></h2>
+          <PainSlides />
         </div>
       </section>
 
-      {/* 3. How it works: a picture flow */}
-      <section id="how">
+      {/* 3. Before / after */}
+      <section>
+        <div className="wrap">
+          <h2><L zh="拉一拉，看看差别" en="Drag to see the difference" /></h2>
+          <BeforeAfter before="/laozhou/pain-1.webp" after="/laozhou/after-1.webp" />
+        </div>
+      </section>
+
+      {/* 4. How it works */}
+      <section id="how" className="pain">
         <div className="wrap">
           <h2><L zh="3 步就好" en="How it works" /></h2>
           <div className="flow">
@@ -78,7 +77,18 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 4. 老周 */}
+      {/* 5. Connects to everything */}
+      <section>
+        <div className="wrap hub-wrap">
+          <div>
+            <h2><L zh="连接你每天在用的工具" en="Connected to the tools you use every day" /></h2>
+            <p className="sub"><L zh="会计软件、Gmail、Google Drive、Excel、WhatsApp……不止这些。" en="Accounting software, Gmail, Google Drive, Excel, WhatsApp, and more." /></p>
+          </div>
+          <Hub />
+        </div>
+      </section>
+
+      {/* 6. 老周 */}
       <section className="say">
         <div className="wrap say-grid">
           <img src="/laozhou/profile.png" alt="老周" />
@@ -90,7 +100,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 5. What we build: icon tiles */}
+      {/* 7. What we build */}
       <section>
         <div className="wrap">
           <h2><L zh="我们帮你做的" en="What we build" /></h2>
@@ -102,7 +112,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 6. Blog */}
+      {/* 8. Blog */}
       {posts.length > 0 && (
         <section className="pain">
           <div className="wrap">
@@ -117,7 +127,7 @@ export default async function Home() {
         </section>
       )}
 
-      {/* 7. Questions */}
+      {/* 9. Questions */}
       <section>
         <div className="wrap">
           <h2 style={{ textAlign: 'center' }}><L zh="常见问题" en="Questions" /></h2>
@@ -129,7 +139,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 8. One action */}
+      {/* 10. One action */}
       <section className="final" style={{ paddingTop: 20 }}>
         <div className="wrap">
           <div className="box">

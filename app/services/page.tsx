@@ -24,9 +24,12 @@ const main = [
 ]
 
 const extra = [
-  { Icon: IconSheet, zh: 'Google Sheets 工具', en: 'Google Sheets tools' },
-  { Icon: IconPhone, zh: '社交媒体', en: 'Social media' },
-  { Icon: IconWeb, zh: '网站设计', en: 'Website design' },
+  { Icon: IconSheet, zh: 'Google Sheets 工具', en: 'Google Sheets tools',
+    zhP: '清单、追踪表和自动化，用表格就能搞定的工作。', enP: 'Checklists, trackers and automations for work a sheet can handle.' },
+  { Icon: IconPhone, zh: '社交媒体', en: 'Social media',
+    zhP: '帮你的会计行做帖子、轮播图和短视频。', enP: 'Posts, carousels and short videos for your firm.' },
+  { Icon: IconWeb, zh: '网站设计', en: 'Website design',
+    zhP: '手机也好看的网站，就像这个。', enP: 'A website that works well on phones, like this one.' },
 ]
 
 export default function Services() {
@@ -54,10 +57,10 @@ export default function Services() {
 
       <section className="pain">
         <div className="wrap">
-          <h2><L zh="另外也做" en="Also" /></h2>
+          <h2><L zh="我们也帮你做" en="We also do" /></h2>
           <div className="extras">
-            {extra.map(({ Icon, zh, en }) => (
-              <div key={en}><Icon size={64} /><b><L zh={zh} en={en} /></b></div>
+            {extra.map(({ Icon, zh, en, zhP, enP }) => (
+              <div key={en}><Icon size={64} /><div><b><L zh={zh} en={en} /></b><p><L zh={zhP} en={enP} /></p></div></div>
             ))}
           </div>
         </div>
