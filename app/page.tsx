@@ -187,7 +187,7 @@ export default function Home() {
             <h2>Want to see it on your own documents?</h2>
             <p>Send us a WhatsApp. We will show you a short demo on the kind of work your team does every month.</p>
             <a className="btn wa" href={WA} target="_blank" rel="noopener noreferrer">WhatsApp +60 17-338 4916</a>
-            <p style={{ margin: "18px 0 0", fontSize: 16 }}>or email <a href="mailto:jeffrey@kirakira.com.my" style={{ fontWeight: 800 }}>jeffrey@kirakira.com.my</a></p>
+            <p style={{ margin: "18px auto 0", fontSize: 16 }}>or email <a href="mailto:jeffrey@kirakira.com.my" style={{ fontWeight: 800 }}>jeffrey@kirakira.com.my</a></p>
           </div>
         </div>
       </section>
