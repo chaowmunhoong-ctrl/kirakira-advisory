@@ -5,82 +5,29 @@ import { usePathname } from 'next/navigation'
 
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
-  { href: '/blog', label: 'Insights' },
+  { href: '/services', label: 'What we build' },
+  { href: '/blog', label: 'Blog' },
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const pathname = usePathname()
-
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href)
-
+  const path = usePathname()
+  const on = (h: string) => (h === '/' ? path === '/' : path.startsWith(h))
   return (
-    <nav style={{ backgroundColor: '#0051BA' }}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16">
-
-          {/* Logo */}
-          <Link href="/" className="text-xl font-extrabold text-white tracking-tight">
-            Kira<span style={{ color: '#FFDA1A' }}>kira</span>
-            <span className="text-sm font-normal opacity-75 ml-2 hidden sm:inline">Advisory</span>
-          </Link>
-
-          {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-2">
-            {links.map(l => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="px-5 py-2 rounded text-sm font-bold transition"
-                style={
-                  isActive(l.href)
-                    ? { backgroundColor: '#FFDA1A', color: '#0051BA' }
-                    : { color: 'rgba(255,255,255,0.85)' }
-                }
-              >
-                {l.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* Hamburger */}
-          <button
-            className="md:hidden flex flex-col gap-1.5 p-2"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-          >
-            <span className="block h-0.5 w-6 bg-white transition-all duration-300"
-              style={{ transform: open ? 'translateY(8px) rotate(45deg)' : 'none' }} />
-            <span className="block h-0.5 w-6 bg-white transition-all duration-300"
-              style={{ opacity: open ? 0 : 1 }} />
-            <span className="block h-0.5 w-6 bg-white transition-all duration-300"
-              style={{ transform: open ? 'translateY(-8px) rotate(-45deg)' : 'none' }} />
-          </button>
-        </div>
-
-        {/* Mobile drawer */}
-        {open && (
-          <div className="md:hidden pb-5 flex flex-col gap-1 border-t border-white border-opacity-20 pt-4">
-            {links.map(l => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="text-sm font-bold py-3 px-4 rounded transition"
-                style={
-                  isActive(l.href)
-                    ? { backgroundColor: '#FFDA1A', color: '#0051BA' }
-                    : { color: 'rgba(255,255,255,0.85)' }
-                }
-              >
-                {l.label}
-              </Link>
-            ))}
-          </div>
-        )}
+    <header className="mast">
+      <div className="wrap mast-in">
+        <Link href="/" className="logo" onClick={() => setOpen(false)}>
+          <img src="/laozhou/profile.png" alt="" />
+          <span><b>Kira<span>kira</span></b><small>AI for accounting firms</small></span>
+        </Link>
+        <button className="burger" onClick={() => setOpen(!open)} aria-label="Menu">{open ? 'Close' : 'Menu'}</button>
+        <nav className={'nav' + (open ? ' open' : '')}>
+          {links.map(l => (
+            <Link key={l.href} href={l.href} className={on(l.href) ? 'on' : ''} onClick={() => setOpen(false)}>{l.label}</Link>
+          ))}
+          <a className="btn wa small" href="https://wa.me/60173384916" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+        </nav>
       </div>
-    </nav>
+    </header>
   )
 }

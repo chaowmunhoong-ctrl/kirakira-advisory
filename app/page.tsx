@@ -1,230 +1,179 @@
-'use client'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
-import SocialIcon from './components/SocialIcon'
+import PostCard from './components/PostCard'
+import { posts } from './blog/posts'
 
-/* ── Scroll-reveal hook ── */
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .bar-grow')
-    const io = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') }),
-      { threshold: 0.15 }
-    )
-    els.forEach(el => io.observe(el))
-    return () => io.disconnect()
-  }, [])
-}
+const WA = 'https://wa.me/60173384916?text=' + encodeURIComponent('Hi, I saw the Kirakira website. I would like to know how AI can help my accounting firm.')
 
-/* ── Count-up hook ── */
-function useCountUp(target: number, suffix = '', duration = 1800) {
-  const [val, setVal] = useState(0)
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      io.disconnect()
-      const start = performance.now()
-      const tick = (now: number) => {
-        const p = Math.min((now - start) / duration, 1)
-        setVal(Math.floor(p * target))
-        if (p < 1) requestAnimationFrame(tick)
-        else setVal(target)
-      }
-      requestAnimationFrame(tick)
-    }, { threshold: 0.5 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [target, duration])
-  return { ref, display: val + suffix }
-}
-
-const pillars = [
-  {
-    number: '01',
-    icon: '⚡',
-    title: 'Automation',
-    description: 'Built on Google Sheets and Apps Script, we automate routine processes, speed up checking and review, and connect everything directly into your accounting software — eliminating the manual work that slows accounting teams down.',
-  },
-  {
-    number: '02',
-    icon: '📣',
-    title: 'Social Media Management',
-    description: 'End-to-end social media presence — content, scheduling, and SEO-optimised blog articles — so the right clients find you without you lifting a finger.',
-  },
-  {
-    number: '03',
-    icon: '🌐',
-    title: 'Website Design',
-    description: 'We design, build, and maintain a fast, professional website that reflects your firm and turns visitors into enquiries.',
-  },
+const pains = [
+  { img: '/laozhou/comic-1.png', n: 'Month end', h: 'Still keying invoices one by one?', p: 'Piles of bills, receipts and bank statements, typed in line by line while the deadline gets closer.' },
+  { img: '/laozhou/comic-chains.webp', n: 'Two systems', h: 'Stuck between AI and your accounting software?', p: 'Your staff copy from one screen and paste into the other. AI can do the keying, if it is connected.' },
+  { img: '/laozhou/comic-3.png', n: 'No time', h: 'Short of staff in peak season?', p: 'Good accounts staff are hard to find. Let them check and decide, not type.' },
 ]
 
-const whyUs = [
-  { title: 'Built for Accountants', desc: 'We understand accounting workflows, not just technology. Every solution is designed with the accounting professional in mind.' },
-  { title: 'Practical & Lean', desc: 'No bloated enterprise software. We build targeted solutions that solve the exact problem you have — nothing more, nothing less.' },
-  { title: 'Fast to Implement', desc: 'Most solutions are up and running within days, not months. You see real results quickly.' },
+const steps = [
+  { h: 'Drop in the documents', p: 'Invoices, bills, receipts and bank statements go into a Google Drive folder, as PDF or phone photo.', icon: 'doc' },
+  { h: 'Claude keys them in', p: 'Claude reads each document and prepares the entries for AutoCount, SQL Account, Bukku or Xero.', icon: 'spark' },
+  { h: 'Your staff press Approve', p: 'A simple review page shows every entry next to its document. Your staff check, fix if needed, then Approve.', icon: 'tick' },
 ]
 
-function StatCard({ value, suffix, label, delay }: { value: number; suffix: string; label: string; delay: string }) {
-  const { ref, display } = useCountUp(value, suffix)
-  return (
-    <div ref={ref} className="text-center" style={{ transitionDelay: delay }}>
-      <p className="text-3xl sm:text-4xl font-extrabold" style={{ color: '#FFDA1A' }}>{display}</p>
-      <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.7)' }}>{label}</p>
-    </div>
-  )
+function Icon({ k }: { k: string }) {
+  const s = { width: 54, height: 54, fill: 'none', stroke: '#161616', strokeWidth: 2.4, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  if (k === 'doc') return <svg viewBox="0 0 54 54" {...s}><path d="M14 6h18l10 10v32H14z" fill="#fff" /><path d="M32 6v10h10M20 26h16M20 33h16M20 40h10" /></svg>
+  if (k === 'spark') return <svg viewBox="0 0 54 54" {...s}><path d="M27 5v44M5 27h44M11 11l32 32M43 11L11 43" stroke="#d97757" strokeWidth={4} /></svg>
+  return <svg viewBox="0 0 54 54" {...s}><circle cx="27" cy="27" r="21" fill="#ffd23f" /><path d="M17 28l7 7 13-15" strokeWidth={4} /></svg>
 }
+
+const builds = [
+  { h: 'Documents into your accounting software', p: 'Sales invoices, supplier bills, receipts and claims keyed in by Claude, checked by your staff.', e: '🧾' },
+  { h: 'Bank statements into the cash book', p: 'Each month’s statement turned into cash book entries and matched against open invoices.', e: '🏦' },
+  { h: 'Management reports in minutes', p: 'Monthly P&L, cash at bank, who owes you and unpaid bills, straight from your books.', e: '📊' },
+  { h: 'Ask your books a question', p: '“Which customers have not paid?” Claude answers from the live data in plain words.', e: '💬' },
+]
+
+const faqs = [
+  { q: 'Do my staff need to learn a new app?', a: 'No. We connect Claude to the accounting software you already use. Your staff see a simple review page and press Approve.' },
+  { q: 'Which accounting software do you work with?', a: 'AutoCount, SQL Account, Bukku and Xero today. Google Sheets is also used where it helps, as an extra tool.' },
+  { q: 'Does AI post entries without anyone checking?', a: 'No. Nothing goes into your books until a person has checked it and pressed Approve.' },
+  { q: 'How do we start?', a: 'WhatsApp us. We look at one piece of your month end work, show you a demo on it, then build it for your firm.' },
+]
 
 export default function Home() {
-  useReveal()
-
   return (
-    <div>
-
-      {/* ── Hero ── */}
-      <section style={{ backgroundColor: '#0051BA', position: 'relative', overflow: 'hidden' }} className="px-4 sm:px-6 pt-16 sm:pt-20 pb-16 sm:pb-24">
-
-        {/* Dot pattern */}
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle, rgba(255,218,26,0.08) 1px, transparent 1px)', backgroundSize: '32px 32px', pointerEvents: 'none' }} />
-
-        {/* Floating shapes */}
-        <div className="shape-a absolute rounded-full opacity-10" style={{ width: 220, height: 220, backgroundColor: '#FFDA1A', top: '-60px', right: '10%' }} />
-        <div className="shape-b absolute rounded-full opacity-10" style={{ width: 140, height: 140, backgroundColor: '#fff', bottom: '10%', left: '5%' }} />
-        <div className="shape-c absolute opacity-10" style={{ width: 80, height: 80, backgroundColor: '#FFDA1A', bottom: '20%', right: '20%', borderRadius: '16px', transform: 'rotate(20deg)' }} />
-
-        <div className="max-w-6xl mx-auto relative">
-          <div className="flex flex-col lg:flex-row items-center gap-12">
-
-            {/* Left */}
-            <div className="lg:w-1/2 text-center lg:text-left">
-              <div className="badge-in inline-block px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-6" style={{ backgroundColor: '#FFDA1A', color: '#0051BA' }}>
-                Automation, Social Media & Website Design for Accounting Firms
+    <>
+      {/* HERO: what we do and who it is for, in five seconds */}
+      <section className="hero">
+        <div className="wrap">
+          <div className="hero-grid">
+            <div className="rv">
+              <div className="q">Still keying invoices one by one?</div>
+              <h1>Let <span className="claude">Claude</span> key them in. <span className="hl">You just approve.</span></h1>
+              <p className="lede">Kirakira builds AI automation for Malaysian accounting firms. Claude connects to your accounting software, keys in your documents, makes your reports and answers your questions. Your staff stay in control.</p>
+              <div className="hero-cta">
+                <a className="btn wa" href={WA} target="_blank" rel="noopener noreferrer">WhatsApp us for a demo</a>
+                <a className="btn ghost" href="#how">See how it works</a>
               </div>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6">
-                <span className="word word-1">Work</span>{' '}
-                <span className="word word-2">Smarter.</span><br />
-                <span className="word word-3" style={{ color: '#FFDA1A' }}>Not</span>{' '}
-                <span className="word word-4" style={{ color: '#FFDA1A' }}>Harder.</span>
-              </h1>
-              <p className="fade-up text-lg sm:text-xl leading-relaxed mb-10" style={{ color: 'rgba(255,255,255,0.85)', animationDelay: '0.8s', opacity: 0 }}>
-                Kirakira Advisory helps accounting firms in three ways: we automate the busywork behind the scenes, manage your social media presence, and design a website that makes the right first impression.
-              </p>
-              <div className="fade-up flex flex-col sm:flex-row gap-4 justify-center lg:justify-start" style={{ animationDelay: '1s', opacity: 0 }}>
-                <Link href="/services" className="btn-glow px-8 py-4 rounded font-bold text-base hover:opacity-90 transition" style={{ backgroundColor: '#FFDA1A', color: '#0051BA' }}>
-                  Explore Services
-                </Link>
-              </div>
+              <div className="hero-note">Free first chat · We show it on your own kind of documents</div>
             </div>
-
-            {/* Right — animated automation icon + stats */}
-            <div className="lg:w-1/2 w-full fade-up" style={{ animationDelay: '0.4s', opacity: 0 }}>
-              <SocialIcon />
-              <div className="mt-6 pt-5 flex flex-col sm:flex-row justify-center gap-4 sm:gap-6" style={{ borderTop: '1px solid rgba(255,255,255,0.15)' }}>
-                <div>
-                  <p className="text-xs font-bold tracking-widest uppercase mb-2 text-center" style={{ color: 'rgba(255,255,255,0.5)' }}>Tools we automate</p>
-                  <p className="text-sm font-medium text-center" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                    Google Sheets · Apps Script · SQL Account
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs font-bold tracking-widest uppercase mb-2 text-center" style={{ color: 'rgba(255,255,255,0.5)' }}>Platforms we manage</p>
-                  <p className="text-sm font-medium text-center" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                    Facebook · LinkedIn · Blog
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs font-bold tracking-widest uppercase mb-2 text-center" style={{ color: 'rgba(255,255,255,0.5)' }}>Websites we build</p>
-                  <p className="text-sm font-medium text-center" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                    Mobile and Desktop Responsive · SEO Optimisation
-                  </p>
-                </div>
-              </div>
+            <div className="hero-art rv">
+              <div className="frame"><img src="/laozhou/hero-scene.png" alt="老周 tired at a desk of paper, then smiling with a laptop full of green ticks" /></div>
+              <div className="bubble b1">Month end, done before lunch.</div>
+              <div className="bubble b2">Approve ✓</div>
             </div>
-
+          </div>
+          <div className="works rv">
+            <small>Works with</small>
+            <span className="chip" style={{ color: '#e53935' }}>AutoCount</span>
+            <span className="chip" style={{ color: '#7b2b8f' }}>SQL Account</span>
+            <span className="chip" style={{ color: '#0e7c86' }}>Bukku</span>
+            <span className="chip" style={{ color: '#13b5ea' }}>Xero</span>
+            <span className="chip" style={{ color: '#d97757' }}>Claude AI</span>
           </div>
         </div>
       </section>
 
-      {/* Yellow bar */}
-      <div className="h-1.5" style={{ backgroundColor: '#FFDA1A' }} />
-
-      {/* ── Services ── */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14 reveal">
-            <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#0051BA' }}>What We Do</p>
-            <h2 className="text-4xl sm:text-5xl font-bold mb-5" style={{ color: '#111' }}>Our Services</h2>
-            <p className="text-lg max-w-xl mx-auto" style={{ color: '#666' }}>
-              Everything we do falls into three clear areas: automating your workflows, managing your social media, and designing a website that works for you.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {pillars.map((p, i) => (
-              <div
-                key={p.title}
-                className={`card-hover reveal reveal-delay-${i + 1} p-8 sm:p-10 rounded-xl border-2 relative`}
-                style={{ borderColor: '#E5E7EB' }}
-              >
-                <p className="absolute top-6 right-7 text-sm font-extrabold" style={{ color: '#E5E7EB' }}>{p.number}</p>
-                <div className="card-icon text-5xl mb-5">{p.icon}</div>
-                <h3 className="text-2xl font-bold mb-3" style={{ color: '#0051BA' }}>{p.title}</h3>
-                <p className="text-base leading-relaxed" style={{ color: '#555' }}>{p.description}</p>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-12 reveal">
-            <Link href="/services" className="inline-block px-8 py-4 rounded font-bold text-base hover:opacity-90 transition" style={{ backgroundColor: '#0051BA', color: '#fff' }}>
-              View Full Service Details →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Why Us ── */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6" style={{ backgroundColor: '#F4F6FB' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14 reveal">
-            <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#0051BA' }}>Why Kirakira</p>
-            <h2 className="text-4xl sm:text-5xl font-bold" style={{ color: '#111' }}>Built Around Your Work</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {whyUs.map((w, i) => (
-              <div key={w.title} className={`reveal reveal-delay-${i + 1} bg-white p-8 sm:p-10 rounded-xl shadow-sm text-center hover:shadow-lg transition-shadow duration-300`}>
-                <div className="bar-grow h-1.5 mx-auto mb-6 rounded" style={{ backgroundColor: '#FFDA1A', display: 'block' }} />
-                <h3 className="text-xl font-bold mb-4" style={{ color: '#111' }}>{w.title}</h3>
-                <p className="text-base leading-relaxed" style={{ color: '#666' }}>{w.desc}</p>
+      {/* PAIN: comic panels */}
+      <section className="pain">
+        <div className="wrap">
+          <div className="kicker"><span>老周讲AI</span><span>Sound familiar?</span></div>
+          <h2 className="rv">Month end should not mean <span className="hl">late nights</span>.</h2>
+          <div className="panels">
+            {pains.map(x => (
+              <div className="panel rv" key={x.h}>
+                <img src={x.img} alt="" loading="lazy" />
+                <div className="t"><div className="n">{x.n}</div><h3>{x.h}</h3><p>{x.p}</p></div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="cta-gradient py-20 px-4 sm:px-6" style={{ position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle, rgba(255,218,26,0.07) 1px, transparent 1px)', backgroundSize: '32px 32px', pointerEvents: 'none' }} />
-        <div className="max-w-3xl mx-auto text-center relative reveal">
-          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-5">Ready to Work Smarter?</h2>
-          <p className="text-lg mb-10" style={{ color: 'rgba(255,255,255,0.8)' }}>
-            Tell us about your workflow challenge and we will recommend the right solution.
-          </p>
-          <a
-            href="https://wa.me/60173384916"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-glow inline-flex items-center gap-3 px-10 py-4 rounded font-bold text-lg hover:opacity-90 transition"
-            style={{ backgroundColor: '#25D366', color: '#fff' }}
-          >
-            <svg viewBox="0 0 32 32" width="24" height="24" fill="white" xmlns="http://www.w3.org/2000/svg">
-              <path d="M16 2C8.268 2 2 8.268 2 16c0 2.478.668 4.797 1.832 6.793L2 30l7.418-1.805A13.94 13.94 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.556 11.556 0 0 1-5.91-1.617l-.424-.252-4.402 1.07 1.1-4.285-.276-.44A11.556 11.556 0 0 1 4.4 16C4.4 9.59 9.59 4.4 16 4.4S27.6 9.59 27.6 16 22.41 27.6 16 27.6zm6.344-8.676c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.553-.174-.786.174-.232.347-.9 1.132-1.103 1.365-.203.232-.405.26-.754.086-.348-.174-1.47-.542-2.8-1.726-1.034-.922-1.732-2.06-1.936-2.408-.203-.348-.022-.536.153-.71.157-.156.348-.405.522-.608.174-.202.232-.347.348-.579.116-.232.058-.434-.029-.608-.087-.174-.786-1.896-1.077-2.597-.283-.682-.57-.59-.786-.6l-.67-.012c-.232 0-.608.087-.927.434-.319.348-1.218 1.19-1.218 2.9s1.247 3.363 1.42 3.595c.174.232 2.454 3.747 5.945 5.254.832.36 1.48.574 1.985.734.834.267 1.594.23 2.194.14.67-.1 2.06-.842 2.35-1.656.29-.813.29-1.51.203-1.656-.086-.145-.319-.232-.667-.406z"/>
-            </svg>
-            WhatsApp Us
-          </a>
+      {/* HOW IT WORKS */}
+      <section id="how">
+        <div className="wrap">
+          <div className="kicker"><span>How it works</span><span>3 steps</span></div>
+          <h2 className="rv">AI does the typing. <span className="hl">People do the checking.</span></h2>
+          <div className="steps rv">
+            {steps.map((s, i) => (
+              <div className="step" key={s.h}>
+                <div className="big">{i + 1}</div>
+                <Icon k={s.icon} />
+                <h3>{s.h}</h3>
+                <p>{s.p}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-    </div>
+      {/* 老周 SAYS */}
+      <section className="say">
+        <div className="wrap say-grid">
+          <img src="/laozhou/profile.png" alt="老周" className="rv" />
+          <div className="rv">
+            <blockquote>“Most firms only use AI to chat. The real saving comes when it is <em>connected to your books</em> and does the keying for you.”</blockquote>
+            <div className="by">老周, 老周讲AI</div>
+            <div className="points"><span>Built for your firm</span><span>Staff approve every entry</span><span>Works with your current software</span></div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHAT WE BUILD */}
+      <section>
+        <div className="wrap">
+          <div className="kicker"><span>What we build</span><span>Custom for each firm</span></div>
+          <h2 className="rv">Claude at the centre of your <span className="hl">office</span>.</h2>
+          <div className="build">
+            {builds.map(b => (
+              <div className="bcard rv" key={b.h}>
+                <div className="ic" style={{ fontSize: 26 }}>{b.e}</div>
+                <div><h3>{b.h}</h3><p>{b.p}</p></div>
+              </div>
+            ))}
+          </div>
+          <p className="also rv">Also: Google Sheets automations, social media and websites for accounting firms. <Link href="/services">See everything we build →</Link></p>
+        </div>
+      </section>
+
+      {/* BLOG */}
+      {posts.length > 0 && (
+        <section className="pain">
+          <div className="wrap">
+            <div className="kicker"><span>老周讲AI</span><span>From our Facebook page</span></div>
+            <div className="more">
+              <h2 className="rv">Latest from 老周</h2>
+              <Link className="btn ghost small" href="/blog">All posts →</Link>
+            </div>
+            <div className="posts">
+              {posts.slice(0, 3).map(p => <div className="rv" key={p.id} style={{ display: 'flex' }}><PostCard p={p} /></div>)}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* FAQ */}
+      <section>
+        <div className="wrap">
+          <div className="kicker"><span>Questions</span><span>Short answers</span></div>
+          <h2 className="rv" style={{ textAlign: 'center' }}>Before you ask</h2>
+          <div className="faq">
+            {faqs.map(f => (
+              <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="final" style={{ paddingTop: 20 }}>
+        <div className="wrap">
+          <div className="box rv">
+            <img src="/laozhou/profile.png" alt="" />
+            <h2>Want to see it on your own documents?</h2>
+            <p>Send us a WhatsApp. We will show you a short demo on the kind of work your firm does every month.</p>
+            <a className="btn wa" href={WA} target="_blank" rel="noopener noreferrer">WhatsApp +60 17-338 4916</a>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
