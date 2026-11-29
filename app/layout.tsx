@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import Reveal from './components/Reveal'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.kirakira.com.my'),
   title: 'Kirakira Advisory | AI automation for accountants',
   description: 'Kirakira builds AI automation for accounting firms, accountants and company accounts departments in Malaysia: Claude keys your documents into AutoCount, SQL Account, Bukku or Xero, and your staff check and press Approve.',
 }
