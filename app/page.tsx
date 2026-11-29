@@ -2,9 +2,9 @@ import Link from 'next/link'
 import PostCard from './components/PostCard'
 import { LAOZHOU_FB } from './components/Follow'
 import { L, WaLink } from './components/Lang'
-import { IconDrive, IconApprove, IconDocs, IconBank, IconReport, IconAsk, Arrow } from './components/Icons'
+import { IconDocs, IconBank, IconReport, IconAsk } from './components/Icons'
 import HeroDemo from './components/HeroDemo'
-import Hub from './components/Hub'
+import FlowChart from './components/FlowChart'
 import PainRows from './components/PainRows'
 import { getPosts } from './blog/posts'
 
@@ -53,28 +53,12 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 4. How it works */}
+      {/* 3. How it works = the whole workflow, moving (How it works + tools merged, Jeffrey 2026-11-29) */}
       <section id="how">
         <div className="wrap">
-          <h2><L zh="3 步就好" en="How it works" /></h2>
-          <div className="flow">
-            <div className="flow-step"><IconDrive size={96} /><b><L zh="单据放进 Google Drive" en="Put documents in Google Drive" /></b></div>
-            <Arrow />
-            <div className="flow-step"><img src="/laozhou/logo-claude.png" alt="Claude" width={96} height={96} /><b><L zh="Claude 帮你 key" en="Claude keys them in" /></b></div>
-            <Arrow />
-            <div className="flow-step"><IconApprove size={96} /><b><L zh="你检查，按 Approve" en="You check and press Approve" /></b></div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Connects to everything */}
-      <section className="pain">
-        <div className="wrap hub-wrap">
-          <div>
-            <h2><L zh="连接你每天在用的工具" en="Connected to the tools you use every day" /></h2>
-            <p className="sub"><L zh="会计软件、Gmail、Google Drive、Excel、WhatsApp……不止这些。" en="Accounting software, Gmail, Google Drive, Excel, WhatsApp, and more." /></p>
-          </div>
-          <Hub />
+          <h2><L zh="怎么做？你跟 Claude 说，Claude 帮你跟所有 apps 沟通" en="How it works: you talk to Claude, Claude talks to all your apps" /></h2>
+          <p className="sub" style={{ margin: '10px 0 0', fontWeight: 600 }}><L zh="会计软件、Gmail、Google Drive、Excel、WhatsApp……不止这些。" en="Accounting software, Gmail, Google Drive, Excel, WhatsApp, and more." /></p>
+          <FlowChart />
         </div>
       </section>
 

@@ -101,3 +101,44 @@ html[lang="zh-Hans"] .hero3 h1 { font-size: clamp(32px, 4vw, 54px); line-height:
 .pain1 li::before { content: '✗'; color: var(--red); font-weight: 900; }
 .pain1-fix { margin: 22px 0 0; font-size: 20px; font-weight: 900; color: var(--green); }
 @media (max-width: 760px) { .pain1 { grid-template-columns: 1fr; gap: 20px; } .pain1 img { max-width: 240px; } .pain1 li, .pain1-fix { font-size: 17px; } }
+
+/* Workflow flow chart (Jeffrey 2026-11-29) */
+.fc { margin-top: 26px; }
+.fc-tabs { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; font-weight: 800; }
+.fc-tabs button { font: inherit; font-weight: 800; font-size: 15px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; cursor: pointer; }
+.fc-tabs button.on { background: var(--ink); color: #fff; }
+.fc-board { position: relative; width: 100%; aspect-ratio: 1000 / 640; container-type: inline-size; background: #fff; border: 2px solid var(--ink); border-radius: 22px; overflow: hidden; }
+.fc-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fc-lines .base { fill: none; stroke: #d9cdb8; stroke-width: 3; }
+.fc-lines .live { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 10 14; stroke-linecap: round; transition: opacity .3s; }
+.fc-lines .live.off { opacity: 0; }
+.fc-lines .live.go { animation: fcgo .7s linear infinite; }
+.fc-lines .live.back { animation: fcback .7s linear infinite; }
+.fc-lines .live.green { stroke: var(--green); }
+@keyframes fcgo { to { stroke-dashoffset: -24; } }
+@keyframes fcback { to { stroke-dashoffset: 24; } }
+.fc-you, .fc-claude, .fc-app { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: .6cqw; }
+.fc-you svg { width: 9cqw; height: 9cqw; }
+.fc-you b, .fc-claude b { font-size: max(12px, 1.8cqw); font-weight: 900; }
+.fc-claude { width: 15cqw; aspect-ratio: 1; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); justify-content: center; transition: box-shadow .3s; }
+.fc-claude img { width: 52%; mix-blend-mode: multiply; }
+.fc-claude.busy { box-shadow: 0 0 0 6px var(--yellow), 5px 5px 0 var(--ink); }
+.fc-app span { width: 5cqw; height: 5cqw; min-width: 24px; min-height: 24px; border-radius: 1.2cqw; background: #fff; border: 2px solid #cfc3ad; display: grid; place-items: center; overflow: hidden; transition: border-color .3s, transform .3s, box-shadow .3s; }
+.fc-app span img, .fc-app span svg { max-width: 72%; max-height: 64%; object-fit: contain; mix-blend-mode: multiply; }
+.fc-app small { font-size: max(10px, 1.5cqw); font-weight: 800; color: var(--grey); white-space: nowrap; }
+.fc-app.on span { border-color: var(--ink); }
+.fc-app.on small { color: var(--ink); }
+.fc-app.busy span { transform: scale(1.12); box-shadow: 0 0 0 4px var(--yellow); }
+.fc-bubble { position: absolute; transform: translate(-30%, -50%); max-width: 34cqw; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 1cqw 1.4cqw; font-size: max(11px, 1.5cqw); font-weight: 800; line-height: 1.3; opacity: .25; transition: opacity .3s, transform .3s; }
+.fc-bubble.show { opacity: 1; box-shadow: 3px 3px 0 var(--ink); }
+.fc-bubble.reply { border-color: var(--green); color: #127a3a; }
+.fc-bubble.reply.show { box-shadow: 3px 3px 0 var(--green); }
+.fc-steps { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.fc-steps li { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 15px; color: var(--grey); padding: 10px 12px; border-radius: 12px; transition: background .3s, color .3s; }
+.fc-steps li b { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; border: 2px solid currentColor; font-size: 14px; }
+.fc-steps li.on { background: var(--ink); color: #fff; }
+@media (max-width: 760px) { .fc-steps { grid-template-columns: 1fr 1fr; } .fc-app small { display: none; } .fc-bubble { max-width: 46cqw; } }
+@media (prefers-reduced-motion: reduce) { .fc-lines .live.go, .fc-lines .live.back { animation: none; } }
+
+.fc-app { flex-direction: row; gap: 1cqw; }
+.fc-app small { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: .8cqw; }
