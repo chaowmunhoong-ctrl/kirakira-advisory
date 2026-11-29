@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getPosts, savedPosts, title, body, excerpt, kindLabel, niceDate } from '../posts'
+import { getPosts, savedPosts, title, body, excerpt, niceDate } from '../posts'
+import { L } from '../../components/Lang'
+import { Kind } from '../../components/PostCard'
 
 export const revalidate = 300
 
@@ -29,8 +31,8 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   return (
     <section style={{ paddingTop: 50 }}>
       <div className="wrap article">
-        <Link className="back" href="/blog">← All posts</Link>
-        <div className="kicker" style={{ marginTop: 22 }}><span>老周讲AI · {kindLabel(p)}</span><span>{niceDate(p.date)}</span></div>
+        <Link className="back" href="/blog"><L zh="← 全部文章" en="← All posts" /></Link>
+        <div className="kicker" style={{ marginTop: 22 }}><span>老周讲AI · <Kind p={p} /></span><span>{niceDate(p.date)}</span></div>
         <h1>{title(p)}</h1>
         {p.kind === 'video' && p.videoId ? (
           <div className="reel">
@@ -44,8 +46,8 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         ) : p.image && <div className="pic"><img src={p.image} alt="" /></div>}
         <div className="text">{body(p)}</div>
         <div className="fb">
-          <span>{p.kind === 'video' ? 'Like or comment on the Reel on Facebook' : p.kind === 'album' ? 'See all the slides on Facebook' : 'See the post on Facebook'}</span>
-          <a className="btn small" href={p.link} target="_blank" rel="noopener noreferrer">Open on Facebook →</a>
+          <span>{p.kind === 'video' ? <L zh="到 Facebook 给这个 Reel 点赞、留言" en="Like or comment on the Reel on Facebook" /> : <L zh="到 Facebook 看这篇帖子" en="See the post on Facebook" />}</span>
+          <a className="btn small" href={p.link} target="_blank" rel="noopener noreferrer"><L zh="打开 Facebook →" en="Open on Facebook →" /></a>
         </div>
       </div>
     </section>
