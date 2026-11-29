@@ -5,14 +5,13 @@ import { L, WaLink } from './components/Lang'
 import { IconDrive, IconApprove, IconDocs, IconBank, IconReport, IconAsk, Arrow } from './components/Icons'
 import HeroDemo from './components/HeroDemo'
 import Hub from './components/Hub'
-import BeforeAfter from './components/BeforeAfter'
-import PainSlides from './components/PainSlides'
+import PainRows from './components/PainRows'
 import { getPosts } from './blog/posts'
 
 export const revalidate = 300
 
 // Pictures first, few words, and four interactive moments Jeffrey picked (2026-11-29):
-// live demo, pain slides, before/after slider, "connects to everything" hub.
+// live demo, small pain -> fix rows, "connects to everything" hub (slides and slider removed at his request).
 // Guided by Anthropic's frontend-design skill and Impeccable (animate, delight).
 
 const builds = [
@@ -47,24 +46,15 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 2. Their pain, one at a time */}
-      <section className="pain">
+      {/* 2. Their pain and the fix, small and simple */}
+      <section className="pain pain-small">
         <div className="wrap">
-          <h2><L zh="月底的你，是不是这样？" en="Is this your month end?" /></h2>
-          <PainSlides />
-        </div>
-      </section>
-
-      {/* 3. Before / after */}
-      <section>
-        <div className="wrap">
-          <h2><L zh="拉一拉，看看差别" en="Drag to see the difference" /></h2>
-          <BeforeAfter before="/laozhou/pain-1.webp" after="/laozhou/after-1.webp" />
+          <PainRows />
         </div>
       </section>
 
       {/* 4. How it works */}
-      <section id="how" className="pain">
+      <section id="how">
         <div className="wrap">
           <h2><L zh="3 步就好" en="How it works" /></h2>
           <div className="flow">
@@ -78,7 +68,7 @@ export default async function Home() {
       </section>
 
       {/* 5. Connects to everything */}
-      <section>
+      <section className="pain">
         <div className="wrap hub-wrap">
           <div>
             <h2><L zh="连接你每天在用的工具" en="Connected to the tools you use every day" /></h2>

@@ -91,3 +91,13 @@ html[lang="zh-Hans"] .hero3 h1 { font-size: clamp(32px, 4vw, 54px); line-height:
 }
 .langsw button { white-space: nowrap; }
 @media (max-width: 420px) { .logo small { display: none; } }
+
+/* Pain: one 老周 picture + words (Jeffrey 2026-11-29) */
+.pain-small { padding-block: 56px; }
+.pain1 { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; max-width: 980px; }
+.pain1 img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.pain1 ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+.pain1 li { font-size: 20px; font-weight: 800; display: flex; gap: 12px; align-items: center; }
+.pain1 li::before { content: '✗'; color: var(--red); font-weight: 900; }
+.pain1-fix { margin: 22px 0 0; font-size: 20px; font-weight: 900; color: var(--green); }
+@media (max-width: 760px) { .pain1 { grid-template-columns: 1fr; gap: 20px; } .pain1 img { max-width: 240px; } .pain1 li, .pain1-fix { font-size: 17px; } }
