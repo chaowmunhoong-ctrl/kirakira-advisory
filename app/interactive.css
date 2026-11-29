@@ -142,3 +142,6 @@ html[lang="zh-Hans"] .hero3 h1 { font-size: clamp(32px, 4vw, 54px); line-height:
 
 .fc-app { flex-direction: row; gap: 1cqw; }
 .fc-app small { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: .8cqw; }
+
+.fc-caption { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 18px 0 0; font-size: 20px; font-weight: 900; }
+.fc-caption b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 16px; }

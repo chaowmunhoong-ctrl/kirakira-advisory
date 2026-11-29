@@ -1,7 +1,7 @@
 'use client'
 // The whole workflow as a moving flow chart (Jeffrey, 2026-11-29):
 // you talk to Claude -> Claude works in your apps -> the apps send results back -> Claude reports to you.
-// Lines move in the direction of the current step. Visitors pick an example task.
+// Lines move in the direction of the current step. Each loop shows the next example task.
 import { useEffect, useState, type ReactElement } from 'react'
 import { L, useLang } from './Lang'
 
@@ -71,29 +71,22 @@ const steps = [
 
 export default function FlowChart() {
   const { lang } = useLang()
-  const [t, setT] = useState(0)
-  const [step, setStep] = useState(0)
+  const [tick, setTick] = useState(0)
   const [still, setStill] = useState(false)
 
+  // Simple (Jeffrey, 2026-11-29): no buttons. The 4 steps loop, and each loop shows the next example task.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setStill(true); setStep(3); return }
-    const id = setInterval(() => setStep(s => (s + 1) % 4), 1900)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setStill(true); setTick(3); return }
+    const id = setInterval(() => setTick(x => x + 1), 1900)
     return () => clearInterval(id)
   }, [])
 
-  const task = tasks[t]
+  const step = tick % 4
+  const task = tasks[Math.floor(tick / 4) % tasks.length]
   const active = new Set(task.apps)
-  const pick = (i: number) => { setT(i); if (!still) setStep(0) }
 
   return (
     <div className="fc">
-      <div className="fc-tabs" role="group" aria-label="Example task">
-        <span><L zh="试试看：" en="Try it:" /></span>
-        {tasks.map((x, i) => (
-          <button key={x.key} className={i === t ? 'on' : ''} onClick={() => pick(i)}><L zh={x.label.zh} en={x.label.en} /></button>
-        ))}
-      </div>
-
       <div className="fc-board">
         <svg className="fc-lines" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
           {/* you <-> claude */}
@@ -140,11 +133,7 @@ export default function FlowChart() {
         ))}
       </div>
 
-      <ol className="fc-steps">
-        {steps.map((s, i) => (
-          <li key={s.en} className={i === step ? 'on' : ''}><b>{i + 1}</b><L zh={s.zh} en={s.en} /></li>
-        ))}
-      </ol>
+      <p className="fc-caption" aria-live="polite"><b>{step + 1}</b><L zh={steps[step].zh} en={steps[step].en} /></p>
     </div>
   )
 }
