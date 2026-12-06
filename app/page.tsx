@@ -33,10 +33,10 @@ export default async function Home() {
       <div className="hero3a">
         <div className="wrap">
           <div>
-            <div className="eyebrow"><L zh="会计团队的 AI 自动化 · 马来西亚" en="AI automation for accounting teams · Malaysia" /></div>
-            <h1><L zh={<>AI 帮你把账 key 好。<em>由你的团队检查和批准。</em></>} en={<>Your books keyed in by AI. <em>Checked and approved</em> by your team.</>} /></h1>
-            <p className="lede"><L zh="Kirakira 为你打造自动化，把 Claude AI 连接到你现在用的会计软件。Claude 读取你的 bill、invoice 和银行月结单，准备好分录，等你的同事按 Approve。"
-              en="Kirakira builds automation that connects Claude AI to the accounting software you already use. Claude reads your bills, invoices and bank statements, prepares the entries, and waits for your staff to press Approve." /></p>
+            <div className="eyebrow"><L zh="会计团队的 AI 自动化环境 · 马来西亚" en="AI automation environment for accounting teams · Malaysia" /></div>
+            <h1><L zh={<>一个自动化环境，处理你的会计工作。<em>由你的团队检查和批准。</em></>} en={<>One automation environment for your accounts work. <em>Checked and approved</em> by your team.</>} /></h1>
+            <p className="lede"><L zh="Kirakira 为你的会计行或公司会计部搭建一个自动化环境，不只是单一工具：Claude 连接你的文件和现在用的会计软件，处理记账、e-Stamping 和报表。Claude 准备好，你的同事检查、按 Approve。"
+              en="Kirakira builds an automation environment for your firm or accounts department, not one-off tools: Claude connected to your files and the accounting software you already use, for bookkeeping, e-stamping and reports. Claude prepares the work; your staff check and press Approve." /></p>
             <div className="ctas">
               <WaLink className="btn3 y">WhatsApp <L zh="我们" en="us" />: {WA_SHOW}</WaLink>
               <a className="btn3 line" href="#work"><L zh="看看怎样运作" en="See how it works" /></a>
@@ -94,8 +94,8 @@ export default async function Home() {
           <div className="head">
             <div className="eyebrow"><L zh="服务" en="Services" /></div>
             <h2><L zh="我们为你打造的" en="What we build for you" /></h2>
-            <p><L zh="我们的主要工作是会计 AI 自动化，服务会计行，也服务一般公司的会计部。另外，我们也为各行各业的企业做网站和社交媒体，还有 Google Sheets 工具。"
-                  en="Our main work is AI automation for accounting, for accounting firms and the accounts departments of other companies. We also build websites and social media for businesses in any industry, and Google Sheets tools." /></p>
+            <p><L zh="我们为会计行和一般公司的会计部搭建一个自动化环境：记账、e-Stamping、报表和团队的 Claude 设置都在里面一起运作。另外，我们也为各行各业的企业做网站和社交媒体，还有 Google Sheets 工具。"
+                  en="We build one automation environment for accounting firms and the accounts departments of other companies: bookkeeping, e-stamping, reports and your team's Claude setup all work together in it. We also build websites and social media for businesses in any industry, and Google Sheets tools." /></p>
           </div>
           <ServiceCards />
         </div>
@@ -106,7 +106,8 @@ export default async function Home() {
         <div className="wrap">
           <div className="head">
             <div className="eyebrow"><L zh="我们的做法" en="How we work" /></div>
-            <h2><L zh="为想要掌控的会计师而做。" en="Built for accountants who want control." /></h2>
+            <h2><L zh="一个环境，围绕你的团队打造。" en="One environment, built around your team." /></h2>
+            <p><L zh="不是一堆分开的工具，而是一个整体：Claude、你的文件、会计软件、e-Stamping 和报表一起运作，还有 admin 可以照着做的指南。" en="Not a pile of separate tools: one setup where Claude, your files, your accounting software, e-stamping and reports work together, with guides your admin can follow." /></p>
           </div>
           <Pillars />
         </div>

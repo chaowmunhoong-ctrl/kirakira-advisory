@@ -1,6 +1,7 @@
 // Shared blocks of website v3 Option A (Jeffrey chose it 6 Dec 2026): service cards, how we work, quote, final call.
 // No prices anywhere on this site (Jeffrey, 7 Dec 2026): prices stay in kirakira/sales-kit/packages.md for quotes only.
-// Only offer what is built: no e-Invoice checking, payroll or tax filing.
+// Only offer what is built: no e-Invoice checking, payroll or tax filing. e-Stamping = PO reading + review page + STAMPS XML + Stamp Duty Library (built for August, 7 Dec 2026).
+// Message (Jeffrey, 7 Dec 2026): we build one automation ENVIRONMENT, not one-off tools; each service is a part of it.
 import Link from 'next/link'
 import { L, WaLink, WA_SHOW } from './Lang'
 
@@ -25,10 +26,19 @@ export const services: { id: string; img: string; alt: string; main: boolean; h:
       { en: 'As a page and a PDF', zh: '网页和 PDF 都有' },
       { en: 'Asking is read only: it never changes your books', zh: '问问题只读取，不会改你的账' },
     ] },
+  { id: 'estamp', img: 'office.jpg', alt: 'Bright open-plan office', main: true,
+    h: { en: 'e-Stamping automation', zh: 'e-Stamping 自动化' },
+    p: { en: 'Claude reads your purchase orders, your staff check and approve them on a review page, and the XML file for LHDN STAMPS bulk upload is made for you, with a client report.',
+         zh: 'Claude 读取你的 PO（purchase order），同事在检查页面核对、按 Approve，再帮你做好 LHDN STAMPS 批量上传用的 XML 文件和客户报表。' },
+    pts: [
+      { en: 'Review page: every document checked before approval', zh: '检查页面：每一份文件核对后才批准' },
+      { en: 'XML ready for LHDN STAMPS bulk upload', zh: 'XML 文件可直接批量上传到 LHDN STAMPS' },
+      { en: 'Stamp duty questions answered from the official Stamp Act and orders, amounts worked out in code', zh: '印花税问题从官方 Stamp Act 和相关法令找答案，金额由程式计算' },
+    ] },
   { id: 'claude', img: 'team-setup.jpg', alt: 'Two people shaking hands at a meeting table', main: true,
-    h: { en: 'Claude AI setup for your team', zh: '为你的团队设置 Claude AI' },
-    p: { en: 'One shared Claude workspace, connected to your files and software, with ready-made skills and step-by-step guides your staff and admin can refer to.',
-         zh: '一个团队共用的 Claude 工作区，连接你的文件和软件，附现成的 skills 和一步一步的使用指南，同事和 admin 随时可以参考。' },
+    h: { en: 'Your automation environment, set up for your team', zh: '为你的团队搭建自动化环境' },
+    p: { en: 'The base everything runs in: one shared Claude workspace connected to your files, accounting software and e-stamping, with ready-made skills and step-by-step guides your staff and admin can refer to.',
+         zh: '所有工作都在这里运作：一个团队共用的 Claude 工作区，连接你的文件、会计软件和 e-Stamping，附现成的 skills 和一步一步的使用指南，同事和 admin 随时可以参考。' },
     pts: [
       { en: 'Connected to Google Drive and your accounting software', zh: '连接 Google Drive 和你的会计软件' },
       { en: 'Skills made for your daily work', zh: '按你日常工作做好的 skills' },
