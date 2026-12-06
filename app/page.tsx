@@ -3,6 +3,7 @@ import PostCard from './components/PostCard'
 import { L, WaLink, WA_SHOW } from './components/Lang'
 import ShowWork from './components/ShowWork'
 import { ServiceCards, Pillars, Quote, FinalCta } from './components/Sections'
+import { EnvMap, TeamChats } from './components/EnvMap'
 import { getPosts } from './blog/posts'
 
 export const revalidate = 300
@@ -33,13 +34,13 @@ export default async function Home() {
       <div className="hero3a">
         <div className="wrap">
           <div>
-            <div className="eyebrow"><L zh="会计团队的 AI 自动化环境 · 马来西亚" en="AI automation environment for accounting teams · Malaysia" /></div>
-            <h1><L zh={<>一个自动化环境，处理你的会计工作。<em>由你的团队检查和批准。</em></>} en={<>One automation environment for your accounts work. <em>Checked and approved</em> by your team.</>} /></h1>
-            <p className="lede"><L zh="Kirakira 为你的会计行或公司会计部搭建一个自动化环境，不只是单一工具：Claude 连接你的文件和现在用的会计软件，处理记账、e-Stamping 和报表。Claude 准备好，你的同事检查、按 Approve。"
-              en="Kirakira builds an automation environment for your firm or accounts department, not one-off tools: Claude connected to your files and the accounting software you already use, for bookkeeping, e-stamping and reports. Claude prepares the work; your staff check and press Approve." /></p>
+            <div className="eyebrow"><L zh="会计团队的 AI 工作环境 · 马来西亚" en="An AI work environment for accounting teams · Malaysia" /></div>
+            <h1><L zh={<>我们不是做一个工具，<em>是为你的整个团队搭建一个环境。</em></>} en={<>Not a tool. <em>A shared environment</em> for your whole accounts team.</>} /></h1>
+            <p className="lede"><L zh="会计软件、文件、检查页面、e-Stamping 和报表全部连接到 Claude，成为团队共用的工作区。同事在里面问工作进度、看反馈、留备注、向 IT 提要求，Claude 准备好的工作由你的团队检查、按 Approve。"
+              en="Your accounting software, files, review pages, e-stamping and reports, all connected to Claude as one workspace your team shares. Staff ask for job status, see feedback, leave notes and send requests to IT, all inside it. Claude prepares the work; your team checks it and presses Approve." /></p>
             <div className="ctas">
               <WaLink className="btn3 y">WhatsApp <L zh="我们" en="us" />: {WA_SHOW}</WaLink>
-              <a className="btn3 line" href="#work"><L zh="看看怎样运作" en="See how it works" /></a>
+              <a className="btn3 line" href="#environment"><L zh="看看怎样连接" en="See how it connects" /></a>
             </div>
             <p className="note"><L zh="先看介绍视频和示范成果，不用注册。" en="See the intro video and a sample result first. No sign up needed." /></p>
           </div>
@@ -67,6 +68,25 @@ export default async function Home() {
           <div className="wrap"><span><L zh="// 连接" en="// connects to" /></span><b>AutoCount</b><b>SQL Account</b><b>Bukku</b><b>Xero</b><b>Google Drive</b><b>Google Sheets</b><b>Claude</b></div>
         </div>
       </div>
+
+      {/* THE ENVIRONMENT (Jeffrey 7 Dec 2026: "I'm building this environment. I'm not building a tool.") */}
+      <section id="environment" className="env">
+        <div className="wrap">
+          <div className="head">
+            <div className="eyebrow"><L zh="一个环境，不是一个工具" en="One environment, not a tool" /></div>
+            <h2><L zh="全部连接到 Claude，整个团队一起用。" en="Everything connected to Claude. Used by the whole team." /></h2>
+            <p><L zh="这是我们为一家会计行搭建、每天在用的环境。每个部分都连接到中间的 Claude，团队不用再在不同软件之间跳来跳去。"
+                  en="This is the environment we built for an accounting firm, used by its team every day. Every part is connected to Claude in the middle, so the team no longer jumps between separate programs." /></p>
+          </div>
+          <EnvMap />
+          <div className="head chatshead">
+            <div className="eyebrow"><L zh="团队在里面做什么" en="What your team does in it" /></div>
+            <h3><L zh="打字问就可以，像问一位同事。" en="Just type, like asking a colleague." /></h3>
+          </div>
+          <TeamChats />
+          <p className="envnote"><L zh="对话为示例，客户名称为虚构。每一笔进账仍然要有人检查、按 Approve。" en="Example chats with a made-up client name. Every entry is still checked by a person and approved before it is posted." /></p>
+        </div>
+      </section>
 
       {/* PAIN */}
       <section className="pain3">
