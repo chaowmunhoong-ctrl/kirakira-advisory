@@ -1,36 +1,38 @@
 'use client'
+// Website v3 Option A (Jeffrey chose it 6 Dec 2026): white bar, Kira K logo, dark WhatsApp button.
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { L, LangSwitch, WaLink } from './Lang'
 
 const links = [
-  { href: '/', zh: '首页', en: 'Home' },
-  { href: '/services', zh: '我们帮你做什么', en: 'What we build' },
-  { href: '/blog', zh: '老周讲AI 文章', en: 'Blog' },
+  { href: '/services', zh: '服务', en: 'Services' },
+  { href: '/#work', zh: '我们的作品', en: 'Our work' },
+  { href: '/#pricing', zh: '价格', en: 'Pricing' },
+  { href: '/#faq', zh: '常见问题', en: 'FAQ' },
+  { href: '/blog', zh: '文章', en: 'Blog' },
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const path = usePathname()
-  const on = (h: string) => (h === '/' ? path === '/' : path.startsWith(h))
+  const on = (h: string) => !h.includes('#') && path.startsWith(h)
   return (
-    <header className="mast">
-      <div className="wrap mast-in">
-        <Link href="/" className="logo" onClick={() => setOpen(false)}>
-          <img src="/laozhou/profile.png" alt="" />
-          <span><b>Kira<span>kira</span></b><small><L zh="会计师的 AI 帮手" en="AI for accountants" /></small></span>
+    <header className="nav3">
+      <div className="wrap nav3-in">
+        <Link href="/" className="brand" onClick={() => setOpen(false)}>
+          <img src="/images/kirakira-logo.svg" alt="Kirakira logo" width={32} height={32} />
+          <span>Kirakira <small>Advisory</small></span>
         </Link>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <nav className={'nav' + (open ? ' open' : '')}>
-            {links.map(l => (
-              <Link key={l.href} href={l.href} className={on(l.href) ? 'on' : ''} onClick={() => setOpen(false)}><L zh={l.zh} en={l.en} /></Link>
-            ))}
-            <WaLink className="btn wa small"><L zh="WhatsApp 老周" en="WhatsApp Lao Zhou" /></WaLink>
-          </nav>
-          <LangSwitch />
-          <button className="burger" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <L zh="关闭" en="Close" /> : <L zh="菜单" en="Menu" />}</button>
-        </div>
+        <nav className={'menu' + (open ? ' open' : '')}>
+          {links.map(l => (
+            <Link key={l.href} href={l.href} className={on(l.href) ? 'on' : ''} onClick={() => setOpen(false)}><L zh={l.zh} en={l.en} /></Link>
+          ))}
+          <WaLink className="btn3 dark menu-wa"><L zh="WhatsApp 我们" en="WhatsApp us" /></WaLink>
+        </nav>
+        <LangSwitch />
+        <WaLink className="btn3 dark nav-wa"><L zh="WhatsApp 我们" en="WhatsApp us" /></WaLink>
+        <button className="burger3" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}><i /><i /><i /></button>
       </div>
     </header>
   )

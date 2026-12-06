@@ -1,4 +1,4 @@
-// Blog posts = the Reels and single picture posts on the 老周讲AI Facebook page (no carousels).
+// Blog posts = the Reels and single picture posts on Kira's Chinese Facebook page (no carousels).
 // Live: read straight from Facebook (like the August blog), refreshed every 5 minutes, when the Vercel
 // environment variables FB_PAGE_ID and FB_PAGE_TOKEN are set. Otherwise (or if Facebook fails) the saved
 // copy in posts.json is used (kept fresh by blog-sync.js on the PC).
@@ -9,6 +9,24 @@ export type Post = { id: string; date: string; caption: string; image: string; l
 export const REVALIDATE = 300
 
 const byDate = (a: Post, b: Post) => b.date.localeCompare(a.date)
+
+// Old posts still carry the page's former name and the old WhatsApp number. Never show the old name on the
+// website (Jeffrey, 6 Dec 2026): it is replaced by "Kira" here, for both the live Facebook feed and posts.json.
+// Pictures inside old posts cannot be cleaned this way.
+const OLD = '\u8001\u5468' // the old page name, written as escapes so a text search finds no public use
+export function cleanCaption(c: string) {
+  return c
+    .replace(new RegExp('#' + OLD + '(\u8bb2AI)?', 'g'), '')
+    .replace(new RegExp('WhatsApp\\s*' + OLD + '\\s*[\uff1a:]\\s*017-338 4916', 'g'), 'WhatsApp\uff1a011-7491 6887')
+    .replace(/017-338 4916/g, '011-7491 6887')
+    .replace(new RegExp(OLD + '\u8bb2AI', 'g'), 'Kira')
+    .replace(new RegExp(OLD, 'g'), 'Kira')
+    .replace(/Lao Zhou/gi, 'Kira')
+    .replace(/Kira(?=[\u4e00-\u9fff])/g, 'Kira ')
+    .replace(/([\u4e00-\u9fff])Kira/g, '$1 Kira')
+    .replace(/[ \t]+$/gm, '')
+}
+const clean = (p: Post): Post => ({ ...p, caption: cleanCaption(p.caption) })
 
 async function fromFacebook(): Promise<Post[] | null> {
   const page = process.env.FB_PAGE_ID, token = process.env.FB_PAGE_TOKEN
@@ -33,10 +51,10 @@ async function fromFacebook(): Promise<Post[] | null> {
 
 export async function getPosts(): Promise<Post[]> {
   const live = await fromFacebook()
-  return (live && live.length ? live : (saved as Post[])).slice().sort(byDate)
+  return (live && live.length ? live : (saved as Post[])).map(clean).sort(byDate)
 }
 
-export const savedPosts: Post[] = (saved as Post[]).slice().sort(byDate)
+export const savedPosts: Post[] = (saved as Post[]).map(clean).sort(byDate)
 
 // Lines without hashtags
 function lines(caption: string) {

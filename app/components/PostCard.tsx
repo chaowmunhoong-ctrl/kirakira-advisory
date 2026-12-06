@@ -13,7 +13,7 @@ export default function PostCard({ p }: { p: Post }) {
         {p.image && <img src={p.image} alt="" loading="lazy" />}
       </div>
       <div className="body">
-        <div className="meta">老周讲AI · {niceDate(p.date)}</div>
+        <div className="meta">Kirakira · {niceDate(p.date)}</div>
         <h3>{title(p)}</h3>
         <p>{excerpt(p)}</p>
       </div>

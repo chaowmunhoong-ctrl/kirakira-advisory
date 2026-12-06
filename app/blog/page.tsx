@@ -7,8 +7,8 @@ import { L } from '../components/Lang'
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: 'Blog | 老周讲AI | Kirakira Advisory',
-  description: '老周讲AI: practical AI and automation tips for accountants, in Mandarin.',
+  title: 'Blog | Kirakira Advisory',
+  description: 'Practical AI and automation tips for accountants from Kirakira, in Mandarin.',
 }
 
 export default async function Blog() {
@@ -16,8 +16,9 @@ export default async function Blog() {
   return (
     <>
       <div className="wrap page-head">
-        <h1>老周讲AI <span className="hl"><L zh="文章" en="Blog" /></span></h1>
-        <p className="lede"><L zh="写给会计师的 AI 实用分享：老周讲AI Facebook 上的 Reel 和帖子，都在这里。" en="Practical AI tips for accountants from Lao Zhou: the Reels and posts from our 老周讲AI Facebook page. The posts are in Mandarin." /></p>
+        <div className="eyebrow"><L zh="文章" en="Blog" /></div>
+        <h1><L zh={<>写给会计师的 <span className="hl">AI 实用分享</span></>} en={<>Practical AI tips <span className="hl">for accountants</span></>} /></h1>
+        <p className="lede"><L zh="我们 Facebook 上的 Reel 和帖子，都在这里。" en="The Reels and posts from our Chinese Facebook page. The posts are in Mandarin." /></p>
         <div style={{ marginTop: 22 }}><Follow small /></div>
       </div>
       <section style={{ paddingTop: 30 }}>

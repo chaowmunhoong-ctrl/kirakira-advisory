@@ -6,7 +6,7 @@ import { L } from '../../components/Lang'
 
 export const revalidate = 300
 
-const PAGE_ID = '1175892268950348' // 老周讲AI Facebook page
+const PAGE_ID = '1175892268950348' // Kira Chinese Facebook page
 
 export function generateStaticParams() {
   return savedPosts.map(p => ({ id: p.id }))
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const p = (await getPosts()).find(x => x.id === id)
   if (!p) return {}
   return {
-    title: `${title(p)} | 老周讲AI`,
+    title: `${title(p)} | Kirakira`,
     description: excerpt(p, 150),
     openGraph: { title: title(p), description: excerpt(p, 150), images: p.image ? [p.image] : [] },
   }
@@ -31,7 +31,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
     <section style={{ paddingTop: 50 }}>
       <div className="wrap article">
         <Link className="back" href="/blog"><L zh="← 全部文章" en="← All posts" /></Link>
-        <p style={{ marginTop: 22, color: '#7a7468', fontWeight: 600 }}>老周讲AI · {niceDate(p.date)}</p>
+        <p style={{ marginTop: 22, color: '#7a7468', fontWeight: 600 }}>Kirakira · {niceDate(p.date)}</p>
         <h1>{title(p)}</h1>
         {p.kind === 'video' && p.videoId ? (
           <div className="reel">
@@ -46,7 +46,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         <div className="text">{body(p)}</div>
         <div className="fb">
           <span>{p.kind === 'video' ? <L zh="到 Facebook 给这个 Reel 点赞、留言" en="Like or comment on the Reel on Facebook" /> : <L zh="到 Facebook 看这篇帖子" en="See the post on Facebook" />}</span>
-          <a className="btn small" href={p.link} target="_blank" rel="noopener noreferrer"><L zh="打开 Facebook →" en="Open on Facebook →" /></a>
+          <a className="btn3 dark small" href={p.link} target="_blank" rel="noopener noreferrer"><L zh="打开 Facebook →" en="Open on Facebook →" /></a>
         </div>
       </div>
     </section>

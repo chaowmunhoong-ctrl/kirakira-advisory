@@ -1,30 +1,39 @@
 import Link from 'next/link'
-import { L } from './Lang'
+import { L, WA_NUM, WA_SHOW } from './Lang'
+import { KIRA_ZH_FB } from './Follow'
 
 export default function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot3">
       <div className="wrap">
-        <div className="foot-grid">
+        <div className="fgrid">
           <div>
-            <b>Kira<span>kira</span> Advisory</b>
-            <p style={{ margin: '8px 0 0', maxWidth: 400 }}>
-              <L zh="为马来西亚的会计行、会计师和公司会计部打造 AI 自动化。Claude 帮你 key，你检查、按 Approve。"
-                 en="AI automation for accounting firms, accountants and company accounts teams in Malaysia. Claude does the keying, you check and press Approve." />
+            <Link className="brand" href="/"><img src="/images/kirakira-logo.svg" alt="" width={32} height={32} /><span>Kirakira <small>Advisory</small></span></Link>
+            <p style={{ marginTop: 14, maxWidth: 340 }}>
+              <L zh="为马来西亚的会计行、会计师和公司会计部打造 AI 自动化、网站和社交媒体。"
+                 en="AI automation, websites and social media for accounting firms, accountants and company accounts teams in Malaysia." />
             </p>
           </div>
-          <div className="links">
-            <Link href="/"><L zh="首页" en="Home" /></Link>
-            <Link href="/services"><L zh="我们帮你做什么" en="What we build" /></Link>
-            <Link href="/blog"><L zh="文章" en="Blog" /></Link>
-            <Link href="/privacy"><L zh="隐私政策" en="Privacy" /></Link>
-            <a href="https://www.facebook.com/1175892268950348" target="_blank" rel="noopener noreferrer">老周讲AI Facebook</a>
-            <a href="https://www.instagram.com/jeffrey_chaow/" target="_blank" rel="noopener noreferrer">老周讲AI Instagram</a>
-            <a href="https://wa.me/60173384916" target="_blank" rel="noopener noreferrer">WhatsApp 017-338 4916</a>
-            <a href="mailto:jeffrey@kirakira.com.my">jeffrey@kirakira.com.my</a>
-          </div>
+          <div><h5><L zh="AI 自动化" en="AI automation" /></h5><ul>
+            <li><Link href="/services#bookkeeping"><L zh="AI 记账" en="AI bookkeeping" /></Link></li>
+            <li><Link href="/services#reports"><L zh="管理报表" en="Management reports" /></Link></li>
+            <li><Link href="/services#claude"><L zh="Claude 设置和培训" en="Claude setup and training" /></Link></li>
+            <li><Link href="/#pricing"><L zh="价格" en="Pricing" /></Link></li>
+          </ul></div>
+          <div><h5><L zh="数码支援" en="Digital support" /></h5><ul>
+            <li><Link href="/services#sheets"><L zh="Google Sheets 工具" en="Google Sheets tools" /></Link></li>
+            <li><Link href="/services#website"><L zh="网站设计" en="Website design" /></Link></li>
+            <li><Link href="/services#social"><L zh="社交媒体" en="Social media" /></Link></li>
+            <li><Link href="/blog"><L zh="文章" en="Blog" /></Link></li>
+          </ul></div>
+          <div><h5><L zh="联络" en="Contact" /></h5><ul>
+            <li><a href={`https://wa.me/${WA_NUM}`} target="_blank" rel="noopener noreferrer">WhatsApp {WA_SHOW}</a></li>
+            <li><a href="mailto:jeffrey@kirakira.com.my">jeffrey@kirakira.com.my</a></li>
+            <li><a href={KIRA_ZH_FB} target="_blank" rel="noopener noreferrer">Facebook <L zh="（中文）" en="(Chinese)" /></a></li>
+            <li><Link href="/privacy"><L zh="隐私政策" en="Privacy" /></Link></li>
+          </ul></div>
         </div>
-        <div className="fine">
+        <div className="fine2">
           <span>Kirakira Advisory (202603228882). All rights reserved. &copy; {new Date().getFullYear()}</span>
           <span><L zh="以上内容仅供参考，不构成法律或合规建议。" en="For educational purposes only. Not legal or compliance advice." /></span>
         </div>

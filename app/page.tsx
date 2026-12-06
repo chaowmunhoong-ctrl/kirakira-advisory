@@ -1,120 +1,146 @@
 import Link from 'next/link'
 import PostCard from './components/PostCard'
-import { LAOZHOU_FB } from './components/Follow'
-import { L, WaLink } from './components/Lang'
-import { IconDocs, IconBank, IconReport, IconAsk } from './components/Icons'
-import HeroDemo from './components/HeroDemo'
-import FlowChart from './components/FlowChart'
-import PainRows from './components/PainRows'
+import { L, WaLink, WA_SHOW } from './components/Lang'
+import ShowWork from './components/ShowWork'
+import { ServiceCards, Pillars, Pricing, FinalCta } from './components/Sections'
 import { getPosts } from './blog/posts'
 
 export const revalidate = 300
 
-// Pictures first, few words, and four interactive moments Jeffrey picked (2026-11-29):
-// live demo, small pain -> fix rows, "connects to everything" hub (slides and slider removed at his request).
-// Guided by Anthropic's frontend-design skill and Impeccable (animate, delight).
-
-const builds = [
-  { Icon: IconDocs, zh: '单据 key 进会计软件', en: 'Documents into your accounting software' },
-  { Icon: IconBank, zh: '银行月结单变成 cash book', en: 'Bank statements into the cash book' },
-  { Icon: IconReport, zh: '管理报表，几分钟做好', en: 'Management reports in minutes' },
-  { Icon: IconAsk, zh: '直接问你的账', en: 'Ask your books a question' },
-]
+// Website v3 Option A (Jeffrey chose it 6 Dec 2026): real photos + "Show our work" tech section.
+// Design source: claude-workspace/kirakira/website-v3-a-photo/. Photos are CC0, see public/images/CREDITS.txt.
 
 const faqs = [
-  { zh: { q: '同事需要学新软件吗？', a: '不用。Claude 连接你现在用的软件，同事只要检查、按 Approve。' },
-    en: { q: 'Does my team need to learn new software?', a: 'No. Claude connects to the software you already use. Your team checks and presses Approve.' } },
-  { zh: { q: 'AI 会不会自己把账做进去？', a: '不会。每一笔都要有人按 Approve，才会进账。' },
-    en: { q: 'Will AI post entries on its own?', a: 'No. Nothing goes into your books until a person presses Approve.' } },
-  { zh: { q: '要怎样开始？', a: 'WhatsApp 老周，我们用你月底最花时间的一件工作示范给你看。' },
-    en: { q: 'How do we start?', a: 'WhatsApp Lao Zhou. We show you a demo on your slowest month end job.' } },
+  { en: { q: 'Will the AI post wrong entries into my books?', a: 'No entry is posted until a person checks it on the review page and presses Approve. Doubtful items are marked for a closer look.' },
+    zh: { q: 'AI 会不会把错的分录做进我的账？', a: '每一笔都要有人在检查页面看过、按 Approve，才会进账。有疑问的会标出来，让你仔细看。' } },
+  { en: { q: 'Do I need to change my accounting software?', a: 'No. We work with AutoCount, SQL Account, Bukku and Xero, and your current Google Drive.' },
+    zh: { q: '我需要换会计软件吗？', a: '不用。我们连接 AutoCount、SQL Account、Bukku 和 Xero，还有你现在用的 Google Drive。' } },
+  { en: { q: 'Is Kirakira a software I must subscribe to?', a: 'No. Kirakira is a service. We build the automation in your own accounts, and you own it.' },
+    zh: { q: 'Kirakira 是要订阅的软件吗？', a: '不是。Kirakira 是一项服务。我们在你自己的帐户里打造自动化，做好了就是你的。' } },
+  { en: { q: 'Who looks after it after setup?', a: 'Your own admin, after training. Every setup includes 1 month of free email support after go live. After that, each fix, change or enquiry is charged per job, with a quote before we start.' },
+    zh: { q: '设置好之后由谁管理？', a: '培训后由你自己的 admin 管理。每个设置都包括上线后 1 个月免费 email 支援。之后每次修改、调整或询问按次收费，开始前先报价。' } },
+  { en: { q: 'Can I see it before I pay?', a: 'Yes. Watch the intro video and the sample result. When you are ready, the Starter setup is the smallest real step.' },
+    zh: { q: '付钱之前可以先看看吗？', a: '可以。先看介绍视频和示范成果。准备好了，入门设置就是最小的第一步。' } },
+  { en: { q: 'Do you work outside the Klang Valley?', a: 'Yes. Everything is set up online, anywhere in Malaysia. Support is by email.' },
+    zh: { q: '巴生谷以外的地方也可以吗？', a: '可以。全部在线设置，全马来西亚都可以。支援通过 email。' } },
 ]
 
 export default async function Home() {
   const posts = await getPosts()
   return (
     <>
-      {/* 1. Hero = a chat app window (Jeffrey 2026-11-30, idea from excel.style: the hero IS the tool).
-          The accountant asks, Claude prepares the entries, the visitor presses Approve. */}
-      <section className="hero-chat">
+      {/* HERO: photo with a terminal line and a review card on top */}
+      <div className="hero3a">
         <div className="wrap">
-          <div className="chatwin">
-            <aside className="chat-side" aria-hidden="true">
-              <div className="chat-new">＋ <L zh="新对话" en="New chat" /></div>
-              <div className="chat-lbl"><L zh="连接的软件" en="Connected" /></div>
-              {[['autocount','AutoCount'],['sql','SQL Account'],['bukku','Bukku'],['xero','Xero'],['excel','Excel']].map(([k,n]) => (
-                <div key={k} className={'chat-item' + (k === 'autocount' ? ' on' : '')}><img src={`/laozhou/logo-${k}.png`} alt="" />{n}</div>
-              ))}
-              <div className="chat-item more">＋ Gmail, Drive…</div>
-              <div className="chat-me"><img src="/laozhou/profile.png" alt="" /><L zh="老周" en="Lao Zhou" /></div>
-            </aside>
-            <div className="chat-main">
-              <h1 className="chat-h1"><svg className="spark" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#D97757" strokeWidth="4.5" strokeLinecap="round"><line x1="20" y1="4" x2="20" y2="36"/><line x1="4" y1="20" x2="36" y2="20"/><line x1="8.7" y1="8.7" x2="31.3" y2="31.3"/><line x1="31.3" y1="8.7" x2="8.7" y2="31.3"/></g></svg>
-                <L zh={<>让 AI 帮你把单据 key 进会计软件</>} en="AI that keys your documents into your accounting software" /></h1>
-              <div className="msg-user">
-                <L zh="帮我把这个月的单据 key 进 AutoCount" en="Key this month's bills into AutoCount for me" />
-                <span className="att">📎 <L zh="4 张单据.pdf" en="4 bills.pdf" /></span>
-              </div>
-              <div className="msg-ai">
-                <p><L zh="好了，4 笔已经准备好。你检查一下，按 Approve 就进账。" en="Done. 4 entries are ready. Check them and press Approve to post." /></p>
-                <HeroDemo bare />
-              </div>
-              <div className="chat-input">
-                <span className="ph"><L zh="想知道你的会计行可以怎样开始？" en="Want to see it on your own month end?" /></span>
-                <WaLink className="btn wa"><L zh="WhatsApp 老周" en="WhatsApp Lao Zhou" /></WaLink>
+          <div>
+            <div className="eyebrow"><L zh="会计团队的 AI 自动化 · 马来西亚" en="AI automation for accounting teams · Malaysia" /></div>
+            <h1><L zh={<>AI 帮你把账 key 好。<em>由你的团队检查和批准。</em></>} en={<>Your books keyed in by AI. <em>Checked and approved</em> by your team.</>} /></h1>
+            <p className="lede"><L zh="Kirakira 为你打造自动化，把 Claude AI 连接到你现在用的会计软件。Claude 读取你的 bill、invoice 和银行月结单，准备好分录，等你的同事按 Approve。"
+              en="Kirakira builds automation that connects Claude AI to the accounting software you already use. Claude reads your bills, invoices and bank statements, prepares the entries, and waits for your staff to press Approve." /></p>
+            <div className="ctas">
+              <WaLink className="btn3 y">WhatsApp <L zh="我们" en="us" />: {WA_SHOW}</WaLink>
+              <a className="btn3 line" href="#work"><L zh="看看怎样运作" en="See how it works" /></a>
+            </div>
+            <p className="note"><L zh="先看介绍视频和示范成果，不用注册。" en="See the intro video and a sample result first. No sign up needed." /></p>
+          </div>
+          <div className="stage">
+            <img className="photo" src="/images/hero-laptop.jpg" alt="Person working on a laptop" />
+            <div className="term" aria-hidden="true">
+              <div><span className="k">$</span> claude read ./drive/nov-bills</div>
+              <div>reading 24 documents ...</div>
+              <div><span className="ok">✓</span> 22 ready · 2 to check</div>
+              <div><span className="ok">✓</span> waiting for Approve</div>
+            </div>
+            <div className="win review">
+              <div className="tb"><i /><i /><i /><span>review page · Nov bills</span></div>
+              <div className="bd">
+                <div className="t"><L zh="24 张 bill 准备好了" en="24 bills ready" /> <span className="pill">22 OK</span></div>
+                <div className="r"><span><L zh="办公室租金，11月" en="Office rental, Nov" /></span><span className="pill">OK</span><b>RM 3,200.00</b></div>
+                <div className="r"><span><L zh="TNB 电费" en="TNB electricity" /></span><span className="pill">OK</span><b>RM 412.35</b></div>
+                <div className="r"><span><L zh="新供应商" en="New supplier" /></span><span className="pill w">CHECK</span><b>RM 76.40</b></div>
+                <div className="go"><span className="a"><L zh="批准并进账" en="Approve and post" /></span><span className="s"><L zh="跳过" en="Skip" /></span></div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+        <div className="works">
+          <div className="wrap"><span><L zh="// 连接" en="// connects to" /></span><b>AutoCount</b><b>SQL Account</b><b>Bukku</b><b>Xero</b><b>Google Drive</b><b>Google Sheets</b><b>Claude</b></div>
+        </div>
+      </div>
 
-      {/* 2. Their pain and the fix, small and simple */}
-      <section className="pain pain-small">
+      {/* PAIN */}
+      <section className="pain3">
         <div className="wrap">
-          <PainRows />
+          <img src="/images/month-end.jpg" alt="Accountant under pressure at her desk" loading="lazy" />
+          <div>
+            <div className="eyebrow"><L zh="月底的问题" en="The month end problem" /></div>
+            <h2><L zh="好的会计师，花太多时间在 key 资料。" en="Good accountants spend too many hours keying data." /></h2>
+            <ul>
+              <li><L zh={<><b>每个月一大叠单据。</b>供应商 bill、销售 invoice、收据和手机照片，全部手动 key。</>} en={<><b>Piles of documents every month.</b> Supplier bills, sales invoices, receipts and phone photos, all keyed in by hand.</>} /></li>
+              <li><L zh={<><b>银行月结单一行一行对。</b>每一笔付款都要配对到对的 invoice 或 bill。</>} en={<><b>Bank statements line by line.</b> Every payment matched to the right invoice or bill.</>} /></li>
+              <li><L zh={<><b>报表来得慢。</b>老板问“生意怎样？”，答案要等好几天。</>} en={<><b>Reports come late.</b> The boss asks &quot;how are we doing?&quot; and the answer takes days.</>} /></li>
+              <li><L zh={<><b>新工具让人担心。</b>没有人想要自己乱进账的软件。</>} en={<><b>New tools feel risky.</b> Nobody wants software that posts wrong entries on its own.</>} /></li>
+            </ul>
+            <p className="after"><L zh="会计师继续掌控，我们帮你省掉打字。" en="We keep the accountant in control and take away the typing." /></p>
+          </div>
         </div>
       </section>
 
-      {/* 3. How it works = the whole workflow, moving (How it works + tools merged, Jeffrey 2026-11-29) */}
+      <ShowWork />
+
+      {/* SERVICES */}
+      <section className="soft" id="services">
+        <div className="wrap">
+          <div className="head">
+            <div className="eyebrow"><L zh="服务" en="Services" /></div>
+            <h2><L zh="我们为你打造的" en="What we build for you" /></h2>
+            <p><L zh="我们的主要工作是会计 AI 自动化。另外，我们也帮会计行做成长需要的工具、网站和社交媒体。"
+                  en="Our main work is AI automation for accounting. Around it, we help firms with the tools, website and social media they need to grow." /></p>
+          </div>
+          <ServiceCards />
+        </div>
+      </section>
+
+      {/* HOW WE WORK */}
       <section id="how">
         <div className="wrap">
-          <h2><L zh="怎么做？你跟 Claude 说，Claude 帮你跟所有 apps 沟通" en="How it works: you talk to Claude, Claude talks to all your apps" /></h2>
-          <p className="sub" style={{ margin: '10px 0 0', fontWeight: 600 }}><L zh="会计软件、Gmail、Google Drive、Excel……不止这些。" en="Accounting software, Gmail, Google Drive, Excel, and more." /></p>
-          <FlowChart />
-        </div>
-      </section>
-
-      {/* 6. 老周 */}
-      <section className="say">
-        <div className="wrap say-grid">
-          <img src="/laozhou/profile.png" alt="老周" />
-          <div>
-            <blockquote><L zh="“很多会计只拿 AI 来聊天。让它连接你的账、帮你 key，才真正省时间。”"
-              en="“Most accountants only use AI to chat. The real time saving is when it is connected to your books and does the keying.”" /></blockquote>
-            <div className="by"><L zh="老周" en="Lao Zhou" />, <a href={LAOZHOU_FB} target="_blank" rel="noopener noreferrer">老周讲AI</a></div>
+          <div className="head">
+            <div className="eyebrow"><L zh="我们的做法" en="How we work" /></div>
+            <h2><L zh="为想要掌控的会计师而做。" en="Built for accountants who want control." /></h2>
           </div>
+          <Pillars />
         </div>
       </section>
 
-      {/* 7. What we build */}
-      <section>
+      {/* PRICING */}
+      <section className="soft" id="pricing">
         <div className="wrap">
-          <h2><L zh="我们帮你做的" en="What we build" /></h2>
-          <div className="tiles">
-            {builds.map(({ Icon, zh, en }) => (
-              <Link href="/services" className="tile" key={en}><Icon size={92} /><b><L zh={zh} en={en} /></b></Link>
-            ))}
+          <div className="head">
+            <div className="eyebrow"><L zh="AI 自动化价格" en="AI automation pricing" /></div>
+            <h2><L zh="从小开始，看到效果再扩大。" en="Start small. Grow when you see it work." /></h2>
+            <p><L zh="网站、Google Sheets 工具和社交媒体，简单谈过后报价。" en="Website, Google Sheets tools and social media are quoted after a short call." /></p>
+          </div>
+          <Pricing />
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq">
+        <div className="wrap">
+          <div className="head"><div className="eyebrow"><L zh="问题" en="Questions" /></div><h2><L zh="常见问题" en="Common questions" /></h2></div>
+          <div className="faq3">
+            {faqs.map(f => <div key={f.en.q}><b><L zh={f.zh.q} en={f.en.q} /></b><p><L zh={f.zh.a} en={f.en.a} /></p></div>)}
           </div>
         </div>
       </section>
 
-      {/* 8. Blog */}
+      {/* BLOG (synced from Facebook) */}
       {posts.length > 0 && (
-        <section className="pain">
+        <section className="soft">
           <div className="wrap">
             <div className="more">
-              <h2><L zh="老周讲AI" en="From Lao Zhou" /></h2>
-              <Link href="/blog" className="textlink"><L zh="全部文章" en="All posts" /></Link>
+              <div><div className="eyebrow"><L zh="文章" en="Blog" /></div><h2><L zh="最新分享" en="Latest posts" /></h2></div>
+              <Link href="/blog" className="textlink"><L zh="全部文章 →" en="All posts →" /></Link>
             </div>
             <div className="posts">
               {posts.slice(0, 3).map(p => <div key={p.id} style={{ display: 'flex' }}><PostCard p={p} /></div>)}
@@ -123,29 +149,7 @@ export default async function Home() {
         </section>
       )}
 
-      {/* 9. Questions */}
-      <section>
-        <div className="wrap">
-          <h2 style={{ textAlign: 'center' }}><L zh="常见问题" en="Questions" /></h2>
-          <div className="faq">
-            {faqs.map(f => (
-              <details key={f.en.q}><summary><L zh={f.zh.q} en={f.en.q} /></summary><p><L zh={f.zh.a} en={f.en.a} /></p></details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. One action */}
-      <section className="final" style={{ paddingTop: 20 }}>
-        <div className="wrap">
-          <div className="box">
-            <img src="/laozhou/wave.webp" alt="老周 waving with a WhatsApp chat on his phone" />
-            <h2><L zh="想用你自己的单据试试看？" en="Want to see it on your own documents?" /></h2>
-            <WaLink className="btn wa"><L zh="WhatsApp 老周：017-338 4916" en="WhatsApp Lao Zhou: 017-338 4916" /></WaLink>
-            <p style={{ margin: '18px auto 0', fontSize: 16 }}><L zh="或 email" en="or email" /> <a href="mailto:jeffrey@kirakira.com.my" style={{ fontWeight: 800 }}>jeffrey@kirakira.com.my</a></p>
-          </div>
-        </div>
-      </section>
+      <FinalCta />
     </>
   )
 }
