@@ -26,13 +26,13 @@ export const services: { id: string; img: string; alt: string; main: boolean; h:
       { en: 'Asking is read only: it never changes your books', zh: '问问题只读取，不会改你的账' },
     ] },
   { id: 'claude', img: 'team-setup.jpg', alt: 'Two people shaking hands at a meeting table', main: true,
-    h: { en: 'Claude AI setup and training for your team', zh: '为你的团队设置 Claude AI 并培训' },
-    p: { en: 'One shared Claude workspace, connected to your files and software, with ready-made skills and training for staff and admin.',
-         zh: '一个团队共用的 Claude 工作区，连接你的文件和软件，附现成的 skills，并培训同事和 admin。' },
+    h: { en: 'Claude AI setup for your team', zh: '为你的团队设置 Claude AI' },
+    p: { en: 'One shared Claude workspace, connected to your files and software, with ready-made skills and step-by-step guides your staff and admin can refer to.',
+         zh: '一个团队共用的 Claude 工作区，连接你的文件和软件，附现成的 skills 和一步一步的使用指南，同事和 admin 随时可以参考。' },
     pts: [
       { en: 'Connected to Google Drive and your accounting software', zh: '连接 Google Drive 和你的会计软件' },
       { en: 'Skills made for your daily work', zh: '按你日常工作做好的 skills' },
-      { en: 'Your admin learns to add and remove staff', zh: '你的 admin 学会自己加减同事' },
+      { en: 'Your admin follows the step-by-step guide to add and remove staff', zh: '你的 admin 照着一步一步的指南自己加减同事' },
     ] },
   { id: 'sheets', img: 'sheets.jpg', alt: 'Top view of a person working on a laptop', main: false,
     h: { en: 'Google Sheets and Apps Script tools', zh: 'Google Sheets 和 Apps Script 工具' },
@@ -89,7 +89,7 @@ export function Pillars() {
     { c: '01 / approve', h: { en: 'You approve every entry', zh: '每一笔都由你批准' }, p: { en: 'AI prepares, people decide. Nothing goes into your books until your staff press Approve.', zh: 'AI 准备，人来决定。同事没按 Approve，什么都不会进账。' } },
     { c: '02 / your software', h: { en: 'Your own software', zh: '用你自己的软件' }, p: { en: 'We connect to AutoCount, SQL Account, Bukku or Xero. No new accounting system to buy or learn.', zh: '我们连接 AutoCount、SQL Account、Bukku 或 Xero，不用买新的会计系统，也不用重新学。' } },
     { c: '03 / your admin', h: { en: 'Your admin stays in charge', zh: '你的 admin 自己管理' }, p: { en: 'Staff changes, new suppliers and settings are handled by your own admin, without waiting for us.', zh: '同事进出、新供应商和设定，都由你自己的 admin 处理，不用等我们。' } },
-    { c: '04 / pay in stages', h: { en: 'Pay after results', zh: '看到成果才付款' }, p: { en: 'Each payment comes after a result you have seen in your own books.', zh: '每一期付款，都是在你自己的账里看到成果之后。' } },
+    { c: '04 / fixed price', h: { en: 'Fixed price, agreed upfront', zh: '固定价格，事先讲好' }, p: { en: 'You know the full fee before we start. No surprise charges.', zh: '开始之前你就知道全部费用，不会有意外收费。' } },
   ]
   return (
     <div className="pillars">
@@ -105,8 +105,8 @@ export function Pricing() {
         <div className="step3"><span className="n">STEP 1</span><h3><L zh="先看看" en="See it first" /></h3><div className="price"><L zh="免费" en="Free" /></div>
           <p><L zh="介绍视频、简介手册和一份示范成果，让你清楚看到检查页面和 Approve 怎样运作。" en="Intro video, brochure and a sample result, so you see exactly how the review page and Approve work." /></p></div>
         <div className="step3"><span className="n">STEP 2</span><h3><L zh="入门设置" en="Starter setup" /></h3><div className="price">RM 1,500 <small><L zh="一次过" en="one time" /></small></div>
-          <p><L zh="1 位用户、1 间公司、1 个会计软件、1 项工作（例如供应商 bill）。检查页面、Approve、截图教学。开始时付 50%，第一批进账并核对后付 50%。"
-                en="1 user, 1 company, 1 accounting software, 1 job (for example supplier bills). Review page, Approve, screenshot guide. 50% at start, 50% after the first batch is posted and checked." /></p></div>
+          <p><L zh="1 位用户、1 间公司、1 个会计软件、1 项工作（例如供应商 bill）。检查页面、Approve、截图指南。开始时付 50%，上线时付 50%。"
+                en="1 user, 1 company, 1 accounting software, 1 job (for example supplier bills). Review page, Approve, screenshot guide. 50% at start, 50% at go live." /></p></div>
         <div className="step3 hi"><span className="n">STEP 3</span><h3><L zh="完整设置" en="Full setup" /></h3><div className="price"><L zh="RM 4,800 起" en="from RM 4,800" /> <small><L zh="一次过" en="one time" /></small></div>
           <p><L zh="1 间公司，最多 3 项工作（bill、销售 invoice、银行月结单），每月管理报表，直接问你的账。分 3 期：40%、40%、20%。每多 1 间公司 RM 900。"
                 en="1 company, up to 3 jobs (bills, sales invoices, bank statement), monthly management report and answers from your books. Paid 40%, 40%, 20%. Each extra company RM 900." /></p></div>

@@ -5,7 +5,7 @@ import { ServiceCards, Pillars, FinalCta } from '../components/Sections'
 
 export const metadata: Metadata = {
   title: 'Services | Kirakira Advisory',
-  description: 'Kirakira builds AI automation for accountants: documents keyed into AutoCount, SQL Account, Bukku or Xero with review and Approve, management reports, answers from your books, Claude setup and training, Google Sheets tools, websites and social media.',
+  description: 'Kirakira builds AI automation for accountants: documents keyed into AutoCount, SQL Account, Bukku or Xero with review and Approve, management reports, answers from your books, Claude setup with step-by-step guides, Google Sheets tools, websites and social media.',
 }
 
 // Website v3 Option A (6 Dec 2026): photo cards with a few points each. Only what is built.
