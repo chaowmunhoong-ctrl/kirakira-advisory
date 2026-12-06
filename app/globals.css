@@ -337,42 +337,35 @@ table.rvt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 /* ===== Team environment, moving office map (preview, 7 Dec 2026) ===== */
 .env { background: #fff; }
 .envwrap { max-width: 1100px; margin: 0 auto 72px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; }
-.envmap2 { position: relative; height: 560px;
-  background: repeating-linear-gradient(0deg, transparent 0 31px, #f3f4f6 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, #f3f4f6 31px 32px); }
-.envlines2 { position: absolute; inset: 0; width: 100%; height: 100%; }
-.envlines2 line { stroke: #cfd2d8; stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-dasharray: 5 6; animation: envflow 2.4s linear infinite; }
-.envlines2 line.on { stroke: var(--y); stroke-width: 3; animation-duration: .8s; }
-@keyframes envflow { to { stroke-dashoffset: -22; } }
-.envbox { position: absolute; left: 31%; right: 31%; top: 7%; bottom: 7%; border-radius: 18px; background: var(--ink);
-  box-shadow: 0 0 0 10px rgba(255,199,44,.18), 0 20px 50px rgba(17,17,17,.18); animation: envglow 3s ease-in-out infinite; }
-@keyframes envglow { 50% { box-shadow: 0 0 0 16px rgba(255,199,44,.1), 0 20px 50px rgba(17,17,17,.18); } }
-.envhead { position: absolute; left: 0; right: 0; top: 7%; text-align: center; color: #fff; }
-.envhead .spark { color: var(--y); font-size: 22px; display: inline-block; animation: envspin 6s linear infinite; }
+.envmap { position: relative; height: 580px;
+  background: radial-gradient(circle at 50% 50%, #fff8df 0, #fff 42%), repeating-linear-gradient(0deg, transparent 0 31px, #f1f2f4 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, #f1f2f4 31px 32px); }
+.envin { position: absolute; inset: 0; }
+.envlines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.envlines line { stroke: #c9ccd2; stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-dasharray: 5 7; animation: envflow 1.8s linear infinite; }
+.envlines line.on { stroke: var(--y); stroke-width: 2.6; animation-duration: .7s; }
+.envlines line.team { stroke: var(--y); stroke-width: 3; }
+@keyframes envflow { to { stroke-dashoffset: -24; } }
+.envcore { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 190px; height: 190px; border-radius: 50%;
+  background: var(--ink); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  z-index: 2; animation: envpulse 2.4s ease-in-out infinite; }
+@keyframes envpulse { 0%, 100% { box-shadow: 0 0 0 12px rgba(255,199,44,.25), 0 0 0 26px rgba(255,199,44,.1); } 50% { box-shadow: 0 0 0 18px rgba(255,199,44,.18), 0 0 0 36px rgba(255,199,44,.06); } }
+.envcore .spark { color: var(--y); font-size: 30px; line-height: 1; display: inline-block; animation: envspin 6s linear infinite; }
 @keyframes envspin { to { transform: rotate(360deg); } }
-.envhead b { font-size: 24px; }
-.envhead small { display: block; color: #aeb5be; font-size: 13px; margin-top: 2px; }
-.envchip { position: absolute; transform: translate(-50%, -50%); width: 16%; padding: 12px 8px; border-radius: 12px; text-align: center;
-  font-size: 14px; font-weight: 700; color: #cfd3d9; background: #24272c; border: 1px solid #353a41; transition: all .35s; z-index: 2; }
-.envchip.lit { color: var(--ink); background: #fff3c4; border-color: var(--y); }
-.envchip.now { background: var(--y); color: var(--ink); transform: translate(-50%, -50%) scale(1.08); }
-.envperson, .envapp { position: absolute; transform: translate(-50%, -50%); text-align: center; transition: all .35s; z-index: 2; }
-.envperson { width: 120px; }
-.envperson .av { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; align-items: center; justify-content: center; font-weight: 800;
-  background: #fff; border: 2px solid #c9ccd2; color: var(--ink); transition: all .35s; }
-.envperson .av.dir, .envperson .av.sen { border-color: var(--ink); }
-.envperson b { display: block; font-size: 14px; margin-top: 4px; }
-.envperson small, .envapp small { display: block; font-size: 12px; color: var(--mute); line-height: 1.3; }
-.envperson.lit .av { background: #fff3c4; border-color: var(--y); }
-.envperson.now .av { background: var(--y); border-color: var(--y); transform: scale(1.15); box-shadow: 0 0 0 8px rgba(255,199,44,.25); }
-.envapp { width: 150px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; box-shadow: 0 6px 18px rgba(17,17,17,.07); }
-.envapp b { display: block; font-size: 14px; }
-.envapp.lit { border-color: var(--y); background: #fffaf0; }
-.envapp.now { border-color: var(--y); background: var(--y); transform: translate(-50%, -50%) scale(1.06); }
-.envapp.now small { color: var(--ink); }
+.envcore b { font-size: 28px; margin-top: 4px; }
+.envcore small { font-size: 13px; color: #cfd3d9; padding: 0 22px; margin-top: 4px; line-height: 1.3; }
+.envnode { position: absolute; transform: translate(-50%, -50%); background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 14px; min-width: 150px; max-width: 200px; text-align: center; box-shadow: 0 6px 18px rgba(17,17,17,.07); z-index: 2; transition: all .35s; }
+.envnode b { display: block; font-size: 15px; }
+.envnode small { display: block; font-size: 12.5px; color: var(--mute); margin-top: 2px; line-height: 1.35; }
+.envnode.lit { border-color: var(--y); background: #fffaf0; }
+.envnode.now { border-color: var(--y); background: var(--y); transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 0 0 8px rgba(255,199,44,.25); }
+.envnode.now small { color: var(--ink); }
+.envnode.team { background: var(--y); border-color: var(--y); min-width: 300px; max-width: 360px; }
+.envnode.team .roles { display: flex; gap: 6px; justify-content: center; margin-top: 6px; flex-wrap: wrap; }
+.envnode.team .roles i { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.6); transition: all .3s; }
+.envnode.team .roles i.on { background: var(--ink); color: #fff; }
 .envdot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--y); z-index: 3; opacity: 0;
-  box-shadow: 0 0 0 5px rgba(255,199,44,.35), 0 0 18px 4px rgba(255,199,44,.7); pointer-events: none; }
-.envcol { position: absolute; top: 2%; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-.envcol.l { left: 10%; transform: translateX(-50%); } .envcol.r { left: 90%; transform: translateX(-50%); }
+  box-shadow: 0 0 0 5px rgba(255,199,44,.35), 0 0 18px 4px rgba(255,199,44,.8); pointer-events: none; }
 .envlive { border-top: 1px solid var(--line); background: var(--soft); padding: 18px 22px 22px; }
 .envtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .envtabs button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink2); }
@@ -401,16 +394,13 @@ table.rvt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .chat .ai { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; max-width: 95%; }
 .chat .ai .who { display: block; font-size: 12px; font-weight: 700; color: #b8860b; margin-bottom: 2px; }
 .envnote { margin-top: 22px; font-size: 14px; color: var(--mute); }
-@media (prefers-reduced-motion: reduce) { .envlines2 line, .envbox, .envhead .spark { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .envlines line, .envcore, .envcore .spark { animation: none; } }
 @media (max-width: 900px) {
-  .envmap2 { height: 520px; }
-  .envbox { left: 27%; right: 27%; }
-  .envlines2 line { display: none; }
-  .envchip { width: 17%; font-size: 10px; padding: 8px 2px; line-height: 1.25; }
-  .envcol { display: none; }
-  .envperson { width: 70px; } .envperson .av { width: 34px; height: 34px; } .envperson b { font-size: 11px; } .envperson small { display: none; }
-  .envapp { width: 74px; padding: 6px 4px; } .envapp b { font-size: 11px; } .envapp small { display: none; }
-  .envhead b { font-size: 18px; } .envhead small { font-size: 11px; }
+  .envmap { height: 520px; }
+  .envin { inset: 34px 46px; }
+  .envcore { width: 120px; height: 120px; } .envcore b { font-size: 20px; } .envcore small { font-size: 10px; padding: 0 12px; } .envcore .spark { font-size: 20px; }
+  .envnode { min-width: 0; max-width: 104px; padding: 6px 8px; } .envnode b { font-size: 12px; } .envnode small { display: none; }
+  .envnode.team { min-width: 250px; max-width: 280px; } .envnode.team .roles i { font-size: 10.5px; padding: 2px 6px; }
   .envtalk { grid-template-columns: 1fr; min-height: 260px; }
   .chats { grid-template-columns: 1fr; }
 }

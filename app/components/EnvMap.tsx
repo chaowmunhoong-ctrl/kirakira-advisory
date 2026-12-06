@@ -10,32 +10,30 @@ import { L } from './Lang'
 type T = { zh: string; en: string }
 type Pt = { x: number; y: number }
 
-// Positions in % of the map box
-const P: Record<string, Pt> = {
-  dir: { x: 10, y: 14 }, sen: { x: 10, y: 38 }, sa: { x: 10, y: 62 }, sb: { x: 10, y: 86 },
-  core: { x: 50, y: 22 },
-  review: { x: 41, y: 50 }, hub: { x: 59, y: 50 }, reports: { x: 41, y: 76 }, remarks: { x: 59, y: 76 },
-  drive: { x: 90, y: 14 }, books: { x: 90, y: 38 }, stamps: { x: 90, y: 62 }, it: { x: 90, y: 86 },
-}
-const people: { id: string; ini: string; t: T; s: T }[] = [
-  { id: 'dir', ini: 'D', t: { en: 'Director', zh: '董事' }, s: { en: 'reports, decisions', zh: '报表、决定' } },
-  { id: 'sen', ini: 'S', t: { en: 'Senior', zh: '主管' }, s: { en: 'checks, remarks', zh: '审核、备注' } },
-  { id: 'sa', ini: 'A', t: { en: 'Staff A', zh: '同事 A' }, s: { en: 'does the work', zh: '做账' } },
-  { id: 'sb', ini: 'B', t: { en: 'Staff B', zh: '同事 B' }, s: { en: 'does the work', zh: '做账' } },
+// Radial layout (Jeffrey preferred it, 7 Dec 2026): Claude in the centre, the team and every app around it.
+// Positions in % of the map box (centre 50/50)
+type Node = { id: string; x: number; y: number; h: T; s: T }
+const nodes: Node[] = [
+  { id: 'team', x: 50, y: 10, h: { en: 'Your whole team', zh: '你的整个团队' }, s: { en: '', zh: '' } },
+  { id: 'books', x: 86, y: 25, h: { en: 'Accounting software', zh: '会计软件' }, s: { en: 'AutoCount · SQL · Bukku · Xero', zh: 'AutoCount · SQL · Bukku · Xero' } },
+  { id: 'drive', x: 91, y: 55, h: { en: 'Your files', zh: '你的文件' }, s: { en: 'Google Drive, phone photos', zh: 'Google Drive、手机照片' } },
+  { id: 'review', x: 78, y: 85, h: { en: 'Review pages', zh: '检查页面' }, s: { en: 'Check, remarks, Approve', zh: '核对、备注、Approve' } },
+  { id: 'estamp', x: 50, y: 93, h: { en: 'e-Stamping', zh: 'e-Stamping' }, s: { en: 'LHDN STAMPS XML', zh: 'LHDN STAMPS XML' } },
+  { id: 'hub', x: 22, y: 85, h: { en: 'Work Hub', zh: 'Work Hub' }, s: { en: 'Every job and deadline', zh: '每项工作和截止日期' } },
+  { id: 'reports', x: 9, y: 55, h: { en: 'Reports', zh: '报表' }, s: { en: 'Management reports, answers', zh: '管理报表、直接问账' } },
+  { id: 'requests', x: 14, y: 25, h: { en: 'Requests to IT', zh: '向 IT 提要求' }, s: { en: 'Feedback, changes, status', zh: '反馈、修改、进度' } },
 ]
-const apps: { id: string; t: T; s: T }[] = [
-  { id: 'drive', t: { en: 'Google Drive', zh: 'Google Drive' }, s: { en: 'client documents', zh: '客户单据' } },
-  { id: 'books', t: { en: 'Accounting software', zh: '会计软件' }, s: { en: 'Bukku · AutoCount · SQL · Xero', zh: 'Bukku · AutoCount · SQL · Xero' } },
-  { id: 'stamps', t: { en: 'LHDN STAMPS', zh: 'LHDN STAMPS' }, s: { en: 'e-Stamping XML', zh: 'e-Stamping XML' } },
-  { id: 'it', t: { en: 'IT support', zh: 'IT 支援' }, s: { en: 'changes, fixes', zh: '修改、修复' } },
+const NP: Record<string, Pt> = Object.fromEntries(nodes.map(n => [n.id, { x: n.x, y: n.y }]))
+const CORE: Pt = { x: 50, y: 50 }
+const people: { id: string; t: T }[] = [
+  { id: 'dir', t: { en: 'Director', zh: '董事' } },
+  { id: 'sen', t: { en: 'Senior', zh: '主管' } },
+  { id: 'sa', t: { en: 'Staff A', zh: '同事 A' } },
+  { id: 'sb', t: { en: 'Staff B', zh: '同事 B' } },
 ]
-const chips: { id: string; t: T }[] = [
-  { id: 'review', t: { en: 'Review pages', zh: '检查页面' } },
-  { id: 'hub', t: { en: 'Work Hub', zh: 'Work Hub' } },
-  { id: 'reports', t: { en: 'Reports', zh: '报表' } },
-  { id: 'remarks', t: { en: 'Remarks & history', zh: '备注和记录' } },
-]
-const envIds = new Set(['core', 'review', 'hub', 'reports', 'remarks'])
+// Scene points to diagram nodes
+const MAP: Record<string, string> = { dir: 'team', sen: 'team', sa: 'team', sb: 'team', drive: 'drive', books: 'books', review: 'review', remarks: 'review',
+  hub: 'hub', reports: 'reports', stamps: 'estamp', it: 'requests' }
 
 type Scene = { who: string; title: T; ask: T; reply: T; hops: { to: string; t: T }[] }
 export const scenes: Scene[] = [
@@ -90,16 +88,11 @@ export const scenes: Scene[] = [
     reply: { en: 'Sent. You can follow it on the requests page.', zh: '已发出。你可以在 requests 页面看进度。' } },
 ]
 
-// Path for a scene: start at the person, go through Claude between people and apps
+// Path for a scene: every hop goes through Claude in the centre
 function pathOf(s: Scene): { pts: Pt[]; stepAt: number[] } {
-  const pts: Pt[] = [P[s.who]]
+  const pts: Pt[] = [NP[MAP[s.who]]]
   const stepAt: number[] = []
-  let cur = s.who
-  for (const h of s.hops) {
-    if (!envIds.has(cur) && !envIds.has(h.to)) pts.push(P.core)
-    else if (!envIds.has(cur) && envIds.has(h.to)) pts.push(P.core)
-    pts.push(P[h.to]); stepAt.push(pts.length - 1); cur = h.to
-  }
+  for (const h of s.hops) { pts.push(CORE); pts.push(NP[MAP[h.to]]); stepAt.push(pts.length - 1) }
   return { pts, stepAt }
 }
 
@@ -145,42 +138,35 @@ export function EnvMap() {
     return () => cancelAnimationFrame(raf)
   }, [i]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const lit = new Set<string>([scene.who])
-  scene.hops.forEach((h, n) => { if (n <= step) lit.add(h.to) })
-  const active = step >= 0 && step < scene.hops.length ? scene.hops[step].to : step === -1 ? scene.who : ''
-  const used = new Set<string>([scene.who, ...scene.hops.map(h => h.to)])
+  const lit = new Set<string>(['team'])
+  scene.hops.forEach((h, n) => { if (n <= step) lit.add(MAP[h.to]) })
+  const curHop = step >= 0 && step < scene.hops.length ? scene.hops[step].to : step === -1 ? scene.who : ''
+  const active = curHop ? MAP[curHop] : ''
+  const person = people.find(p => p.id === curHop)?.id || (step === -1 || step >= scene.hops.length ? scene.who : '')
+  const used = new Set<string>(['team', ...scene.hops.map(h => MAP[h.to])])
 
   return (
     <div className="envwrap">
-      <div className="envmap2" aria-label="A team of director, senior and staff working in one shared Claude environment connected to Google Drive, accounting software, LHDN STAMPS and IT support">
-        <svg className="envlines2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {people.map(p => <line key={p.id} x1={P[p.id].x + 5} y1={P[p.id].y} x2="31" y2={P[p.id].y} className={used.has(p.id) ? 'on' : ''} />)}
-          {apps.map(a => <line key={a.id} x1="69" y1={P[a.id].y} x2={P[a.id].x - 7} y2={P[a.id].y} className={used.has(a.id) ? 'on' : ''} />)}
+      <div className="envmap" aria-label="Claude at the centre, connected to your team, accounting software, files, review pages, e-Stamping, Work Hub, reports and IT requests">
+       <div className="envin">
+        <svg className="envlines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {nodes.map(n => <line key={n.id} x1={n.x} y1={n.y} x2="50" y2="50" className={(n.id === 'team' ? 'team ' : '') + (used.has(n.id) ? 'on' : '')} />)}
         </svg>
-        <div className="envbox">
-          <div className="envhead"><span className="spark" aria-hidden="true">✳</span> <b>Claude</b> <small><L zh="团队共用的环境" en="your team's shared environment" /></small></div>
+        <div className="envcore">
+          <span className="spark" aria-hidden="true">✳</span>
+          <b>Claude</b>
+          <small><L zh="团队共用的环境" en="your team's shared environment" /></small>
         </div>
-        {chips.map(c => (
-          <div key={c.id} className={'envchip' + (lit.has(c.id) ? ' lit' : '') + (active === c.id ? ' now' : '')} style={{ left: P[c.id].x + '%', top: P[c.id].y + '%' }}>
-            <L zh={c.t.zh} en={c.t.en} />
-          </div>
-        ))}
-        {people.map(p => (
-          <div key={p.id} className={'envperson' + (p.id === scene.who ? ' who' : '') + (lit.has(p.id) ? ' lit' : '') + (active === p.id ? ' now' : '')} style={{ left: P[p.id].x + '%', top: P[p.id].y + '%' }}>
-            <span className={'av ' + p.id}>{p.ini}</span>
-            <b><L zh={p.t.zh} en={p.t.en} /></b>
-            <small><L zh={p.s.zh} en={p.s.en} /></small>
-          </div>
-        ))}
-        {apps.map(a => (
-          <div key={a.id} className={'envapp' + (lit.has(a.id) ? ' lit' : '') + (active === a.id ? ' now' : '')} style={{ left: P[a.id].x + '%', top: P[a.id].y + '%' }}>
-            <b><L zh={a.t.zh} en={a.t.en} /></b>
-            <small><L zh={a.s.zh} en={a.s.en} /></small>
+        {nodes.map(n => (
+          <div key={n.id} className={'envnode' + (n.id === 'team' ? ' team' : '') + (lit.has(n.id) ? ' lit' : '') + (active === n.id ? ' now' : '')} style={{ left: `${n.x}%`, top: `${n.y}%` }}>
+            <b><L zh={n.h.zh} en={n.h.en} /></b>
+            {n.id === 'team'
+              ? <span className="roles">{people.map(p => <i key={p.id} className={p.id === person ? 'on' : ''}><L zh={p.t.zh} en={p.t.en} /></i>)}</span>
+              : <small><L zh={n.s.zh} en={n.s.en} /></small>}
           </div>
         ))}
         <span ref={dot} className="envdot" aria-hidden="true" />
-        <div className="envcol l"><L zh="你的团队" en="Your team" /></div>
-        <div className="envcol r"><L zh="连接的软件" en="Connected apps" /></div>
+       </div>
       </div>
 
       <div className="envlive" aria-live="polite">
