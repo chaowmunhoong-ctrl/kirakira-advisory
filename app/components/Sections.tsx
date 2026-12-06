@@ -103,7 +103,7 @@ export function Quote() {
   return (
     <div className="ctas">
       <WaLink className="btn3 y">WhatsApp <L zh="我们" en="us" />: {WA_SHOW}</WaLink>
-      <a className="btn3 line" href="mailto:jeffrey@kirakira.com.my">jeffrey@kirakira.com.my</a>
+      <a className="btn3 outline" href="mailto:jeffrey@kirakira.com.my">jeffrey@kirakira.com.my</a>
     </div>
   )
 }
