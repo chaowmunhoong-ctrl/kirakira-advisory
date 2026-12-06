@@ -36,8 +36,8 @@ export default async function Home() {
           <div>
             <div className="eyebrow"><L zh="会计团队的 AI 工作环境 · 马来西亚" en="An AI work environment for accounting teams · Malaysia" /></div>
             <h1><L zh={<>我们不是做一个工具，<em>是为你的整个团队搭建一个环境。</em></>} en={<>Not a tool. <em>A shared environment</em> for your whole accounts team.</>} /></h1>
-            <p className="lede"><L zh="会计软件、文件、检查页面、e-Stamping 和报表全部连接到 Claude，成为团队共用的工作区。同事在里面问工作进度、看反馈、留备注、向 IT 提要求，Claude 准备好的工作由你的团队检查、按 Approve。"
-              en="Your accounting software, files, review pages, e-stamping and reports, all connected to Claude as one workspace your team shares. Staff ask for job status, see feedback, leave notes and send requests to IT, all inside it. Claude prepares the work; your team checks it and presses Approve." /></p>
+            <p className="lede"><L zh="会计软件、文件、检查页面和报表全部连接到 Claude，成为团队共用的工作区，e-Stamping 的 XML 文件也在这里准备。同事在里面问工作进度、看反馈、留备注、向 IT 提要求，Claude 准备好的工作由你的团队检查、按 Approve。"
+              en="Your accounting software, files, review pages and reports, all connected to Claude as one workspace your team shares, where e-stamping XML files are prepared too. Staff ask for job status, see feedback, leave notes and send requests to IT, all inside it. Claude prepares the work; your team checks it and presses Approve." /></p>
             <div className="ctas">
               <WaLink className="btn3 y">WhatsApp <L zh="我们" en="us" />: {WA_SHOW}</WaLink>
               <a className="btn3 line" href="#environment"><L zh="看看怎样连接" en="See how it connects" /></a>

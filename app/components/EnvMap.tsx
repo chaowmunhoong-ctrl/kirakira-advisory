@@ -19,7 +19,7 @@ const nodes: Node[] = [
   { id: 'books', x: 86, y: 25, h: { en: 'Accounting software', zh: '会计软件' }, s: { en: 'AutoCount · SQL · Bukku · Xero', zh: 'AutoCount · SQL · Bukku · Xero' } },
   { id: 'drive', x: 91, y: 55, h: { en: 'Your files', zh: '你的文件' }, s: { en: 'Google Drive, phone photos', zh: 'Google Drive、手机照片' } },
   { id: 'review', x: 78, y: 85, h: { en: 'Review pages', zh: '检查页面' }, s: { en: 'Check, remarks, Approve', zh: '核对、备注、Approve' } },
-  { id: 'estamp', x: 50, y: 93, h: { en: 'e-Stamping', zh: 'e-Stamping' }, s: { en: 'LHDN STAMPS XML', zh: 'LHDN STAMPS XML' } },
+  { id: 'estamp', x: 50, y: 93, h: { en: 'e-Stamping', zh: 'e-Stamping' }, s: { en: 'XML file, you upload to STAMPS', zh: 'XML 文件，由你上传到 STAMPS' } },
   { id: 'hub', x: 22, y: 85, h: { en: 'Work Hub', zh: 'Work Hub' }, s: { en: 'Every job and deadline', zh: '每项工作和截止日期' } },
   { id: 'reports', x: 9, y: 55, h: { en: 'Reports', zh: '报表' }, s: { en: 'Management reports, answers', zh: '管理报表、直接问账' } },
   { id: 'requests', x: 14, y: 25, h: { en: 'Requests to IT', zh: '向 IT 提要求' }, s: { en: 'Feedback, changes, status', zh: '反馈、修改、进度' } },
@@ -77,9 +77,9 @@ export const scenes: Scene[] = [
       { to: 'drive', t: { en: 'Claude reads 18 POs', zh: 'Claude 读取 18 张 PO' } },
       { to: 'review', t: { en: 'Review page: 2 need attention', zh: '检查页面：2 张要注意' } },
       { to: 'sb', t: { en: 'Staff B checks and presses Approve', zh: '同事 B 核对后按 Approve' } },
-      { to: 'stamps', t: { en: 'STAMPS XML ready for LHDN', zh: 'LHDN STAMPS XML 准备好' } },
+      { to: 'stamps', t: { en: 'XML file prepared, Staff B uploads it to LHDN STAMPS', zh: 'XML 文件准备好，同事 B 自己上传到 LHDN STAMPS' } },
     ],
-    reply: { en: 'The XML is ready to upload to LHDN STAMPS.', zh: 'XML 准备好，可以上传到 LHDN STAMPS。' } },
+    reply: { en: 'The XML file is ready for you to upload to LHDN STAMPS.', zh: 'XML 文件准备好了，你可以自己上传到 LHDN STAMPS。' } },
   { who: 'sb', title: { en: 'Request to IT', zh: '向 IT 提要求' },
     ask: { en: 'Request: let me edit the description before I press Approve.', zh: '要求：按 Approve 之前让我可以改 description。' },
     hops: [
@@ -148,7 +148,7 @@ export function EnvMap() {
 
   return (
     <div className="envwrap">
-      <div className="envmap" aria-label="Claude at the centre, connected to your team, accounting software, files, review pages, e-Stamping, Work Hub, reports and IT requests">
+      <div className="envmap" aria-label="Claude at the centre, connected to your team, accounting software, files, review pages, Work Hub, reports and IT requests, and preparing e-Stamping XML files">
        <div className="envin">
         <svg className="envlines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {nodes.map(n => <line key={n.id} x1={n.x} y1={n.y} x2="50" y2="50" className={(n.id === 'team' ? 'team ' : '') + (used.has(n.id) ? 'on' : '')} />)}
