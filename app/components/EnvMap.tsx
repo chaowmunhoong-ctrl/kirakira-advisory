@@ -1,203 +1,118 @@
 'use client'
 // The Kira story (Jeffrey, 7 Dec 2026): "I'm building this environment. I'm not building a tool."
-// A moving picture of the office: Director, Senior and staff all work in one shared Claude environment,
-// which is connected to the apps. Each scene is one real job from the setup running at an accounting firm
-// (processing the books, Work Hub status, senior review and remarks, management report, e-Stamping, request to IT).
-// Only what is built; no client names (ABC Trading is made up).
-import { useEffect, useRef, useState } from 'react'
+// ONE diagram that plays an example step by step (Jeffrey: "show it like step by step ... in one single diagram ...
+// only highlight the line that relates ... put a short note in the diagram"). Calm highlights, no moving ball,
+// no "Work Hub" (Jeffrey: "there shouldn't be any work hub"). Only what is built (kirakira/OFFER-FACTS.md).
+// e-Stamping: Claude makes the bulk XML; staff upload it to LHDN e-Duti Setem themselves (no connection, dashed).
+import { useEffect, useState } from 'react'
 import { L } from './Lang'
 
 type T = { zh: string; en: string }
-type Pt = { x: number; y: number }
+type Box = { id: string; x: number; y: number; h: T; s: T; out?: boolean }
 
-// No moving ball (Jeffrey, 7 Dec 2026: he does not want the yellow ball travelling); the running job shows as calm highlights.
-// Radial layout (Jeffrey preferred it, 7 Dec 2026): Claude in the centre, the team and every app around it.
-// Positions in % of the map box (centre 50/50)
-type Node = { id: string; x: number; y: number; h: T; s: T }
-const nodes: Node[] = [
-  { id: 'team', x: 50, y: 10, h: { en: 'Your whole team', zh: '你的整个团队' }, s: { en: '', zh: '' } },
-  { id: 'books', x: 86, y: 25, h: { en: 'Accounting software', zh: '会计软件' }, s: { en: 'AutoCount · SQL · Bukku · Xero', zh: 'AutoCount · SQL · Bukku · Xero' } },
-  { id: 'drive', x: 91, y: 55, h: { en: 'Your files', zh: '你的文件' }, s: { en: 'Google Drive, phone photos', zh: 'Google Drive、手机照片' } },
-  { id: 'review', x: 78, y: 85, h: { en: 'Review pages', zh: '检查页面' }, s: { en: 'Check, remarks, Approve', zh: '核对、备注、Approve' } },
-  { id: 'estamp', x: 50, y: 93, h: { en: 'e-Stamping file', zh: 'e-Stamping 文件' }, s: { en: 'XML file, you upload to STAMPS', zh: 'XML 文件，由你上传到 STAMPS' } },
-  { id: 'hub', x: 22, y: 85, h: { en: 'Work Hub', zh: 'Work Hub' }, s: { en: 'Every job and deadline', zh: '每项工作和截止日期' } },
-  { id: 'reports', x: 9, y: 55, h: { en: 'Reports', zh: '报表' }, s: { en: 'Management reports, answers', zh: '管理报表、直接问账' } },
-  { id: 'requests', x: 14, y: 25, h: { en: 'Requests to IT', zh: '向 IT 提要求' }, s: { en: 'Feedback, changes, status', zh: '反馈、修改、进度' } },
+const boxes: Box[] = [
+  { id: 'team', x: 50, y: 9, h: { en: 'Your team', zh: '你的团队' }, s: { en: 'Staff · Senior · Director', zh: '同事 · 主管 · 董事' } },
+  { id: 'files', x: 13, y: 38, h: { en: 'Your files', zh: '你的文件' }, s: { en: 'Google Drive', zh: 'Google Drive' } },
+  { id: 'review', x: 18, y: 80, h: { en: 'Review page', zh: '检查页面' }, s: { en: 'Check, then Approve', zh: '核对后按 Approve' } },
+  { id: 'books', x: 87, y: 38, h: { en: 'Accounting software', zh: '会计软件' }, s: { en: 'Bukku · SQL · AutoCount · Xero', zh: 'Bukku · SQL · AutoCount · Xero' } },
+  { id: 'reports', x: 82, y: 80, h: { en: 'Reports', zh: '报表' }, s: { en: 'Management reports', zh: '管理报表' } },
+  { id: 'xml', x: 50, y: 91, h: { en: 'XML file', zh: 'XML 文件' }, s: { en: 'for e-Stamping', zh: 'e-Stamping 用' } },
+  { id: 'eds', x: 13, y: 9, out: true, h: { en: 'LHDN e-Duti Setem', zh: 'LHDN e-Duti Setem' }, s: { en: 'your staff upload it', zh: '由同事自己上传' } },
 ]
-const NP: Record<string, Pt> = Object.fromEntries(nodes.map(n => [n.id, { x: n.x, y: n.y }]))
-const CORE: Pt = { x: 50, y: 50 }
-const people: { id: string; t: T }[] = [
-  { id: 'dir', t: { en: 'Director', zh: '董事' } },
-  { id: 'sen', t: { en: 'Senior', zh: '主管' } },
-  { id: 'sa', t: { en: 'Staff A', zh: '同事 A' } },
-  { id: 'sb', t: { en: 'Staff B', zh: '同事 B' } },
+const B = Object.fromEntries(boxes.map(b => [b.id, b]))
+// Lines: Claude to each box, plus a dashed team > e-Duti Setem line (staff upload by hand, no connection)
+const lines: { id: string; a: string; b: string; dashed?: boolean }[] = [
+  ...['team', 'files', 'review', 'books', 'reports', 'xml'].map(id => ({ id, a: 'core', b: id })),
+  { id: 'upload', a: 'team', b: 'eds', dashed: true },
 ]
-// Scene points to diagram nodes
-const MAP: Record<string, string> = { dir: 'team', sen: 'team', sa: 'team', sb: 'team', drive: 'drive', books: 'books', review: 'review', remarks: 'review',
-  hub: 'hub', reports: 'reports', stamps: 'estamp', it: 'requests' }
+const P = (id: string) => (id === 'core' ? { x: 50, y: 50 } : B[id])
 
-type Scene = { who: string; title: T; ask: T; reply: T; hops: { to: string; t: T }[] }
-export const scenes: Scene[] = [
-  { who: 'sa', title: { en: 'Process the books', zh: '处理账目' },
-    ask: { en: "Process ABC Trading's November bills and bank statement from Drive into Bukku.", zh: '把 Drive 里 ABC Trading 十一月的 bill 和银行月结单处理进 Bukku。' },
-    hops: [
-      { to: 'drive', t: { en: 'Claude reads 31 documents in Drive', zh: 'Claude 读取 Drive 里 31 份单据' } },
-      { to: 'review', t: { en: 'Review page ready: 28 OK, 3 to check', zh: '检查页面准备好：28 份 OK，3 份要核对' } },
-      { to: 'sa', t: { en: 'Staff A checks and presses Approve', zh: '同事 A 核对后按 Approve' } },
-      { to: 'books', t: { en: 'Posted into Bukku', zh: '进账到 Bukku' } },
-    ],
-    reply: { en: 'Done. 31 entries posted after your approval, bank lines matched to the bills.', zh: '完成。你批准后 31 笔已经进账，银行记录也配对好 bill。' } },
-  { who: 'sen', title: { en: 'Job status', zh: '工作进度' },
-    ask: { en: 'Which jobs are waiting for my review this week?', zh: '这个星期有哪些工作等我 review？' },
-    hops: [
-      { to: 'hub', t: { en: 'Claude checks the Work Hub', zh: 'Claude 查看 Work Hub' } },
-      { to: 'sen', t: { en: 'Answer back to the senior', zh: '回复给主管' } },
-    ],
-    reply: { en: 'Five: two books reviews, one SST return, one e-Stamp batch and one management report.', zh: '5 项：2 个账目 review、1 个 SST 申报、1 批 e-Stamp、1 份管理报表。' } },
-  { who: 'sen', title: { en: 'Review and feedback', zh: '审核和反馈' },
-    ask: { en: "Show me Staff A's entries for ABC Trading and mark anything odd.", zh: '给我看同事 A 做的 ABC Trading 分录，有问题的标出来。' },
-    hops: [
-      { to: 'books', t: { en: 'Claude reads the entries in Bukku', zh: 'Claude 读取 Bukku 里的分录' } },
-      { to: 'review', t: { en: '2 marked: a new supplier, a bill with no SST number', zh: '标出 2 笔：新供应商、没有 SST 号码的 bill' } },
-      { to: 'remarks', t: { en: 'Senior leaves a remark on the job', zh: '主管在这项工作留下备注' } },
-      { to: 'sa', t: { en: 'Staff A sees the feedback and fixes it', zh: '同事 A 看到反馈，马上修改' } },
-    ],
-    reply: { en: 'Remark saved, with a history of who checked what.', zh: '备注已保存，谁检查了什么都有记录。' } },
-  { who: 'dir', title: { en: 'Management report', zh: '管理报表' },
-    ask: { en: "Prepare ABC Trading's November management report.", zh: '帮我准备 ABC Trading 十一月的管理报表。' },
-    hops: [
-      { to: 'books', t: { en: 'Claude reads the figures from the accounting software', zh: 'Claude 从会计软件读取数字' } },
-      { to: 'reports', t: { en: 'Report made: this month vs last month, points to look at', zh: '报表做好：本月对比上月、要注意的地方' } },
-      { to: 'dir', t: { en: 'Director gets the PDF', zh: '董事拿到 PDF' } },
-    ],
-    reply: { en: 'Ready as a PDF, with this month against last month and the points to look at.', zh: 'PDF 做好了，有本月对比上月，以及要注意的地方。' } },
-  { who: 'sb', title: { en: 'e-Stamping', zh: 'e-Stamping' },
-    ask: { en: 'Stamp the 18 purchase orders in the Drive folder.', zh: '帮我把 Drive 里 18 张 PO 盖印花税。' },
-    hops: [
-      { to: 'drive', t: { en: 'Claude reads 18 POs', zh: 'Claude 读取 18 张 PO' } },
-      { to: 'review', t: { en: 'Review page: 2 need attention', zh: '检查页面：2 张要注意' } },
-      { to: 'sb', t: { en: 'Staff B checks and presses Approve', zh: '同事 B 核对后按 Approve' } },
-      { to: 'stamps', t: { en: 'XML file prepared, Staff B uploads it to LHDN STAMPS', zh: 'XML 文件准备好，同事 B 自己上传到 LHDN STAMPS' } },
-    ],
-    reply: { en: 'The XML file is ready for you to upload to LHDN STAMPS.', zh: 'XML 文件准备好了，你可以自己上传到 LHDN STAMPS。' } },
-  { who: 'sb', title: { en: 'Request to IT', zh: '向 IT 提要求' },
-    ask: { en: 'Request: let me edit the description before I press Approve.', zh: '要求：按 Approve 之前让我可以改 description。' },
-    hops: [
-      { to: 'it', t: { en: 'Sent to IT support as a request', zh: '作为要求发给 IT 支援' } },
-      { to: 'sb', t: { en: 'Status on the requests page until it is live', zh: '在 requests 页面看进度，直到上线' } },
-    ],
-    reply: { en: 'Sent. You can follow it on the requests page.', zh: '已发出。你可以在 requests 页面看进度。' } },
+type Step = { boxes: string[]; lines: string[]; t: T }
+const examples: { title: T; steps: Step[] }[] = [
+  { title: { en: 'Example 1: process the invoices', zh: '例子 1：处理单据' }, steps: [
+    { boxes: ['team'], lines: ['team'], t: { en: 'Staff asks Claude: "Process this month’s invoices."', zh: '同事请 Claude：「处理这个月的单据。」' } },
+    { boxes: ['files'], lines: ['files'], t: { en: 'Claude reads the documents in your Google Drive.', zh: 'Claude 读取 Google Drive 里的单据。' } },
+    { boxes: ['review', 'team'], lines: ['review'], t: { en: 'Staff check each entry on the review page and press Approve.', zh: '同事在检查页面逐笔核对，按 Approve。' } },
+    { boxes: ['books'], lines: ['books'], t: { en: 'Claude keys the approved entries into your accounting software.', zh: 'Claude 把批准的分录 key 进你的会计软件。' } },
+    { boxes: ['team', 'reports'], lines: ['team', 'reports'], t: { en: 'The director asks for the monthly report. Claude makes it from the books.', zh: '董事要月报，Claude 从账里做好管理报表。' } },
+    { boxes: ['team', 'books'], lines: ['team', 'books'], t: { en: 'Anyone asks a question. Claude answers from the books.', zh: '谁有问题都可以问，Claude 从账里找答案。' } },
+  ] },
+  { title: { en: 'Example 2: e-Stamping', zh: '例子 2：e-Stamping' }, steps: [
+    { boxes: ['team'], lines: ['team'], t: { en: 'Staff asks Claude: "Stamp these purchase orders."', zh: '同事请 Claude：「这些 PO 要盖印花税。」' } },
+    { boxes: ['files'], lines: ['files'], t: { en: 'Claude reads the purchase order PDFs.', zh: 'Claude 读取 PO 的 PDF。' } },
+    { boxes: ['review', 'team'], lines: ['review'], t: { en: 'Staff check them on the review page and press Approve.', zh: '同事在检查页面核对，按 Approve。' } },
+    { boxes: ['xml'], lines: ['xml'], t: { en: 'Claude makes the bulk upload XML file.', zh: 'Claude 做好批量上传的 XML 文件。' } },
+    { boxes: ['team', 'eds'], lines: ['upload'], t: { en: 'Staff upload the file to LHDN e-Duti Setem themselves. We do not connect to LHDN.', zh: '同事自己把文件上传到 LHDN e-Duti Setem。我们不直接连接 LHDN。' } },
+  ] },
 ]
 
-// Path for a scene: every hop goes through Claude in the centre
-function pathOf(s: Scene): { pts: Pt[]; stepAt: number[] } {
-  const pts: Pt[] = [NP[MAP[s.who]]]
-  const stepAt: number[] = []
-  for (const h of s.hops) { pts.push(CORE); pts.push(NP[MAP[h.to]]); stepAt.push(pts.length - 1) }
-  return { pts, stepAt }
-}
-
-const ASK = 1200, SEG = 850, HOLD = 3200
+const PACE = 4200
 
 export function EnvMap() {
-  const [i, setI] = useState(0)
-  const [step, setStep] = useState(-1) // -1 asking, 0..n-1 hops, n = replied
-  const dot = useRef<HTMLSpanElement>(null)
-  const scene = scenes[i]
+  const [ex, setEx] = useState(0)
+  const [st, setSt] = useState(0)
+  const [auto, setAuto] = useState(true)
+  const steps = examples[ex].steps
+  const step = steps[st]
 
   useEffect(() => {
-    const { pts, stepAt } = pathOf(scene)
-    const segs = pts.length - 1
-    const travel = segs * SEG
-    const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let raf = 0
-    const t0 = performance.now()
-    setStep(-1)
-    const tick = (now: number) => {
-      const t = now - t0
-      const el = dot.current
-      if (t < ASK) {
-        if (el) { el.style.opacity = '0'; el.style.left = pts[0].x + '%'; el.style.top = pts[0].y + '%' }
-      } else if (t < ASK + travel) {
-        const u = (t - ASK) / SEG
-        const k = Math.min(Math.floor(u), segs - 1)
-        const f = reduce ? 1 : u - k
-        const e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2
-        const a = pts[k], b = pts[k + 1]
-        if (el) { el.style.opacity = '1'; el.style.left = a.x + (b.x - a.x) * e + '%'; el.style.top = a.y + (b.y - a.y) * e + '%' }
-        setStep(stepAt.findIndex(p => p >= k + 1))
-      } else if (t < ASK + travel + HOLD) {
-        if (el) el.style.opacity = '0'
-        setStep(scene.hops.length)
-      } else {
-        setI(v => (v + 1) % scenes.length)
-        return
-      }
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [i]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (!auto) return
+    const id = setTimeout(() => {
+      if (st < steps.length - 1) setSt(st + 1)
+      else { setEx((ex + 1) % examples.length); setSt(0) }
+    }, PACE)
+    return () => clearTimeout(id)
+  }, [auto, ex, st, steps.length])
 
-  const lit = new Set<string>(['team'])
-  scene.hops.forEach((h, n) => { if (n <= step) lit.add(MAP[h.to]) })
-  const curHop = step >= 0 && step < scene.hops.length ? scene.hops[step].to : step === -1 ? scene.who : ''
-  const active = curHop ? MAP[curHop] : ''
-  const person = people.find(p => p.id === curHop)?.id || (step === -1 || step >= scene.hops.length ? scene.who : '')
-  const used = new Set<string>(['team', ...scene.hops.map(h => MAP[h.to])])
+  const go = (n: number) => { setAuto(false); setSt(Math.max(0, Math.min(steps.length - 1, n))) }
+  const pick = (n: number) => { setAuto(false); setEx(n); setSt(0) }
+  // Which step number each box first appears in (shown as a small badge)
+  const badge: Record<string, number> = {}
+  steps.forEach((s, i) => { if (i <= st) s.boxes.forEach(b => { if (badge[b] === undefined) badge[b] = i + 1 }) })
+  // Only the boxes and lines this example uses (Jeffrey: fewer boxes)
+  const usedB = new Set(steps.flatMap(s => s.boxes))
+  const usedL = new Set(steps.flatMap(s => s.lines))
+  const on = new Set(step.boxes)
+  const lit = new Set(step.lines)
 
   return (
     <div className="envwrap">
-      <div className="envmap" aria-label="Claude at the centre, connected to your team, accounting software, files, review pages, Work Hub, reports and IT requests, and preparing e-Stamping XML files">
-       <div className="envin">
-        <svg className="envlines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {nodes.filter(n => n.id !== 'estamp').map(n => <line key={n.id} x1={n.x} y1={n.y} x2="50" y2="50" className={(n.id === 'team' ? 'team ' : '') + (used.has(n.id) ? 'on' : '')} />)}
-        </svg>
-        <div className="envcore">
-          <span className="spark" aria-hidden="true">✳</span>
-          <b>Claude</b>
-          <small><L zh="团队共用的环境" en="your team's shared environment" /></small>
-        </div>
-        {nodes.map(n => (
-          <div key={n.id} className={'envnode' + (n.id === 'team' ? ' team' : '') + (n.id === 'estamp' ? ' out' : '') + (lit.has(n.id) ? ' lit' : '') + (active === n.id ? ' now' : '')} style={{ left: `${n.x}%`, top: `${n.y}%` }}>
-            <b><L zh={n.h.zh} en={n.h.en} /></b>
-            {n.id === 'team'
-              ? <span className="roles">{people.map(p => <i key={p.id} className={p.id === person ? 'on' : ''}><L zh={p.t.zh} en={p.t.en} /></i>)}</span>
-              : <small><L zh={n.s.zh} en={n.s.en} /></small>}
-          </div>
+      <div className="envtabs2" role="tablist">
+        {examples.map((e, i) => (
+          <button key={i} role="tab" aria-selected={i === ex} className={i === ex ? 'on' : ''} onClick={() => pick(i)}><L zh={e.title.zh} en={e.title.en} /></button>
         ))}
-       </div>
       </div>
-
-      <div className="envlive" aria-live="polite">
-        <div className="envtabs">
-          {scenes.map((s, n) => (
-            <button key={n} className={n === i ? 'on' : ''} onClick={() => setI(n)}>{n + 1}. <L zh={s.title.zh} en={s.title.en} /></button>
+      <div className="envmap">
+        <div className="envin">
+          <svg className="envlines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {lines.filter(l => usedL.has(l.id)).map(l => {
+              const a = P(l.a), b = P(l.b)
+              return <line key={l.id} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={(l.dashed ? 'dash ' : '') + (lit.has(l.id) ? 'on' : '')} />
+            })}
+          </svg>
+          <div className="envcore">
+            <span className="spark" aria-hidden="true">✳</span>
+            <b>Claude</b>
+            <small><L zh="团队共用的环境" en="your team's shared environment" /></small>
+          </div>
+          {boxes.filter(b => usedB.has(b.id)).map(b => (
+            <div key={b.id} className={'envnode' + (b.out ? ' out' : '') + (on.has(b.id) ? ' now' : '') + (badge[b.id] && !on.has(b.id) ? ' done' : '')} style={{ left: `${b.x}%`, top: `${b.y}%` }}>
+              {badge[b.id] !== undefined && <span className="num">{badge[b.id]}</span>}
+              <b><L zh={b.h.zh} en={b.h.en} /></b>
+              <small><L zh={b.s.zh} en={b.s.en} /></small>
+            </div>
           ))}
         </div>
-        <div className="envtalk">
-          <p className="you"><span className="who"><L zh={people.find(p => p.id === scene.who)!.t.zh} en={people.find(p => p.id === scene.who)!.t.en} /></span><L zh={scene.ask.zh} en={scene.ask.en} /></p>
-          <ol className="envsteps">
-            {scene.hops.map((h, n) => <li key={n} className={n < step ? 'done' : n === step ? 'now' : ''}><L zh={h.t.zh} en={h.t.en} /></li>)}
-          </ol>
-          <p className={'ai' + (step >= scene.hops.length ? ' show' : '')}><span className="who">Claude</span><L zh={scene.reply.zh} en={scene.reply.en} /></p>
-        </div>
       </div>
-    </div>
-  )
-}
-
-// The same six jobs as short chats
-export function TeamChats() {
-  return (
-    <div className="chats">
-      {scenes.map(c => (
-        <div className="chat" key={c.ask.en}>
-          <span className="tag"><L zh={people.find(p => p.id === c.who)!.t.zh} en={people.find(p => p.id === c.who)!.t.en} /> · <L zh={c.title.zh} en={c.title.en} /></span>
-          <p className="you"><L zh={c.ask.zh} en={c.ask.en} /></p>
-          <p className="ai"><span className="who">Claude</span><L zh={c.reply.zh} en={c.reply.en} /></p>
+      <div className="envstep" aria-live="polite">
+        <button className="nav" onClick={() => go(st - 1)} disabled={st === 0} aria-label="Previous step">‹</button>
+        <div className="txt">
+          <span className="count"><L zh={`第 ${st + 1} 步，共 ${steps.length} 步`} en={`Step ${st + 1} of ${steps.length}`} /></span>
+          <p><L zh={step.t.zh} en={step.t.en} /></p>
+          <span className="dots">{steps.map((_, i) => <i key={i} className={i === st ? 'on' : i < st ? 'done' : ''} onClick={() => go(i)} />)}</span>
         </div>
-      ))}
+        <button className="nav" onClick={() => go(st + 1)} disabled={st === steps.length - 1} aria-label="Next step">›</button>
+      </div>
     </div>
   )
 }

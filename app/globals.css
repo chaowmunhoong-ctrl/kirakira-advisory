@@ -337,7 +337,7 @@ table.rvt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 /* ===== Team environment, moving office map (preview, 7 Dec 2026) ===== */
 .env { background: #fff; }
 .envwrap { max-width: 1100px; margin: 0 auto 72px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; }
-.envmap { position: relative; height: 580px;
+.envmap { position: relative; height: 560px;
   background: radial-gradient(circle at 50% 50%, #fff8df 0, #fff 42%), repeating-linear-gradient(0deg, transparent 0 31px, #f1f2f4 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, #f1f2f4 31px 32px); }
 .envin { position: absolute; inset: 0; }
 .envlines { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -405,3 +405,30 @@ table.rvt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   .envtalk { grid-template-columns: 1fr; min-height: 260px; }
   .chats { grid-template-columns: 1fr; }
 }
+
+/* Step-by-step diagram (7 Dec 2026, Jeffrey: one diagram, numbered steps, calm highlight) */
+.envtabs2 { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 20px 0; }
+.envtabs2 button { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--ink2); cursor: pointer; }
+.envtabs2 button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.envlines line.dash { stroke-dasharray: 3 5; animation: none; }
+.envlines line.dash.on { stroke-dasharray: 4 5; stroke: var(--ink); stroke-width: 2.4; }
+.envnode .num { position: absolute; top: -11px; left: -11px; width: 24px; height: 24px; border-radius: 50%; background: #e9ebee; color: var(--ink2);
+  font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.envnode.now .num { background: var(--ink); color: var(--y); }
+.envnode.done { border-color: #e3d9b3; }
+.envnode.out.now { background: #fff; border-color: var(--ink); border-style: dashed; }
+.envstep { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--line); background: var(--soft); padding: 16px 20px; }
+.envstep .nav { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 24px; line-height: 1; cursor: pointer; color: var(--ink); }
+.envstep .nav:disabled { opacity: .35; cursor: default; }
+.envstep .txt { flex: 1; text-align: center; min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.envstep .count { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+.envstep p { margin: 0; font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.4; max-width: 720px; }
+.envstep .dots { display: flex; gap: 6px; }
+.envstep .dots i { width: 9px; height: 9px; border-radius: 50%; background: #d5d8dd; cursor: pointer; }
+.envstep .dots i.done { background: #e8cf7a; } .envstep .dots i.on { background: var(--ink); }
+@media (max-width: 900px) {
+  .envstep { padding: 12px 10px; gap: 8px; } .envstep p { font-size: 16px; } .envstep .nav { width: 38px; height: 38px; }
+  .envtabs2 { padding: 12px 12px 0; } .envtabs2 button { font-size: 12.5px; padding: 6px 10px; }
+  .envnode .num { width: 20px; height: 20px; font-size: 11px; top: -9px; left: -9px; }
+}
+.envwrap .envlines line { animation: none; }

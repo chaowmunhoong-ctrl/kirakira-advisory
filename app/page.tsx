@@ -3,7 +3,7 @@ import PostCard from './components/PostCard'
 import { L, WaLink, WA_SHOW } from './components/Lang'
 import ShowWork from './components/ShowWork'
 import { ServiceCards, Pillars, Quote, FinalCta } from './components/Sections'
-import { EnvMap, TeamChats } from './components/EnvMap'
+import { EnvMap } from './components/EnvMap'
 import { getPosts } from './blog/posts'
 
 export const revalidate = 300
@@ -75,16 +75,10 @@ export default async function Home() {
           <div className="head">
             <div className="eyebrow"><L zh="一个环境，不是一个工具" en="One environment, not a tool" /></div>
             <h2><L zh="整个团队在同一个环境里工作。" en="Your whole team works in one environment." /></h2>
-            <p><L zh="这是我们为一家会计行搭建、团队每天在用的环境。同事打字请 Claude 做工作，自己检查、按 Approve；主管看进度、审核、留备注；董事拿报表。全部在同一个地方，连接到他们的软件。"
-                  en="This is the environment we built for an accounting firm, used by its team every day. Staff ask Claude to do the work, then check it and press Approve. Seniors see the status, review and leave remarks. Directors get their reports. All in one place, connected to their software." /></p>
+            <p><L zh="这是我们为一家会计行搭建、团队每天在用的环境。同事打字请 Claude 做工作，自己检查、按 Approve；主管审核；董事拿报表。全部在同一个地方，连接到他们的软件。下面一步一步看它怎样运作。"
+                  en="This is the environment we built for an accounting firm, used by its team every day. Staff ask Claude to do the work, then check it and press Approve. Seniors review. Directors get their reports. All in one place, connected to their software. Watch how it works, step by step." /></p>
           </div>
           <EnvMap />
-          <div className="head chatshead">
-            <div className="eyebrow"><L zh="团队在里面做什么" en="What your team does in it" /></div>
-            <h3><L zh="会计团队最常请 Claude 做的 6 件事。" en="The six things accounts teams ask Claude for most." /></h3>
-          </div>
-          <TeamChats />
-          <p className="envnote"><L zh="对话为示例，客户名称为虚构。每一笔进账仍然要有人检查、按 Approve。" en="Example chats with a made-up client name. Every entry is still checked by a person and approved before it is posted." /></p>
         </div>
       </section>
 
