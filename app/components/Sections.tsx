@@ -1,6 +1,6 @@
 // Shared blocks of website v3 Option A (Jeffrey chose it 6 Dec 2026): service cards, how we work, quote, final call.
 // No prices anywhere on this site (Jeffrey, 7 Dec 2026): prices stay in kirakira/sales-kit/packages.md for quotes only.
-// Only offer what is built: no e-Invoice checking, payroll or tax filing. e-Stamping = PO reading + review page + STAMPS XML + Stamp Duty Library (built for August, 7 Dec 2026).
+// Only offer what is built: no e-Invoice checking, payroll or tax filing. e-Stamping = PO reading + review page + bulk XML for LHDN e-Duti Setem (STAMPS closed 31 Dec 2025) + Stamp Duty Library (built for August, 7 Dec 2026).
 // Message (Jeffrey, 7 Dec 2026): we build one automation ENVIRONMENT, not one-off tools; each service is a part of it.
 import Link from 'next/link'
 import { L, WaLink, WA_SHOW } from './Lang'
@@ -28,11 +28,11 @@ export const services: { id: string; img: string; alt: string; main: boolean; h:
     ] },
   { id: 'estamp', img: 'office.jpg', alt: 'Bright open-plan office', main: true,
     h: { en: 'e-Stamping automation', zh: 'e-Stamping 自动化' },
-    p: { en: 'Claude reads your purchase orders, your staff check and approve them on a review page, and the XML file is prepared for you to upload to LHDN STAMPS yourselves, with a client report.',
-         zh: 'Claude 读取你的 PO（purchase order），同事在检查页面核对、按 Approve，再帮你准备好 XML 文件和客户报表，由你们自己上传到 LHDN STAMPS。' },
+    p: { en: 'Claude reads your purchase orders, your staff check and approve them on a review page, and the bulk upload XML file is prepared for you to upload to the LHDN e-Duti Setem portal yourselves, with a client report.',
+         zh: 'Claude 读取你的 PO（purchase order），同事在检查页面核对、按 Approve，再帮你准备好 XML 文件和客户报表，由你们自己上传到 LHDN 的 e-Duti Setem 系统。' },
     pts: [
       { en: 'Review page: every document checked before approval', zh: '检查页面：每一份文件核对后才批准' },
-      { en: 'XML file ready for you to bulk upload to LHDN STAMPS', zh: 'XML 文件准备好，由你们自己批量上传到 LHDN STAMPS' },
+      { en: 'XML file ready for you to bulk upload to LHDN e-Duti Setem', zh: 'XML 文件准备好，由你们自己批量上传到 LHDN e-Duti Setem' },
       { en: 'Stamp duty questions answered from the official Stamp Act and orders, amounts worked out in code', zh: '印花税问题从官方 Stamp Act 和相关法令找答案，金额由程式计算' },
     ] },
   { id: 'claude', img: 'team-setup.jpg', alt: 'Two people shaking hands at a meeting table', main: true,
