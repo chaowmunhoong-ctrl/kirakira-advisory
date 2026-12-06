@@ -19,7 +19,7 @@ const nodes: Node[] = [
   { id: 'books', x: 86, y: 25, h: { en: 'Accounting software', zh: '会计软件' }, s: { en: 'AutoCount · SQL · Bukku · Xero', zh: 'AutoCount · SQL · Bukku · Xero' } },
   { id: 'drive', x: 91, y: 55, h: { en: 'Your files', zh: '你的文件' }, s: { en: 'Google Drive, phone photos', zh: 'Google Drive、手机照片' } },
   { id: 'review', x: 78, y: 85, h: { en: 'Review pages', zh: '检查页面' }, s: { en: 'Check, remarks, Approve', zh: '核对、备注、Approve' } },
-  { id: 'estamp', x: 50, y: 93, h: { en: 'e-Stamping', zh: 'e-Stamping' }, s: { en: 'XML file, you upload to STAMPS', zh: 'XML 文件，由你上传到 STAMPS' } },
+  { id: 'estamp', x: 50, y: 93, h: { en: 'e-Stamping file', zh: 'e-Stamping 文件' }, s: { en: 'XML file, you upload to STAMPS', zh: 'XML 文件，由你上传到 STAMPS' } },
   { id: 'hub', x: 22, y: 85, h: { en: 'Work Hub', zh: 'Work Hub' }, s: { en: 'Every job and deadline', zh: '每项工作和截止日期' } },
   { id: 'reports', x: 9, y: 55, h: { en: 'Reports', zh: '报表' }, s: { en: 'Management reports, answers', zh: '管理报表、直接问账' } },
   { id: 'requests', x: 14, y: 25, h: { en: 'Requests to IT', zh: '向 IT 提要求' }, s: { en: 'Feedback, changes, status', zh: '反馈、修改、进度' } },
@@ -151,7 +151,7 @@ export function EnvMap() {
       <div className="envmap" aria-label="Claude at the centre, connected to your team, accounting software, files, review pages, Work Hub, reports and IT requests, and preparing e-Stamping XML files">
        <div className="envin">
         <svg className="envlines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {nodes.map(n => <line key={n.id} x1={n.x} y1={n.y} x2="50" y2="50" className={(n.id === 'team' ? 'team ' : '') + (used.has(n.id) ? 'on' : '')} />)}
+          {nodes.filter(n => n.id !== 'estamp').map(n => <line key={n.id} x1={n.x} y1={n.y} x2="50" y2="50" className={(n.id === 'team' ? 'team ' : '') + (used.has(n.id) ? 'on' : '')} />)}
         </svg>
         <div className="envcore">
           <span className="spark" aria-hidden="true">✳</span>
@@ -159,7 +159,7 @@ export function EnvMap() {
           <small><L zh="团队共用的环境" en="your team's shared environment" /></small>
         </div>
         {nodes.map(n => (
-          <div key={n.id} className={'envnode' + (n.id === 'team' ? ' team' : '') + (lit.has(n.id) ? ' lit' : '') + (active === n.id ? ' now' : '')} style={{ left: `${n.x}%`, top: `${n.y}%` }}>
+          <div key={n.id} className={'envnode' + (n.id === 'team' ? ' team' : '') + (n.id === 'estamp' ? ' out' : '') + (lit.has(n.id) ? ' lit' : '') + (active === n.id ? ' now' : '')} style={{ left: `${n.x}%`, top: `${n.y}%` }}>
             <b><L zh={n.h.zh} en={n.h.en} /></b>
             {n.id === 'team'
               ? <span className="roles">{people.map(p => <i key={p.id} className={p.id === person ? 'on' : ''}><L zh={p.t.zh} en={p.t.en} /></i>)}</span>
