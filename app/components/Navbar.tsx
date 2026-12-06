@@ -8,7 +8,7 @@ import { L, LangSwitch, WaLink } from './Lang'
 const links = [
   { href: '/services', zh: '服务', en: 'Services' },
   { href: '/#work', zh: '我们的作品', en: 'Our work' },
-  { href: '/#pricing', zh: '价格', en: 'Pricing' },
+  { href: '/#pricing', zh: '报价', en: 'Get a quote' },
   { href: '/#faq', zh: '常见问题', en: 'FAQ' },
   { href: '/blog', zh: '文章', en: 'Blog' },
 ]

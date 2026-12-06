@@ -2,7 +2,7 @@ import Link from 'next/link'
 import PostCard from './components/PostCard'
 import { L, WaLink, WA_SHOW } from './components/Lang'
 import ShowWork from './components/ShowWork'
-import { ServiceCards, Pillars, Pricing, FinalCta } from './components/Sections'
+import { ServiceCards, Pillars, Quote, FinalCta } from './components/Sections'
 import { getPosts } from './blog/posts'
 
 export const revalidate = 300
@@ -19,8 +19,8 @@ const faqs = [
     zh: { q: 'Kirakira 是要订阅的软件吗？', a: '不是。Kirakira 是一项服务。我们在你自己的帐户里打造自动化，做好了就是你的。' } },
   { en: { q: 'Who looks after it after setup?', a: 'Your own admin, using the step-by-step guides we set up in your workspace. Every setup includes 1 month of free email support after go live. After that, each fix, change or enquiry is charged per job, with a quote before we start.' },
     zh: { q: '设置好之后由谁管理？', a: '由你自己的 admin 管理，照着我们在工作区里准备好的一步一步指南操作。每个设置都包括上线后 1 个月免费 email 支援。之后每次修改、调整或询问按次收费，开始前先报价。' } },
-  { en: { q: 'Can I see it before I pay?', a: 'Yes. Watch the intro video and the sample result. When you are ready, the Starter setup is the smallest real step.' },
-    zh: { q: '付钱之前可以先看看吗？', a: '可以。先看介绍视频和示范成果。准备好了，入门设置就是最小的第一步。' } },
+  { en: { q: 'Can I see it before I pay?', a: 'Yes. Watch the intro video and the sample result. When you are ready, we can start with one job first.' },
+    zh: { q: '付钱之前可以先看看吗？', a: '可以。先看介绍视频和示范成果。准备好了，我们可以先从一项工作开始。' } },
   { en: { q: 'Do you work outside the Klang Valley?', a: 'Yes. Everything is set up online, anywhere in Malaysia. Support is by email.' },
     zh: { q: '巴生谷以外的地方也可以吗？', a: '可以。全部在线设置，全马来西亚都可以。支援通过 email。' } },
 ]
@@ -112,15 +112,16 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* PRICING */}
+      {/* QUOTE (no prices on the site, Jeffrey 7 Dec 2026); id stays "pricing" so old links still land here */}
       <section className="soft" id="pricing">
         <div className="wrap">
           <div className="head">
-            <div className="eyebrow"><L zh="AI 自动化价格" en="AI automation pricing" /></div>
-            <h2><L zh="从小开始，看到效果再扩大。" en="Start small. Grow when you see it work." /></h2>
-            <p><L zh="网站、Google Sheets 工具和社交媒体，简单谈过后报价。" en="Website, Google Sheets tools and social media are quoted after a short call." /></p>
+            <div className="eyebrow"><L zh="报价" en="Get a quote" /></div>
+            <h2><L zh="联系我们报价。" en="Contact us for a quote." /></h2>
+            <p><L zh="每家公司的需要不一样，我们简单谈过后再报价。开始之前你就知道全部费用。"
+                  en="Every company is different, so we quote after a short chat. You know the full fee before we start." /></p>
           </div>
-          <Pricing />
+          <Quote />
         </div>
       </section>
 

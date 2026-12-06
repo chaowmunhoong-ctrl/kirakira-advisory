@@ -20,7 +20,7 @@ export default function Services() {
             en="Kirakira is a service, not a software you subscribe to. We connect Claude AI to the accounting software and files you already use, and your team still approves every entry." /></p>
           <div className="ctas">
             <Link className="btn3 y" href="/#work"><L zh="看看我们的作品" en="See our work" /></Link>
-            <Link className="btn3 line" href="/#pricing"><L zh="价格" en="Pricing" /></Link>
+            <Link className="btn3 line" href="/#pricing"><L zh="报价" en="Get a quote" /></Link>
           </div>
         </div>
       </div>

@@ -18,7 +18,7 @@ export default function Footer() {
             <li><Link href="/services#bookkeeping"><L zh="AI 记账" en="AI bookkeeping" /></Link></li>
             <li><Link href="/services#reports"><L zh="管理报表" en="Management reports" /></Link></li>
             <li><Link href="/services#claude"><L zh="Claude 团队设置" en="Claude setup for your team" /></Link></li>
-            <li><Link href="/#pricing"><L zh="价格" en="Pricing" /></Link></li>
+            <li><Link href="/#pricing"><L zh="报价" en="Get a quote" /></Link></li>
           </ul></div>
           <div><h5><L zh="数码支援" en="Digital support" /></h5><ul>
             <li><Link href="/services#sheets"><L zh="Google Sheets 工具" en="Google Sheets tools" /></Link></li>

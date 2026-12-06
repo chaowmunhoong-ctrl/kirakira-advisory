@@ -1,5 +1,5 @@
-// Shared blocks of website v3 Option A (Jeffrey chose it 6 Dec 2026): service cards, how we work, pricing, final call.
-// Prices follow kirakira/sales-kit/packages.md in the claude-workspace repo (that file wins). No care plan (dropped 6 Dec 2026).
+// Shared blocks of website v3 Option A (Jeffrey chose it 6 Dec 2026): service cards, how we work, quote, final call.
+// No prices anywhere on this site (Jeffrey, 7 Dec 2026): prices stay in kirakira/sales-kit/packages.md for quotes only.
 // Only offer what is built: no e-Invoice checking, payroll or tax filing.
 import Link from 'next/link'
 import { L, WaLink, WA_SHOW } from './Lang'
@@ -98,25 +98,13 @@ export function Pillars() {
   )
 }
 
-export function Pricing() {
+// No prices on the Kira website (Jeffrey, 7 Dec 2026): every setup is quoted after a short chat.
+export function Quote() {
   return (
-    <>
-      <div className="steps3">
-        <div className="step3"><span className="n">STEP 1</span><h3><L zh="先看看" en="See it first" /></h3><div className="price"><L zh="免费" en="Free" /></div>
-          <p><L zh="介绍视频、简介手册和一份示范成果，让你清楚看到检查页面和 Approve 怎样运作。" en="Intro video, brochure and a sample result, so you see exactly how the review page and Approve work." /></p></div>
-        <div className="step3"><span className="n">STEP 2</span><h3><L zh="入门设置" en="Starter setup" /></h3><div className="price">RM 1,500 <small><L zh="一次过" en="one time" /></small></div>
-          <p><L zh="1 位用户、1 间公司、1 个会计软件、1 项工作（例如供应商 bill）。检查页面、Approve、截图指南。开始时付 50%，上线时付 50%。"
-                en="1 user, 1 company, 1 accounting software, 1 job (for example supplier bills). Review page, Approve, screenshot guide. 50% at start, 50% at go live." /></p></div>
-        <div className="step3 hi"><span className="n">STEP 3</span><h3><L zh="完整设置" en="Full setup" /></h3><div className="price"><L zh="RM 4,800 起" en="from RM 4,800" /> <small><L zh="一次过" en="one time" /></small></div>
-          <p><L zh="1 间公司，最多 3 项工作（bill、销售 invoice、银行月结单），每月管理报表，直接问你的账。分 3 期：40%、40%、20%。每多 1 间公司 RM 900。"
-                en="1 company, up to 3 jobs (bills, sales invoices, bank statement), monthly management report and answers from your books. Paid 40%, 40%, 20%. Each extra company RM 900." /></p></div>
-        <div className="step3"><span className="n"><L zh="上线之后" en="AFTER GO LIVE" /></span><h3><L zh="支援" en="Support" /></h3><div className="price"><L zh="1 个月免费" en="1 month free" /></div>
-          <p><L zh="每个设置都包括上线后 1 个月免费 email 支援。之后每次修改、调整或询问按次收费，开始前先报价。没有月费。"
-                en="Every setup includes 1 month of free email support after go live. After that, each fix, change or enquiry is charged per job, with a quote first. No monthly fee." /></p></div>
-      </div>
-      <p className="costs"><L zh="运作费用由你直接付：每位使用者的 Claude 配套、你自己的会计软件订阅和 Google Drive。如果在 3 个月内升级到完整设置，入门设置的费用全数抵扣。支援只通过 email。"
-        en="You pay the running costs directly: a Claude plan for each person who uses it, your own accounting software subscription and Google Drive. The Starter fee is fully credited if you move to Full setup within 3 months. Support is by email only." /></p>
-    </>
+    <div className="ctas">
+      <WaLink className="btn3 y">WhatsApp <L zh="我们" en="us" />: {WA_SHOW}</WaLink>
+      <a className="btn3 line" href="mailto:jeffrey@kirakira.com.my">jeffrey@kirakira.com.my</a>
+    </div>
   )
 }
 
