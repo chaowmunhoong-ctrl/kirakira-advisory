@@ -44,12 +44,12 @@ export function EnvMap() {
 
 // "What your team does in it": real things the built setup does, as short chats
 const chats: { tag: T; q: T; a: T }[] = [
+  { tag: { en: 'Process your invoices', zh: '帮你处理单据' },
+    q: { en: 'Process the November invoices and bills in the Drive folder into Bukku.', zh: '把 Drive 文件夹里十一月的 invoice 和 bill 处理进 Bukku。' },
+    a: { en: 'Read 24 documents: 22 ready, 2 to check. The review page is ready. Press Approve and I post them into Bukku.', zh: '读好 24 份单据：22 份没问题，2 份要核对。检查页面准备好了，你按 Approve，我就进账到 Bukku。' } },
   { tag: { en: 'Job status · Work Hub', zh: '工作进度 · Work Hub' },
     q: { en: "What's the status of ABC Trading's November books?", zh: 'ABC Trading 十一月的账做到哪里了？' },
     a: { en: 'Bills keyed and approved. Bank statement: 3 lines still to check. Management report not made yet.', zh: 'Bill 已经 key 好并批准。银行月结单还有 3 行要核对。管理报表还没做。' } },
-  { tag: { en: 'Updates by asking', zh: '一问就知道' },
-    q: { en: 'Which clients need review this week?', zh: '这个星期哪些客户要 review？' },
-    a: { en: 'Four: two books reviews, one SST return and one e-Stamp batch waiting for approval.', zh: '4 个：2 个账目 review、1 个 SST 申报，还有 1 批 e-Stamp 等批准。' } },
   { tag: { en: 'Feedback on your work', zh: '你的工作反馈' },
     q: { en: 'Any notes on my entries?', zh: '我做的分录有没有备注？' },
     a: { en: 'Two are marked for a closer look: a new supplier, and a bill with no SST number. One remark from your senior.', zh: '有 2 笔要再看：一个新供应商，一张没有 SST 号码的 bill。Senior 留了 1 条备注。' } },
