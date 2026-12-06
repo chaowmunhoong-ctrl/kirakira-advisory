@@ -10,8 +10,8 @@ export default function Footer() {
           <div>
             <Link className="brand" href="/"><img src="/images/kirakira-logo.svg" alt="" width={32} height={32} /><span>Kirakira <small>Advisory</small></span></Link>
             <p style={{ marginTop: 14, maxWidth: 340 }}>
-              <L zh="为马来西亚的会计行、会计师和公司会计部打造 AI 自动化、网站和社交媒体。"
-                 en="AI automation, websites and social media for accounting firms, accountants and company accounts teams in Malaysia." />
+              <L zh="为马来西亚的会计行和公司会计部打造 AI 自动化，也为各行各业的企业做网站和社交媒体。"
+                 en="AI automation for accounting firms and company accounts departments in Malaysia, plus websites and social media for businesses in any industry." />
             </p>
           </div>
           <div><h5><L zh="AI 自动化" en="AI automation" /></h5><ul>

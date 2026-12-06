@@ -8,8 +8,8 @@ import Tracking from './components/Tracking'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.kirakira.com.my'),
-  title: 'Kirakira Advisory | AI automation for accountants · 会计师的 AI 自动化',
-  description: 'Kirakira builds automation that connects Claude AI to AutoCount, SQL Account, Bukku or Xero. Claude keys your bills, invoices and bank statements in; your staff check and press Approve. Kirakira 为会计师打造 AI 自动化：Claude 帮你 key，你检查、按 Approve。',
+  title: 'Kirakira Advisory | AI automation for accounting firms and accounts teams · 会计行和公司会计部的 AI 自动化',
+  description: 'Kirakira builds automation that connects Claude AI to AutoCount, SQL Account, Bukku or Xero. Claude keys your bills, invoices and bank statements in; your staff check and press Approve. Kirakira 为会计行和公司会计部打造 AI 自动化：Claude 帮你 key，你检查、按 Approve。',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

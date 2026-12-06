@@ -94,8 +94,8 @@ export default async function Home() {
           <div className="head">
             <div className="eyebrow"><L zh="服务" en="Services" /></div>
             <h2><L zh="我们为你打造的" en="What we build for you" /></h2>
-            <p><L zh="我们的主要工作是会计 AI 自动化。另外，我们也帮会计行做成长需要的工具、网站和社交媒体。"
-                  en="Our main work is AI automation for accounting. Around it, we help firms with the tools, website and social media they need to grow." /></p>
+            <p><L zh="我们的主要工作是会计 AI 自动化，服务会计行，也服务一般公司的会计部。另外，我们也为各行各业的企业做网站和社交媒体，还有 Google Sheets 工具。"
+                  en="Our main work is AI automation for accounting, for accounting firms and the accounts departments of other companies. We also build websites and social media for businesses in any industry, and Google Sheets tools." /></p>
           </div>
           <ServiceCards />
         </div>
