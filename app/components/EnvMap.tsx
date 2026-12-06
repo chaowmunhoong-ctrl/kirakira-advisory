@@ -10,6 +10,7 @@ import { L } from './Lang'
 type T = { zh: string; en: string }
 type Pt = { x: number; y: number }
 
+// No moving ball (Jeffrey, 7 Dec 2026: he does not want the yellow ball travelling); the running job shows as calm highlights.
 // Radial layout (Jeffrey preferred it, 7 Dec 2026): Claude in the centre, the team and every app around it.
 // Positions in % of the map box (centre 50/50)
 type Node = { id: string; x: number; y: number; h: T; s: T }
@@ -165,7 +166,6 @@ export function EnvMap() {
               : <small><L zh={n.s.zh} en={n.s.en} /></small>}
           </div>
         ))}
-        <span ref={dot} className="envdot" aria-hidden="true" />
        </div>
       </div>
 
