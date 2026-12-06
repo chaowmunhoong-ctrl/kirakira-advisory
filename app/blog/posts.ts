@@ -28,6 +28,11 @@ export function cleanCaption(c: string) {
 }
 const clean = (p: Post): Post => ({ ...p, caption: cleanCaption(p.caption) })
 
+// Posts from before the rebrand carry the old page name and cartoon INSIDE their pictures, which captions
+// cannot fix: they are never shown (Jeffrey, 2026-12-06 "never use the old name"). Same cutoff in export-blog.js.
+export const REBRAND_CUTOFF = '2026-12-05'
+const current = (p: Post) => p.date >= REBRAND_CUTOFF
+
 async function fromFacebook(): Promise<Post[] | null> {
   const page = process.env.FB_PAGE_ID, token = process.env.FB_PAGE_TOKEN
   if (!page || !token) return null
@@ -51,10 +56,10 @@ async function fromFacebook(): Promise<Post[] | null> {
 
 export async function getPosts(): Promise<Post[]> {
   const live = await fromFacebook()
-  return (live && live.length ? live : (saved as Post[])).map(clean).sort(byDate)
+  return (live ? live : (saved as Post[])).filter(current).map(clean).sort(byDate)
 }
 
-export const savedPosts: Post[] = (saved as Post[]).map(clean).sort(byDate)
+export const savedPosts: Post[] = (saved as Post[]).filter(current).map(clean).sort(byDate)
 
 // Lines without hashtags
 function lines(caption: string) {
