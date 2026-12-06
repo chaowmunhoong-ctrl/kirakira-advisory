@@ -28,7 +28,7 @@ export const services: { id: string; img: string; alt: string; main: boolean; h:
     ] },
   { id: 'estamp', img: 'office.jpg', alt: 'Bright open-plan office', main: true,
     h: { en: 'e-Stamping automation', zh: 'e-Stamping 自动化' },
-    p: { en: 'Claude reads your purchase orders, your staff check and approve them on a review page, and the bulk upload XML file is prepared for you to upload to LHDN's e-Duti Setem portal yourselves, with a client report.',
+    p: { en: 'Claude reads your purchase orders, your staff check and approve them on a review page, and the bulk upload XML file is prepared for you to upload to the LHDN e-Duti Setem portal yourselves, with a client report.',
          zh: 'Claude 读取你的 PO（purchase order），同事在检查页面核对、按 Approve，再帮你准备好 XML 文件和客户报表，由你们自己上传到 LHDN 的 e-Duti Setem 系统。' },
     pts: [
       { en: 'Review page: every document checked before approval', zh: '检查页面：每一份文件核对后才批准' },
