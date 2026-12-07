@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 // Jeffrey's digital name card, redesigned in the Kira site look (7 Dec 2026): ink + yellow, K logo, real photo.
-// 017-338 4916 is Jeffrey's PRIVATE number: it stays ONLY on this card (his choice, 7 Dec 2026), never in Kira posts.
+// 017-338 4916 is the public Kira contact number from 8 Dec 2026 (private on 7 Dec; Jeffrey changed it on 8 Dec).
 export const metadata: Metadata = {
   metadataBase: new URL('https://kirakira-advisory.vercel.app'),
   title: 'Jeffrey Chaow - Kirakira Advisory',

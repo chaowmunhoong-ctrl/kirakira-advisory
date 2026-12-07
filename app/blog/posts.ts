@@ -20,8 +20,9 @@ const OLD = '\u8001\u5468' // the old page name, written as escapes so a text se
 export function cleanCaption(c: string) {
   return c
     .replace(new RegExp('#' + OLD + '(\u8bb2AI)?', 'g'), '')
-    .replace(new RegExp('WhatsApp\\s*' + OLD + '\\s*[\uff1a:]\\s*017-338 4916', 'g'), 'WhatsApp\uff1a011-7491 6887')
-    .replace(/017-338 4916/g, '011-7491 6887')
+    .replace(new RegExp('WhatsApp\\s*' + OLD + '\\s*[\uff1a:]\\s*017-338 4916', 'g'), 'WhatsApp\uff1a017-338 4916')
+    // Public contact is 017-338 4916 from 8 Dec 2026 (011-7491 6887 only sends outreach): old captions show 017.
+    .replace(/011-7491 6887/g, '017-338 4916')
     .replace(new RegExp(OLD + '\u8bb2AI', 'g'), 'Kira')
     .replace(new RegExp(OLD, 'g'), 'Kira')
     .replace(/Lao Zhou/gi, 'Kira')
