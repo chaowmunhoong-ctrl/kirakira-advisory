@@ -3,7 +3,7 @@ import PostCard from './components/PostCard'
 import { L, WaLink, WA_SHOW } from './components/Lang'
 import ShowWork from './components/ShowWork'
 import { ServiceCards, Pillars, Quote, FinalCta } from './components/Sections'
-import { EnvMap } from './components/EnvMap'
+import IntroVideo from './components/IntroVideo'
 import { getPosts } from './blog/posts'
 
 export const revalidate = 300
@@ -36,11 +36,11 @@ export default async function Home() {
           <div>
             <div className="eyebrow"><L zh="会计团队的 AI 工作环境 · 马来西亚" en="An AI work environment for accounting teams · Malaysia" /></div>
             <h1><L zh={<>我们不是做一个工具，<em>是为你的整个团队搭建一个环境。</em></>} en={<>Not a tool. <em>A shared environment</em> for your whole accounts team.</>} /></h1>
-            <p className="lede"><L zh="会计软件、文件、检查页面和报表全部连接到 Claude，成为团队共用的工作区，e-Stamping 的 XML 文件也在这里准备。同事在里面问工作进度、看反馈、留备注、向 IT 提要求，Claude 准备好的工作由你的团队检查、按 Approve。"
-              en="Your accounting software, files, review pages and reports, all connected to Claude as one workspace your team shares, where e-stamping XML files are prepared too. Staff ask for job status, see feedback, leave notes and send requests to IT, all inside it. Claude prepares the work; your team checks it and presses Approve." /></p>
+            <p className="lede"><L zh="会计软件、文件、检查页面和报表全部连接到 Claude，成为团队共用的工作区，e-Stamping 的批量上传文件也在这里准备。同事在里面问工作进度、看反馈、留备注、向 IT 提要求，Claude 准备好的工作由你的团队检查、按 Approve。"
+              en="Your accounting software, files, review pages and reports, all connected to Claude as one workspace your team shares, where e-stamping bulk upload files are prepared too. Staff ask for job status, see feedback, leave notes and send requests to IT, all inside it. Claude prepares the work; your team checks it and presses Approve." /></p>
             <div className="ctas">
               <WaLink className="btn3 y">WhatsApp <L zh="我们" en="us" />: {WA_SHOW}</WaLink>
-              <a className="btn3 line" href="#environment"><L zh="看看怎样连接" en="See how it connects" /></a>
+              <a className="btn3 line" href="#environment"><L zh="看介绍影片" en="Watch the video" /></a>
             </div>
             <p className="note"><L zh="先看介绍视频和示范成果，不用注册。" en="See the intro video and a sample result first. No sign up needed." /></p>
           </div>
@@ -75,10 +75,10 @@ export default async function Home() {
           <div className="head">
             <div className="eyebrow"><L zh="一个环境，不是一个工具" en="One environment, not a tool" /></div>
             <h2><L zh="整个团队在同一个环境里工作。" en="Your whole team works in one environment." /></h2>
-            <p><L zh="这是我们为一家会计行搭建、团队每天在用的环境。同事打字请 Claude 做工作，自己检查、按 Approve；主管审核；董事拿报表。全部在同一个地方，连接到他们的软件。下面一步一步看它怎样运作。"
-                  en="This is the environment we built for an accounting firm, used by its team every day. Staff ask Claude to do the work, then check it and press Approve. Seniors review. Directors get their reports. All in one place, connected to their software. Watch how it works, step by step." /></p>
+            <p><L zh="这是我们为一家会计行搭建、团队每天在用的环境。同事打字请 Claude 做工作，自己检查、按 Approve；主管审核；董事拿报表。全部在同一个地方，连接到他们的软件。看看这段介绍影片。"
+                  en="This is the environment we built for an accounting firm, used by its team every day. Staff ask Claude to do the work, then check it and press Approve. Seniors review. Directors get their reports. All in one place, connected to their software. Watch how it works in the video." /></p>
           </div>
-          <EnvMap />
+          <IntroVideo />
         </div>
       </section>
 
