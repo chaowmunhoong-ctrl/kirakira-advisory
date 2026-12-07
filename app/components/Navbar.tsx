@@ -13,7 +13,7 @@ const links = [
   { href: '/blog', zh: '文章', en: 'Blog' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ blog = false }: { blog?: boolean }) {
   const [open, setOpen] = useState(false)
   const path = usePathname()
   const on = (h: string) => !h.includes('#') && path.startsWith(h)
@@ -25,7 +25,7 @@ export default function Navbar() {
           <span>Kirakira <small>Advisory</small></span>
         </Link>
         <nav className={'menu' + (open ? ' open' : '')}>
-          {links.map(l => (
+          {links.filter(l => blog || l.href !== '/blog').map(l => (
             <Link key={l.href} href={l.href} className={on(l.href) ? 'on' : ''} onClick={() => setOpen(false)}><L zh={l.zh} en={l.en} /></Link>
           ))}
           <WaLink className="btn3 dark menu-wa"><L zh="WhatsApp 我们" en="WhatsApp us" /></WaLink>
