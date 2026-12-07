@@ -1,7 +1,7 @@
 import { L } from './Lang'
 
 // Kira intro video (Jeffrey 7 Dec 2026: "Use the introduction reel rather than do that diagram"). Replaces the step diagram.
-// Same mp4 as the posted Kira intro Reel (Jeffrey 7 Dec 2026: the Reel and the website video are ONE file; v7, commit 99fad43b).
+// Same mp4 as the posted Kira intro Reel (Jeffrey 7 Dec 2026: the Reel and the website video are ONE file; v8, commit 9af755c2).
 // Poster = the video's cover, nothing loads until play (preload none), sound on play, plays inline on phones.
 // English subtitles are burned into the video.
 export default function IntroVideo() {
