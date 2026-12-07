@@ -3,7 +3,8 @@
 // Only offer what is built: no e-Invoice checking, payroll or tax filing. e-Stamping = agreement reading + review page + a bulk upload file that meets LHDN requirements, uploaded by staff to LHDN e-Duti Setem (POs exempt since LHDN statement 29 Nov 2026; never say XML, Jeffrey 7 Dec) (STAMPS closed 31 Dec 2025) + Stamp Duty Library (built for August, 7 Dec 2026).
 // Message (Jeffrey, 7 Dec 2026): we build one automation ENVIRONMENT, not one-off tools; each service is a part of it.
 import Link from 'next/link'
-import { L, WaLink, WA_SHOW } from './Lang'
+import { L, WaLink } from './Lang'
+import { WA_SHOW } from './contact'
 
 type T = { zh: string; en: string }
 

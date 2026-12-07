@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { L, WA_NUM, WA_SHOW } from './Lang'
+import { L } from './Lang'
+import { WA_NUM, WA_SHOW } from './contact'
 import { KIRA_ZH_FB } from './Follow'
 
 export default function Footer() {
