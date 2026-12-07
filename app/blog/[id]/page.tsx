@@ -43,6 +43,11 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
             />
           </div>
         ) : p.image && p.kind !== 'article' && <div className="pic"><img src={p.image} alt="" /></div>}
+        {p.kind === 'article' && p.video && (
+          <div className="reel article-video">
+            <video src={p.video} poster={p.poster} controls playsInline preload="metadata" />
+          </div>
+        )}
         {p.kind === 'article' ? (
           <div className="text article-body">
             {body(p).split(/\n\s*\n/).map(b => b.trim()).filter(b => b && !/^#\S+$/.test(b)).map((b, i) =>

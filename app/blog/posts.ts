@@ -7,7 +7,7 @@ import saved from './posts.json'
 // Source: claude-workspace kirakira/blog/articles/*.md, built into articles.json by kirakira/blog/build-articles.js.
 import articles from './articles.json'
 
-export type Post = { id: string; date: string; caption: string; image: string; link: string; kind: string; videoId?: string }
+export type Post = { id: string; date: string; caption: string; image: string; link: string; kind: string; videoId?: string; video?: string; poster?: string }
 
 export const REVALIDATE = 300
 
