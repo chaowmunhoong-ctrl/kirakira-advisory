@@ -7,8 +7,8 @@ export default function IntroVideo() {
   return (
     <div className="introvid">
       <video src="/video/kira-intro.mp4" poster="/video/kira-intro-poster.jpg" controls preload="none" playsInline
-        aria-label="Kirakira introduction video, 85 seconds" />
-      <p className="cap"><L zh="85 秒介绍影片（英文，附字幕）。点击播放，有声音。" en="85-second introduction. Tap to play, with sound." /></p>
+        aria-label="Kirakira introduction video, 89 seconds" />
+      <p className="cap"><L zh="89 秒介绍影片（英文，附字幕）。点击播放，有声音。" en="89-second introduction. Tap to play, with sound." /></p>
     </div>
   )
 }
