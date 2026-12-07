@@ -3,6 +3,9 @@
 // environment variables FB_PAGE_ID and FB_PAGE_TOKEN are set. Otherwise (or if Facebook fails) the saved
 // copy in posts.json is used (kept fresh by blog-sync.js on the PC).
 import saved from './posts.json'
+// Articles written for the website itself (8 Dec 2026: Kira posts only Reels on Facebook, so blog articles live here).
+// Source: claude-workspace kirakira/blog/articles/*.md, built into articles.json by kirakira/blog/build-articles.js.
+import articles from './articles.json'
 
 export type Post = { id: string; date: string; caption: string; image: string; link: string; kind: string; videoId?: string }
 
@@ -66,10 +69,10 @@ async function fromFacebook(): Promise<Post[] | null> {
 
 export async function getPosts(): Promise<Post[]> {
   const live = await fromFacebook()
-  return (live ? live : (saved as Post[])).filter(current).filter(isAiArticle).map(clean).sort(byDate)
+  return [...(live ? live : (saved as Post[])), ...(articles as Post[])].filter(current).filter(isAiArticle).map(clean).sort(byDate)
 }
 
-export const savedPosts: Post[] = (saved as Post[]).filter(current).map(clean).sort(byDate)
+export const savedPosts: Post[] = [...(saved as Post[]), ...(articles as Post[])].filter(current).map(clean).sort(byDate)
 
 // Lines without hashtags
 function lines(caption: string) {
@@ -88,7 +91,7 @@ export function body(p: Post) {
   return all.slice(first + 1).join('\n').trim()
 }
 export function kindLabel(p: Post) {
-  return p.kind === 'video' ? 'Reel' : p.kind === 'album' ? 'Carousel' : 'Post'
+  return p.kind === 'video' ? 'Reel' : p.kind === 'album' ? 'Carousel' : p.kind === 'article' ? 'Article' : 'Post'
 }
 export function niceDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur' })

@@ -42,12 +42,23 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
               allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
             />
           </div>
-        ) : p.image && <div className="pic"><img src={p.image} alt="" /></div>}
-        <div className="text">{body(p)}</div>
-        <div className="fb">
+        ) : p.image && p.kind !== 'article' && <div className="pic"><img src={p.image} alt="" /></div>}
+        {p.kind === 'article' ? (
+          <div className="text article-body">
+            {body(p).split(/\n\s*\n/).map(b => b.trim()).filter(b => b && !/^#\S+$/.test(b)).map((b, i) =>
+              b.startsWith('## ') ? <h2 key={i}>{b.slice(3)}</h2> : <p key={i}>{b}</p>)}
+          </div>
+        ) : <div className="text">{body(p)}</div>}
+        {p.kind !== 'article' && <div className="fb">
           <span>{p.kind === 'video' ? <L zh="到 Facebook 给这个 Reel 点赞、留言" en="Like or comment on the Reel on Facebook" /> : <L zh="到 Facebook 看这篇帖子" en="See the post on Facebook" />}</span>
           <a className="btn3 dark small" href={p.link} target="_blank" rel="noopener noreferrer"><L zh="打开 Facebook →" en="Open on Facebook →" /></a>
-        </div>
+        </div>}
+        {p.kind === 'article' && (
+          <div className="fb">
+            <span><L zh="想了解这如何用在您的团队？" en="Want to see how this could work for your team?" /></span>
+            <a className="btn3 dark small" href="mailto:jeffrey@kirakira.com.my"><L zh="电邮我们 →" en="Email us →" /></a>
+          </div>
+        )}
       </div>
     </section>
   )
