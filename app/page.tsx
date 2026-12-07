@@ -20,8 +20,8 @@ const faqs = [
     zh: { q: 'Kirakira 是要订阅的软件吗？', a: '不是。Kirakira 是一项服务。我们在你自己的帐户里打造自动化，做好了就是你的。' } },
   { en: { q: 'Who looks after it after setup?', a: 'Your own admin, using the step-by-step guides we set up in your workspace. Every setup includes 1 month of email support after go live. After that, each fix, change or enquiry is charged per job, with a quote before we start.' },
     zh: { q: '设置好之后由谁管理？', a: '由你自己的 admin 管理，照着我们在工作区里准备好的一步一步指南操作。每个设置都包括上线后 1 个月 email 支援。之后每次修改、调整或询问按次收费，开始前先报价。' } },
-  { en: { q: 'Can I see it before I pay?', a: 'Yes. Watch the intro video and the sample result. When you are ready, we can start with one job first.' },
-    zh: { q: '付钱之前可以先看看吗？', a: '可以。先看介绍视频和示范成果。准备好了，我们可以先从一项工作开始。' } },
+  { en: { q: 'Can I see it before I pay?', a: 'Yes. Watch the intro video and the sample result. Then tell us your accounting software and the job that takes the most time, and we send you a plan and a quote.' },
+    zh: { q: '付钱之前可以先看看吗？', a: '可以。先看介绍视频和示范成果，再告诉我们你用的会计软件和最花时间的工作，我们会给你方案和报价。' } },
   { en: { q: 'Do you work outside the Klang Valley?', a: 'Yes. Everything is set up online, anywhere in Malaysia. Support is by email.' },
     zh: { q: '巴生谷以外的地方也可以吗？', a: '可以。全部在线设置，全马来西亚都可以。支援通过 email。' } },
 ]
@@ -71,7 +71,7 @@ export default async function Home() {
 
       {/* THE ENVIRONMENT (Jeffrey 7 Dec 2026: "I'm building this environment. I'm not building a tool.") */}
       <section id="environment" className="env">
-        <div className="wrap">
+        <div className="wrap envgrid">
           <div className="head">
             <div className="eyebrow"><L zh="一个环境，不是一个工具" en="One environment, not a tool" /></div>
             <h2><L zh="整个团队在同一个环境里工作。" en="Your whole team works in one environment." /></h2>
