@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import PostCard from './components/PostCard'
-import { L, WaLink, WA_SHOW } from './components/Lang'
+import { L, WaLink } from './components/Lang'
+import { WA_SHOW } from './components/contact'
 import ShowWork from './components/ShowWork'
 import { ServiceCards, Pillars, Quote, FinalCta } from './components/Sections'
 import { getPosts } from './blog/posts'

@@ -38,9 +38,8 @@ export function LangSwitch() {
   )
 }
 
-// Sales WhatsApp (6 Dec 2026). Support after setup is by email only.
-export const WA_NUM = '601174916887'
-export const WA_SHOW = '011-7491 6887'
+// Sales WhatsApp (6 Dec 2026). Support after setup is by email only. Numbers live in contact.ts (server-safe).
+import { WA_NUM } from './contact'
 const WA_MSG = {
   zh: '你好，我在 Kirakira 网站看到，想了解 AI 自动化可以怎样帮我的会计工作。',
   en: 'Hi, I saw the Kirakira website and would like to know how AI automation can help with our accounts work.',
