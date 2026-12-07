@@ -1,6 +1,6 @@
 // Shared blocks of website v3 Option A (Jeffrey chose it 6 Dec 2026): service cards, how we work, quote, final call.
 // No prices anywhere on this site (Jeffrey, 7 Dec 2026): prices stay in kirakira/sales-kit/packages.md for quotes only.
-// Only offer what is built: no e-Invoice checking, payroll or tax filing. e-Stamping = agreement reading + review page + a bulk upload file that meets LHDN requirements, uploaded by staff to LHDN e-Duti Setem (POs exempt since LHDN statement 29 Nov 2026; never say XML, Jeffrey 7 Dec) (STAMPS closed 31 Dec 2025) + Stamp Duty Library (built for August, 7 Dec 2026).
+// Only offer what is built: no e-Invoice checking, payroll or tax filing. e-Stamping = agreement reading + review page + a bulk upload file that meets LHDN requirements, uploaded by staff to the LHDN e-Stamping portal (POs exempt since LHDN statement 29 Nov 2026; never say XML, Jeffrey 7 Dec) (STAMPS closed 31 Dec 2025) + Stamp Duty Library (built for August, 7 Dec 2026).
 // Message (Jeffrey, 7 Dec 2026): we build one automation ENVIRONMENT, not one-off tools; each service is a part of it.
 import Link from 'next/link'
 import { L, WaLink } from './Lang'
@@ -29,11 +29,11 @@ export const services: { id: string; img: string; alt: string; main: boolean; h:
     ] },
   { id: 'estamp', img: 'office.jpg', alt: 'Bright open-plan office', main: true,
     h: { en: 'e-Stamping automation', zh: 'e-Stamping 自动化' },
-    p: { en: 'Claude reads your agreements, your staff check and approve them on a review page, and Claude prepares a bulk upload file that meets LHDN requirements, with a client report. Your staff upload it to LHDN e-Duti Setem themselves.',
-         zh: 'Claude 读取你的合约（agreement），同事在检查页面核对、按 Approve，Claude 再准备好符合 LHDN 要求的批量上传文件和客户报表，由你们自己上传到 LHDN 的 e-Duti Setem 系统。' },
+    p: { en: 'Claude reads your agreements, your staff check and approve them on a review page, and Claude prepares a bulk upload file that meets LHDN requirements, with a client report. Your staff upload it to the LHDN e-Stamping portal themselves.',
+         zh: 'Claude 读取你的合约（agreement），同事在检查页面核对、按 Approve，Claude 再准备好符合 LHDN 要求的批量上传文件和客户报表，由你们自己上传到 LHDN 的 e-Stamping 系统。' },
     pts: [
       { en: 'Review page: every document checked before approval', zh: '检查页面：每一份文件核对后才批准' },
-      { en: 'Bulk upload file that meets LHDN requirements, ready for your staff to upload to e-Duti Setem', zh: '符合 LHDN 要求的批量上传文件，由你们自己上传到 e-Duti Setem' },
+      { en: 'Bulk upload file that meets LHDN requirements, ready for your staff to upload to the LHDN e-Stamping portal', zh: '符合 LHDN 要求的批量上传文件，由你们自己上传到 LHDN e-Stamping 系统' },
       { en: 'Stamp duty questions answered from the official Stamp Act and orders, amounts worked out in code', zh: '印花税问题从官方 Stamp Act 和相关法令找答案，金额由程式计算' },
     ] },
   { id: 'claude', img: 'team-setup.jpg', alt: 'Two people shaking hands at a meeting table', main: true,
