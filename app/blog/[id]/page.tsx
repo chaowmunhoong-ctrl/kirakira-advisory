@@ -6,7 +6,7 @@ import { L } from '../../components/Lang'
 
 export const revalidate = 300
 
-const PAGE_ID = '1175892268950348' // Kira Chinese Facebook page
+const PAGE_ID = '1544239662095354' // Kira English Facebook page (Graph id)
 
 export function generateStaticParams() {
   return savedPosts.map(p => ({ id: p.id }))

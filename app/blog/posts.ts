@@ -1,4 +1,4 @@
-// Blog posts = the Reels and single picture posts on Kira's Chinese Facebook page (no carousels).
+// Blog posts = AI articles on Kira's English Facebook page (Kira is English only from 7 Dec 2026; no carousels).
 // Live: read straight from Facebook (like the August blog), refreshed every 5 minutes, when the Vercel
 // environment variables FB_PAGE_ID and FB_PAGE_TOKEN are set. Otherwise (or if Facebook fails) the saved
 // copy in posts.json is used (kept fresh by blog-sync.js on the PC).
@@ -42,7 +42,9 @@ const AI_TAGS = [AI_TAG, '#AI文章']
 export const isAiArticle = (p: Post) => !/video|reel/i.test(p.kind) && AI_TAGS.some(t => p.caption.includes(t))
 
 async function fromFacebook(): Promise<Post[] | null> {
-  const page = process.env.FB_PAGE_ID, token = process.env.FB_PAGE_TOKEN
+  // The English Kira page (Graph id). Fixed here so the blog never reads the old Chinese page; the Vercel
+  // FB_PAGE_TOKEN must be the English page's token (until then the saved posts.json copy is used).
+  const page = '1544239662095354', token = process.env.FB_PAGE_TOKEN
   if (!page || !token) return null
   try {
     const url = `https://graph.facebook.com/v27.0/${page}/posts?fields=id,created_time,message,full_picture,permalink_url,attachments{media_type,type,target}&limit=50&access_token=${encodeURIComponent(token)}`

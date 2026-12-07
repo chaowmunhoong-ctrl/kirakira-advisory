@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { L } from './Lang'
 import { WA_NUM, WA_SHOW } from './contact'
-import { KIRA_ZH_FB, KIRA_LI, KIRA_IG } from './Follow'
+import { KIRA_FB, KIRA_LI, KIRA_IG } from './Follow'
 
 export default function Footer({ blog = false }: { blog?: boolean }) {
   return (
@@ -30,7 +30,7 @@ export default function Footer({ blog = false }: { blog?: boolean }) {
           <div><h5><L zh="联络" en="Contact" /></h5><ul>
             <li><a href={`https://wa.me/${WA_NUM}`} target="_blank" rel="noopener noreferrer">WhatsApp {WA_SHOW}</a></li>
             <li><a href="mailto:jeffrey@kirakira.com.my">jeffrey@kirakira.com.my</a></li>
-            <li><a href={KIRA_ZH_FB} target="_blank" rel="noopener noreferrer">Facebook <L zh="（中文）" en="(Chinese)" /></a></li>
+            <li><a href={KIRA_FB} target="_blank" rel="noopener noreferrer">Facebook</a></li>
             <li><a href={KIRA_LI} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href={KIRA_IG} target="_blank" rel="noopener noreferrer">Instagram</a></li>
             <li><Link href="/privacy"><L zh="隐私政策" en="Privacy" /></Link></li>
