@@ -8,7 +8,7 @@ export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Blog | Kirakira Advisory',
-  description: 'Practical AI and automation tips for accountants from Kirakira, in Mandarin.',
+  description: 'Articles on AI for accountants and accounts teams from Kirakira, in Mandarin.',
 }
 
 export default async function Blog() {
@@ -18,7 +18,7 @@ export default async function Blog() {
       <div className="wrap page-head">
         <div className="eyebrow"><L zh="文章" en="Blog" /></div>
         <h1><L zh={<>写给会计师的 <span className="hl">AI 实用分享</span></>} en={<>Practical AI tips <span className="hl">for accountants</span></>} /></h1>
-        <p className="lede"><L zh="我们 Facebook 上的 Reel 和帖子，都在这里。" en="The Reels and posts from our Chinese Facebook page. The posts are in Mandarin." /></p>
+        <p className="lede"><L zh="我们写的 AI 文章，都放在这里。新闻和 Reel 请看我们的社交媒体。" en="Our articles on AI for accountants, in Mandarin. News updates and Reels are on our social media." /></p>
         <div style={{ marginTop: 22 }}><Follow small /></div>
       </div>
       <section style={{ paddingTop: 30 }}>

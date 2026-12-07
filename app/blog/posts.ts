@@ -33,6 +33,12 @@ const clean = (p: Post): Post => ({ ...p, caption: cleanCaption(p.caption) })
 export const REBRAND_CUTOFF = '2026-12-05'
 const current = (p: Post) => p.date >= REBRAND_CUTOFF
 
+// The blog shows ONLY AI articles (Jeffrey, 7 Dec 2026): no news updates, no Reels, no government update posts.
+// An AI article is a picture post (not a video / Reel) whose caption carries the tag #AI文章. Same rule in
+// export-blog.js and kirakira/OFFER-FACTS.md, so every future AI article on the Chinese page gets that tag.
+export const AI_TAG = '#AI文章'
+export const isAiArticle = (p: Post) => !/video|reel/i.test(p.kind) && p.caption.includes(AI_TAG)
+
 async function fromFacebook(): Promise<Post[] | null> {
   const page = process.env.FB_PAGE_ID, token = process.env.FB_PAGE_TOKEN
   if (!page || !token) return null
@@ -56,7 +62,7 @@ async function fromFacebook(): Promise<Post[] | null> {
 
 export async function getPosts(): Promise<Post[]> {
   const live = await fromFacebook()
-  return (live ? live : (saved as Post[])).filter(current).map(clean).sort(byDate)
+  return (live ? live : (saved as Post[])).filter(current).filter(isAiArticle).map(clean).sort(byDate)
 }
 
 export const savedPosts: Post[] = (saved as Post[]).filter(current).map(clean).sort(byDate)
