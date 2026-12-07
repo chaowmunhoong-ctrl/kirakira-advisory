@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+<rect width="1200" height="1200" fill="#ffffff"/>
+<rect x="110" y="140" width="22" height="22" rx="4" fill="#FFC72C"/>
+<text x="150" y="160" font-family="Consolas, monospace" font-weight="600" font-size="30" letter-spacing="3" fill="#6b7079">FOR BUSINESS OWNERS</text>
+<g fill="none" stroke="#111" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><rect x="890" y="150" width="190" height="220" rx="14"/><path d="M930 330v-50M975 330v-90M1020 330v-130"/><circle cx="1070" cy="170" r="30" fill="#FFC72C"/></g>
+<text x="110" y="520" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="78" fill="#111">5 Things a Business</text><text x="110" y="612" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="78" fill="#111">Owner Should Look at</text><text x="110" y="704" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="78" fill="#111">in the Monthly</text><text x="110" y="796" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="78" fill="#111">Management Report</text>
+<rect x="110" y="841" width="220" height="16" rx="8" fill="#FFC72C"/>
+<text x="110" y="1090" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="34" fill="#111">Kirakira Advisory</text>
+<text x="1090" y="1090" text-anchor="end" font-family="Consolas, monospace" font-size="28" fill="#6b7079">kirakira.com.my</text>
+</svg>
