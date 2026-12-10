@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { L } from './Lang'
 import { WA_NUM, WA_SHOW } from './contact'
-import { KIRA_FB, KIRA_LI, KIRA_IG } from './Follow'
+import { KIRA_FB, KIRA_LI } from './Follow'
 
 export default function Footer({ blog = false }: { blog?: boolean }) {
   return (
@@ -32,7 +32,6 @@ export default function Footer({ blog = false }: { blog?: boolean }) {
             <li><a href="mailto:jeffrey@kirakira.com.my">jeffrey@kirakira.com.my</a></li>
             <li><a href={KIRA_FB} target="_blank" rel="noopener noreferrer">Facebook</a></li>
             <li><a href={KIRA_LI} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href={KIRA_IG} target="_blank" rel="noopener noreferrer">Instagram</a></li>
             <li><Link href="/privacy"><L zh="隐私政策" en="Privacy" /></Link></li>
           </ul></div>
         </div>
